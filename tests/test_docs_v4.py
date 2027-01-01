@@ -404,5 +404,21 @@ class TestDocsV4(unittest.TestCase):
         self.assertIn("el.hidden=el.dataset.langOnly!==lang", i18n_js)
         self.assertIn("[data-lang-only][hidden]", read("assets/style.css"))
 
+    def test_mobile_no_horizontal_scroll_tables_wrapped(self):
+        # Audit 2027-01-01: unwrapped kv tables with long links/hashes dragged
+        # game pages sideways on mobile. Every table must sit in its own
+        # overflow-x container; cells wrap anywhere; nothing is hidden.
+        pages = list(ROOT.glob("*.html")) + list((ROOT / "games").glob("*.html"))
+        for f in pages:
+            page = f.read_text(encoding="utf-8")
+            tables = len(re.findall(r"<table\b", page))
+            wrapped = len(re.findall(r'class="table-wrap"><table', page))
+            self.assertEqual(tables, wrapped, (str(f), tables, wrapped))
+        css = read("assets/style.css")
+        for rule in [".table-wrap{overflow-x:auto;max-width:100%;min-width:0",
+                     "overflow-wrap:anywhere", "td.url{word-break:break-all;overflow-wrap:anywhere",
+                     "min-width:0;max-width:100%"]:
+            self.assertIn(rule, css)
+
 if __name__ == "__main__":
     unittest.main()
