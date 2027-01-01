@@ -9,7 +9,7 @@
     {
       "slug": "aniimo",
       "title": "Aniimo",
-      "sha256": "5c696c30ed57069ba5246e3b0694608d830c4cefc30c127b0811913826285f3d",
+      "sha256": "6809acd5c76157216284b3f673357607cd8eeca645183cb3ad58ca515d59d286",
       "page": "games/aniimo.html",
       "completeness_percent": 77,
       "verified_links": 6,
@@ -18,7 +18,7 @@
     {
       "slug": "arknights",
       "title": "Arknights",
-      "sha256": "52c73ccd573a9c1c76e5da936d9c59749b01f46d92e6ac268d51642763545723",
+      "sha256": "f20a98d28ffd70fbff374775b5061226a9fafea91b555dffb87d6f065e1c7928",
       "page": "games/arknights.html",
       "completeness_percent": 46,
       "verified_links": 2,
@@ -27,7 +27,7 @@
     {
       "slug": "arknights-endfield",
       "title": "Arknights: Endfield",
-      "sha256": "553ece81c1fa66e9eae6225aec05b1f76fe5fc480f23a60d8ae81554d031fce5",
+      "sha256": "c7d13220fa46ab9e2cc86abd87051206a2acccfdd207036675b421c776552e18",
       "page": "games/arknights-endfield.html",
       "completeness_percent": 92,
       "verified_links": 7,
@@ -36,7 +36,7 @@
     {
       "slug": "azur-promilia",
       "title": "Azur Promilia",
-      "sha256": "7b17bd48911a4f8b79d8c9ad9b02b19c5daf5a28a5bba4f5251efa0fc9085a28",
+      "sha256": "8088e3de824d5a2767b17c5114a2d77b40cba10b540faa20571631b59a48151b",
       "page": "games/azur-promilia.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -45,7 +45,7 @@
     {
       "slug": "darkorbit",
       "title": "DarkOrbit",
-      "sha256": "cb5fade2cef0442ed68922794e0032f4566951ae5d9cf44d3c6549366ee0e74d",
+      "sha256": "9838a71b92c0a8da4885aa46ba46f440dc4a01c2c3b9041d864915a25e679bfd",
       "page": "games/darkorbit.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -54,7 +54,7 @@
     {
       "slug": "drakensang-online-shadow-of-the-immortals",
       "title": "Drakensang Online: Shadow of the Immortals",
-      "sha256": "afe1245025136e38adceb97eb92c6430439c716ad0387ccdcc5967b4a08516c6",
+      "sha256": "b5b4fe3b0018d6c0c0327524c1f81bd8ed5a6a9b1ad65cdf14d341b7a4eddd09",
       "page": "games/drakensang-online-shadow-of-the-immortals.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -63,7 +63,7 @@
     {
       "slug": "enlisted",
       "title": "Enlisted",
-      "sha256": "3b2ad0fb36df6020458a15b485ad48f94bce17abf82972c104c34fa9903db0ba",
+      "sha256": "4a1714049548d7351eabef022b2005ef26eadee25c5475c186b494c5c91feedc",
       "page": "games/enlisted.html",
       "completeness_percent": 0,
       "verified_links": 0,

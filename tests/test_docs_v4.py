@@ -220,6 +220,32 @@ class TestDocsV4(unittest.TestCase):
         self.assertNotIn("geography unspecified", blob)
 
 
+    def test_country_demand_open_verdict_and_stage2(self):
+        # Audit correction: verdicts lead with open worldwide ranking,
+        # example countries secondary only.
+        for slug, needles in (
+            ("arknights-endfield", ["Open worldwide ranking", "Germany 2.03%", "Indonesia 1.63%", "France 1.55%"]),
+            ("aniimo", ["Open worldwide ranking", "Indonesia 8.19%", "Philippines 8.17%", "France 7.87%"]),
+            ("arknights", ["18.85%", "60,500/month", "Publicly unavailable"]),
+            ("azur-promilia", ["20.37%", "9,900/month", "summer 2027"]),
+            ("darkorbit", ["China 14.8%", "Türkiye 12.74%", "1,000/month"]),
+            ("drakensang-online-shadow-of-the-immortals", ["Ukraine 10.74%", "590/month", "stale"]),
+            ("enlisted", ["66.11%", "enlisted game", "Publicly unavailable"]),
+        ):
+            g = next(x for x in GAMES if x["slug"] == slug)
+            cd = g["seo"]["country_demand"]
+            self.assertEqual(cd["researched_on"], "2027-01-01")
+            self.assertTrue(cd["verdict"] and cd["tables"] and cd["unavailable"])
+            for t in cd["tables"]:
+                self.assertTrue(t["source_url"].startswith("https://"))
+                self.assertTrue(t["date"] and t["rows"])
+            page = read(f"games/{slug}.html")
+            self.assertIn('id="seo-country-demand"', page, slug)
+            self.assertIn("Country verdict — open worldwide ranking", page, slug)
+            self.assertNotIn("Country verdict: USA, Japan, Thailand, UAE", page, slug)
+            for n in needles:
+                self.assertIn(n, page, (slug, n))
+
     def test_bilingual_toggle_and_dictionary_coverage(self):
         import collections
         from html.parser import HTMLParser

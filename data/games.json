@@ -917,12 +917,12 @@
             "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
           ],
           "verdict": [
-            "USA is #1 for an English blog and absolute demand: 17.14% of site traffic, 33% of estimated Google Play revenue, 24% of estimated Steam players.",
-            "Thailand has the highest search intensity (Trends index 100) and top-5 absolute traffic (6.12%), but under 1% of estimated revenue.",
-            "Japan is mid-tier: traffic share publicly unavailable (inside Others), 6% of estimated Google Play revenue, App Store category grossing #86.",
-            "UAE is publicly unavailable for search: app-chart presence only (#33 App Store category, #126 Google Play grossing), Europe server, no Arabic localisation.",
-            "English blog core: US plus Philippines, Indonesia, Singapore and Malaysia; UK, Canada and Australia secondary. France is large but French-language.",
-            "Publish about 13:00-15:00 UTC for APAC evening, Europe afternoon and US morning overlap, with a second US-evening push about 00:00-02:00 UTC (recommendation, not a measured optimum)."
+            "Open worldwide ranking (official site traffic, SimilarWeb, November 2026): United States 17.14% > Indonesia 8.19% > Philippines 8.17% > France 7.87% > Thailand 6.12% > Others 52.5%.",
+            "USA is #1 absolute demand and for an English blog: 17.14% of site traffic, 33% of estimated Google Play revenue, 24% of estimated Steam players.",
+            "Indonesia and the Philippines together rival the USA in traffic share and are core English-searching Southeast Asian markets; France is large but French-language.",
+            "Thailand is top-5 absolute traffic (6.12%) with the highest search intensity (Trends index 100), but under 1% of estimated revenue.",
+            "Secondary example check: Japan is mid-tier (traffic share publicly unavailable inside Others, 6% of estimated Google Play revenue, App Store category grossing #86); UAE is publicly unavailable for search (app-chart presence only, #33 App Store category, #126 Google Play grossing, no Arabic localisation).",
+            "English blog core: US plus Indonesia, Philippines, Singapore and Malaysia; UK, Canada and Australia secondary. Publish about 13:00-15:00 UTC with a second US-evening push about 00:00-02:00 UTC (recommendation, not a measured optimum)."
           ],
           "tables": [
             {
@@ -1306,7 +1306,200 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking: no single top country — Japan leads spend and Japanese search, South Korea leads the public interest index, the USA leads English/global site traffic.",
+            "English/global site ranking (SimilarWeb, November 2026): United States 18.85% > Russia 17.7% > Vietnam 5.54% > Netherlands 5.22% > Canada 4.57%.",
+            "Japan dominates play/spend: 62% of lifetime mobile spend and 64% of October 2026 overseas revenue; South Korea interest index 100, Japan 51, Thailand 20, USA 6 (relative index, not volume).",
+            "Secondary example check: Thailand has a real signal (interest 20, Google Play Strategy #16); UAE is publicly unavailable.",
+            "English blog target: USA/global-English first (60,500 US searches/month for the bare term, Endfield intent included), then Southeast Asian English users. Japanese/Korean demand is non-English."
+          ],
+          "tables": [
+            {
+              "title": "English/global official site traffic share",
+              "metric": "Website traffic share (not search volume)",
+              "source_name": "SimilarWeb arknights.global",
+              "source_url": "https://www.similarweb.com/website/arknights.global/",
+              "date": "November 2026, 337.2K visits, verified live 2027-01-01",
+              "rows": [
+                [
+                  "United States",
+                  "18.85%",
+                  "Rank 1"
+                ],
+                [
+                  "Russia",
+                  "17.7%",
+                  "Rank 2"
+                ],
+                [
+                  "Vietnam",
+                  "5.54%",
+                  "Rank 3"
+                ],
+                [
+                  "Netherlands",
+                  "5.22%",
+                  "Rank 4"
+                ],
+                [
+                  "Canada",
+                  "4.57%",
+                  "Rank 5"
+                ],
+                [
+                  "Others",
+                  "48.12%",
+                  "All other countries combined"
+                ]
+              ]
+            },
+            {
+              "title": "Japanese official site traffic share",
+              "metric": "Website traffic share (not search volume)",
+              "source_name": "SEMrush arknights.jp",
+              "source_url": "https://www.semrush.com/website/arknights.jp/overview/",
+              "date": "November 2026, 264.28K visits, updated 11 Dec 2026, read 2027-01-01",
+              "rows": [
+                [
+                  "Japan",
+                  "95.76%",
+                  "253.07K visits"
+                ],
+                [
+                  "United States",
+                  "1.44%",
+                  "3.79K visits"
+                ],
+                [
+                  "Taiwan",
+                  "0.63%",
+                  "Rank 3"
+                ],
+                [
+                  "Thailand",
+                  "0.35%",
+                  "916 visits"
+                ],
+                [
+                  "Singapore",
+                  "0.31%",
+                  "Rank 5"
+                ]
+              ]
+            },
+            {
+              "title": "Interest score by country",
+              "metric": "Interest index 0-100, relative (not volume, not a percentage); methodology not stated",
+              "source_name": "ActivePlayer Arknights",
+              "source_url": "https://activeplayer.io/arknights/",
+              "date": "Data last updated 7 Dec 2026, read 2027-01-01",
+              "rows": [
+                [
+                  "South Korea",
+                  "100",
+                  "Highest relative interest"
+                ],
+                [
+                  "Japan",
+                  "51",
+                  "Index value"
+                ],
+                [
+                  "China",
+                  "50",
+                  "Index value"
+                ],
+                [
+                  "Taiwan",
+                  "36",
+                  "Index value"
+                ],
+                [
+                  "Thailand",
+                  "20",
+                  "Index value"
+                ],
+                [
+                  "United States",
+                  "6",
+                  "Index value; UAE not listed"
+                ]
+              ]
+            },
+            {
+              "title": "Mobile spend share (proxy)",
+              "metric": "Spend share proxy (not search demand)",
+              "source_name": "PocketGamer.biz reporting AppMagic",
+              "source_url": "https://www.pocketgamer.biz/arknights-endfield-surpasses-125m-in-six-months-on-mobile/",
+              "date": "Lifetime to 28 Jul 2026, read 2027-01-01",
+              "rows": [
+                [
+                  "Japan",
+                  "62%",
+                  "Lifetime mobile spend"
+                ],
+                [
+                  "United States",
+                  "15%",
+                  "Lifetime mobile spend"
+                ],
+                [
+                  "South Korea",
+                  "10%",
+                  "Lifetime mobile spend"
+                ]
+              ]
+            },
+            {
+              "title": "US keyword volume",
+              "metric": "Keyword volume, United States English database (estimated monthly searches, not traffic share)",
+              "source_name": "Pushup keyword volume checker (Google, United States, English)",
+              "source_url": "https://www.pushup.io/tools/keyword-volume-checker",
+              "date": "Verified live 2027-01-01; typical month modelled from Google/provider data",
+              "rows": [
+                [
+                  "United States",
+                  "60,500/month",
+                  "Keyword: arknights — original + Endfield intent cannot be separated"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "UAE search, traffic and app-rank data: publicly unavailable in the sources checked.",
+            "Thailand and UAE keyword volumes: publicly unavailable (free no-sign-in tools exhausted, guest-excluded or blurred, checked 2027-01-01).",
+            "Google Trends interest by country: publicly unavailable signed-out (sign-in wall, verified live 2027-01-01).",
+            "Japanese keyword volumes 201,000 and 27,100 (SEMrush, November 2026): database scope not stated in the public extract, so not confirmed as Japan volume."
+          ],
+          "sources": [
+            {
+              "name": "SimilarWeb arknights.global",
+              "url": "https://www.similarweb.com/website/arknights.global/"
+            },
+            {
+              "name": "SEMrush arknights.jp",
+              "url": "https://www.semrush.com/website/arknights.jp/overview/"
+            },
+            {
+              "name": "ActivePlayer Arknights",
+              "url": "https://activeplayer.io/arknights/"
+            },
+            {
+              "name": "Pushup keyword volume checker (Google, United States, English)",
+              "url": "https://www.pushup.io/tools/keyword-volume-checker"
+            }
+          ]
+        }
       }
     },
     {
@@ -2204,12 +2397,12 @@
             "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
           ],
           "verdict": [
-            "Japan is #1 overall by a wide margin: 71.95% of subdomain traffic, Japanese keyword volumes 110,000 and 74,000, about a third of mobile spend.",
+            "Open worldwide ranking (official subdomain traffic, SimilarWeb, November 2026): Japan 71.95% > United States 2.03% = Germany 2.03% > Indonesia 1.63% > France 1.55% > Others 20.81%.",
+            "Japan is #1 overall by a wide margin and is Japanese-language demand: Japanese keyword volumes 110,000 and 74,000 in the Japan database, about a third of mobile spend.",
+            "Germany and France are real top-5 markets, not footnotes; Indonesia is the top Southeast Asian traffic country in this ranking.",
             "USA is the largest English market but distant overall: 2.03% subdomain traffic, 10.29% root-domain traffic, 9-11% of mobile spend.",
-            "Thailand is real but secondary: Trends index 22, Thai language supported, not top-5 traffic on either domain, no Thai keyword volume found.",
-            "UAE is publicly unavailable for search: only a Google Play chart rank #36; do not target UAE on search evidence alone.",
-            "English blog target: US first, then Philippines, Singapore, Malaysia and Indonesia English searchers, then UK, Canada and Australia. Japan demand is Japanese-language.",
-            "Publish about 13:00-15:00 UTC for APAC evening, Europe afternoon and US morning overlap (recommendation from the country mix, not a measured optimum)."
+            "Secondary example check: Thailand is real but secondary (Trends index 22, Thai supported, not top-5 traffic, no Thai keyword volume found); UAE is publicly unavailable for search (Google Play chart rank #36 only).",
+            "English blog target: US first, then Indonesia, Philippines, Singapore and Malaysia English searchers, then UK, Canada and Australia. Publish about 13:00-15:00 UTC (recommendation from the country mix, not a measured optimum)."
           ],
           "tables": [
             {
@@ -2605,7 +2798,151 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking: actual play/spend is East Asian — Japan about 45% of overseas mobile revenue, South Korea + Taiwan about 50% combined (November 2026).",
+            "English/pre-registration site ranking (SEMrush, November 2026): United States 20.37% > Vietnam 8.88% > Japan 8.39% > Singapore 5.77% = China 5.77%.",
+            "Launch-window YouTube views: South Korea 44.0% > Japan 33.4% > Taiwan 8.7% > Thailand 3.1% > USA 2.6% (content proxy, not search).",
+            "Status matters: launched 26 Nov 2026 in Japan, South Korea, Taiwan/Hong Kong/Macau and mainland China; English beta targeted summer 2027, so US demand is pre-launch (9,900 US searches/month).",
+            "Secondary example check: Thailand is Southeast Asia pre-registration/content signal only; UAE is publicly unavailable. English content must not imply the game is playable in English now."
+          ],
+          "tables": [
+            {
+              "title": "Official site traffic share",
+              "metric": "Website traffic share (not search volume)",
+              "source_name": "SEMrush azurpromilia.com",
+              "source_url": "https://www.semrush.com/website/azurpromilia.com/overview/",
+              "date": "November 2026, 17.69K visits, updated 11 Dec 2026, read 2027-01-01",
+              "rows": [
+                [
+                  "United States",
+                  "20.37%",
+                  "3.6K visits"
+                ],
+                [
+                  "Vietnam",
+                  "8.88%",
+                  "Rank 2"
+                ],
+                [
+                  "Japan",
+                  "8.39%",
+                  "1.48K visits"
+                ],
+                [
+                  "Singapore",
+                  "5.77%",
+                  "Tied rank 4"
+                ],
+                [
+                  "China",
+                  "5.77%",
+                  "Tied rank 4"
+                ]
+              ]
+            },
+            {
+              "title": "Overseas mobile revenue (proxy)",
+              "metric": "Spend proxy, overseas = outside mainland China (not search demand)",
+              "source_name": "Sensor Tower via Baijing",
+              "source_url": "https://global.baijingapp.com/article/china-mobile-games-overseas-november-2026-revenue-download-rankings",
+              "date": "End of November 2026, read 2027-01-01",
+              "rows": [
+                [
+                  "Japan",
+                  "~45%",
+                  "Largest single overseas market"
+                ],
+                [
+                  "South Korea + Taiwan",
+                  "~50% combined",
+                  "Combined share as reported"
+                ]
+              ]
+            },
+            {
+              "title": "YouTube views by country (proxy)",
+              "metric": "Content-consumption proxy (not search demand)",
+              "source_name": "GGContent / ContentFlux",
+              "source_url": "https://www.ggcontent.com/post/azur-promilia-tops-30-million-pre-registrations-early-reactions-through-streaming-data",
+              "date": "25 Nov - 4 Dec 2026, read 2027-01-01",
+              "rows": [
+                [
+                  "South Korea",
+                  "44.0%",
+                  "Launch window"
+                ],
+                [
+                  "Japan",
+                  "33.4%",
+                  "Launch window"
+                ],
+                [
+                  "Taiwan",
+                  "8.7%",
+                  "Launch window"
+                ],
+                [
+                  "Thailand",
+                  "3.1%",
+                  "Launch window"
+                ],
+                [
+                  "United States",
+                  "2.6%",
+                  "Launch window"
+                ]
+              ]
+            },
+            {
+              "title": "US keyword volume",
+              "metric": "Keyword volume, United States English database (estimated monthly searches, not traffic share)",
+              "source_name": "Pushup keyword volume checker (Google, United States, English)",
+              "source_url": "https://www.pushup.io/tools/keyword-volume-checker",
+              "date": "Verified live 2027-01-01; typical month modelled from Google/provider data",
+              "rows": [
+                [
+                  "United States",
+                  "9,900/month",
+                  "Keyword: azur promilia — pre-English-release demand"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "UAE search, traffic and app-rank data: publicly unavailable in the sources checked.",
+            "Japan, Thailand and UAE keyword volumes: publicly unavailable.",
+            "SimilarWeb November 2026 country share: publicly unavailable (free search limit, verified live 2027-01-01); SEMrush used instead.",
+            "Pre-registration country split: publicly unavailable (30M+ worldwide reported with no country split)."
+          ],
+          "sources": [
+            {
+              "name": "SEMrush azurpromilia.com",
+              "url": "https://www.semrush.com/website/azurpromilia.com/overview/"
+            },
+            {
+              "name": "Sensor Tower via Baijing",
+              "url": "https://global.baijingapp.com/article/china-mobile-games-overseas-november-2026-revenue-download-rankings"
+            },
+            {
+              "name": "GGContent streaming data",
+              "url": "https://www.ggcontent.com/post/azur-promilia-tops-30-million-pre-registrations-early-reactions-through-streaming-data"
+            },
+            {
+              "name": "Pushup keyword volume checker (Google, United States, English)",
+              "url": "https://www.pushup.io/tools/keyword-volume-checker"
+            }
+          ]
+        }
       }
     },
     {
@@ -2745,7 +3082,175 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking (official site traffic, SimilarWeb, November 2026): China 14.8% > Türkiye 12.74% > Mexico 12.31% > Germany 9.71% > United States 9.47%.",
+            "Steam country estimate (play proxy, Steam only): Türkiye 16% > United States 15% > Spain 7.7% > Germany 6.8% > France 4.7%.",
+            "English is the largest single review language (27%), ahead of Turkish and Spanish (16% each), so an English blog has a real but minority audience.",
+            "Secondary example check: Japan is minimal proxy signal only (1% of Steam review language); Thailand and UAE are publicly unavailable.",
+            "Trend: Steam average players broadly flat (Oct 64.58, Nov 72.87, Dec 68.45); browser play is not countable publicly."
+          ],
+          "tables": [
+            {
+              "title": "Official site traffic share",
+              "metric": "Website traffic share (not search volume)",
+              "source_name": "SimilarWeb darkorbit.com",
+              "source_url": "https://www.similarweb.com/website/darkorbit.com/",
+              "date": "November 2026, 226.2K visits, verified live 2027-01-01",
+              "rows": [
+                [
+                  "China",
+                  "14.8%",
+                  "Rank 1"
+                ],
+                [
+                  "Türkiye",
+                  "12.74%",
+                  "Rank 2"
+                ],
+                [
+                  "Mexico",
+                  "12.31%",
+                  "Rank 3"
+                ],
+                [
+                  "Germany",
+                  "9.71%",
+                  "Rank 4"
+                ],
+                [
+                  "United States",
+                  "9.47%",
+                  "Rank 5"
+                ],
+                [
+                  "Others",
+                  "40.98%",
+                  "All other countries combined"
+                ]
+              ]
+            },
+            {
+              "title": "Steam players by country (proxy)",
+              "metric": "Play proxy estimate, Steam only (not search demand)",
+              "source_name": "GameSensor DarkOrbit Reloaded",
+              "source_url": "https://gamesensor.info/app/4054110",
+              "date": "Updated 1 Jan 2027, read 2027-01-01",
+              "rows": [
+                [
+                  "Türkiye",
+                  "16%",
+                  "Steam estimate"
+                ],
+                [
+                  "United States",
+                  "15%",
+                  "Steam estimate"
+                ],
+                [
+                  "Spain",
+                  "7.7%",
+                  "Steam estimate"
+                ],
+                [
+                  "Germany",
+                  "6.8%",
+                  "Steam estimate"
+                ],
+                [
+                  "France",
+                  "4.7%",
+                  "Steam estimate"
+                ]
+              ]
+            },
+            {
+              "title": "Steam review language (proxy)",
+              "metric": "Language proxy (not country demand)",
+              "source_name": "GameSensor DarkOrbit Reloaded",
+              "source_url": "https://gamesensor.info/app/4054110",
+              "date": "Updated 1 Jan 2027, read 2027-01-01",
+              "rows": [
+                [
+                  "English",
+                  "27%",
+                  "Largest single language"
+                ],
+                [
+                  "Turkish",
+                  "16%",
+                  "Review language"
+                ],
+                [
+                  "Spanish",
+                  "16%",
+                  "Review language"
+                ],
+                [
+                  "Russian",
+                  "10%",
+                  "Review language"
+                ],
+                [
+                  "German",
+                  "6%",
+                  "Review language"
+                ],
+                [
+                  "Japanese",
+                  "1%",
+                  "Review language"
+                ]
+              ]
+            },
+            {
+              "title": "US keyword volume",
+              "metric": "Keyword volume, United States English database (estimated monthly searches, not traffic share)",
+              "source_name": "Pushup keyword volume checker (Google, United States, English)",
+              "source_url": "https://www.pushup.io/tools/keyword-volume-checker",
+              "date": "Verified live 2027-01-01; typical month modelled from Google/provider data",
+              "rows": [
+                [
+                  "United States",
+                  "1,000/month",
+                  "Keyword: darkorbit"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "Thailand and UAE search, traffic and app-rank data: publicly unavailable in the sources checked.",
+            "Japan, Thailand and UAE keyword volumes: publicly unavailable.",
+            "Conflicting stale data not averaged: SEMrush January 2025 index copy was Mexico-led (34.85%); its live page no longer exists (verified 2027-01-01). Current ranking is SimilarWeb November 2026."
+          ],
+          "sources": [
+            {
+              "name": "SimilarWeb darkorbit.com",
+              "url": "https://www.similarweb.com/website/darkorbit.com/"
+            },
+            {
+              "name": "GameSensor DarkOrbit",
+              "url": "https://gamesensor.info/app/4054110"
+            },
+            {
+              "name": "SteamCharts DarkOrbit",
+              "url": "https://steamcharts.com/app/4054110"
+            },
+            {
+              "name": "Pushup keyword volume checker (Google, United States, English)",
+              "url": "https://www.pushup.io/tools/keyword-volume-checker"
+            }
+          ]
+        }
       }
     },
     {
@@ -2885,7 +3390,112 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking: only stale public data exists — February 2026 site traffic led by Ukraine 10.74% > Poland 9.83% > Latvia 9.82% > Russia 9.73% > Germany 6.41%.",
+            "No current (November/December 2026) public country ranking was found; do not present February 2026 as current demand.",
+            "English case is the weakest evidenced of this stage: 590 US searches/month for the head term, with country signals pointing to Eastern/Central Europe and Germany.",
+            "Secondary example check: USA, Japan, Thailand and UAE country demand are publicly unavailable (US keyword volume is the sole exception).",
+            "Trend metrics disagree: site visits fell into February 2026 (stale), while Steam average players rose Nov 101.46 to Dec 136.36."
+          ],
+          "tables": [
+            {
+              "title": "Official site traffic share (stale)",
+              "metric": "Website traffic share (not search volume)",
+              "source_name": "SEMrush drakensang.com",
+              "source_url": "https://www.semrush.com/website/drakensang.com/overview/",
+              "date": "February 2026, 149.08K visits, updated 12 Mar 2026, read 2027-01-01 — stale",
+              "rows": [
+                [
+                  "Ukraine",
+                  "10.74%",
+                  "16.02K visits"
+                ],
+                [
+                  "Poland",
+                  "9.83%",
+                  "Rank 2"
+                ],
+                [
+                  "Latvia",
+                  "9.82%",
+                  "Rank 3"
+                ],
+                [
+                  "Russia",
+                  "9.73%",
+                  "Rank 4"
+                ],
+                [
+                  "Germany",
+                  "6.41%",
+                  "Rank 5"
+                ]
+              ]
+            },
+            {
+              "title": "Steam average players (proxy)",
+              "metric": "Play proxy, Steam only (not search demand)",
+              "source_name": "SteamCharts Drakensang Online",
+              "source_url": "https://steamcharts.com/app/2067850",
+              "date": "November-December 2026, read 2027-01-01",
+              "rows": [
+                [
+                  "November 2026",
+                  "101.46",
+                  "Average players, -10.34%"
+                ],
+                [
+                  "December 2026",
+                  "136.36",
+                  "Average players, +34.39%"
+                ]
+              ]
+            },
+            {
+              "title": "US keyword volume",
+              "metric": "Keyword volume, United States English database (estimated monthly searches, not traffic share)",
+              "source_name": "Pushup keyword volume checker (Google, United States, English)",
+              "source_url": "https://www.pushup.io/tools/keyword-volume-checker",
+              "date": "Verified live 2027-01-01; typical month modelled from Google/provider data",
+              "rows": [
+                [
+                  "United States",
+                  "590/month",
+                  "Keyword: drakensang online"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "Current country ranking: publicly unavailable (no November/December 2026 public source found).",
+            "USA, Japan, Thailand and UAE country search/traffic demand: publicly unavailable; US demand must not be inferred from English language support.",
+            "Japan, Thailand and UAE keyword volumes: publicly unavailable."
+          ],
+          "sources": [
+            {
+              "name": "SEMrush drakensang.com (stale Feb 2026)",
+              "url": "https://www.semrush.com/website/drakensang.com/overview/"
+            },
+            {
+              "name": "SteamCharts Drakensang Online",
+              "url": "https://steamcharts.com/app/2067850"
+            },
+            {
+              "name": "Pushup keyword volume checker (Google, United States, English)",
+              "url": "https://www.pushup.io/tools/keyword-volume-checker"
+            }
+          ]
+        }
       }
     },
     {
@@ -3025,7 +3635,160 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking (official site traffic, SEMrush, November 2026): United States 66.11% > Russia 7.0% > Germany 2.51% > United Kingdom 1.85% > Poland 1.67%.",
+            "Steam country estimate agrees on order: United States 23% > Russia 18% > Germany 7.6% > Poland 5% > United Kingdom 3.8% (play proxy; estimator disagreement on USA share is reported, not resolved).",
+            "Strongest English-blog case of this stage: English is 42% of Steam reviews and the clean keyword enlisted game has 2,900-3,600 US searches/month by provider.",
+            "Secondary example check: Japan is minimal proxy signal only (1% of Steam review language); Thailand and UAE are publicly unavailable.",
+            "Avoid the bare keyword enlisted (33,100 US searches/month): military-enlistment intent contaminates it; it is not game demand. Trend is slight decline / broadly flat."
+          ],
+          "tables": [
+            {
+              "title": "Official site traffic share",
+              "metric": "Website traffic share (not search volume)",
+              "source_name": "SEMrush enlisted.net",
+              "source_url": "https://www.semrush.com/website/enlisted.net/overview/",
+              "date": "November 2026, 635.52K visits, updated 11 Dec 2026, verified live 2027-01-01",
+              "rows": [
+                [
+                  "United States",
+                  "66.11%",
+                  "420.15K visits"
+                ],
+                [
+                  "Russia",
+                  "7.0%",
+                  "44.49K visits"
+                ],
+                [
+                  "Germany",
+                  "2.51%",
+                  "Rank 3"
+                ],
+                [
+                  "United Kingdom",
+                  "1.85%",
+                  "Rank 4"
+                ],
+                [
+                  "Poland",
+                  "1.67%",
+                  "Rank 5"
+                ]
+              ]
+            },
+            {
+              "title": "Steam players by country (proxy)",
+              "metric": "Play proxy estimate (not search demand)",
+              "source_name": "GameSensor Enlisted",
+              "source_url": "https://gamesensor.info/app/2051620",
+              "date": "Updated 1 Jan 2027, read 2027-01-01",
+              "rows": [
+                [
+                  "United States",
+                  "23%",
+                  "Steam estimate"
+                ],
+                [
+                  "Russia",
+                  "18%",
+                  "Steam estimate"
+                ],
+                [
+                  "Germany",
+                  "7.6%",
+                  "Steam estimate"
+                ],
+                [
+                  "Poland",
+                  "5%",
+                  "Steam estimate"
+                ],
+                [
+                  "United Kingdom",
+                  "3.8%",
+                  "Steam estimate"
+                ]
+              ]
+            },
+            {
+              "title": "Steam review language (proxy)",
+              "metric": "Language proxy (not country demand)",
+              "source_name": "GameSensor Enlisted",
+              "source_url": "https://gamesensor.info/app/2051620",
+              "date": "Updated 1 Jan 2027, read 2027-01-01",
+              "rows": [
+                [
+                  "English",
+                  "42%",
+                  "Largest single language"
+                ],
+                [
+                  "Russian",
+                  "25%",
+                  "Review language"
+                ],
+                [
+                  "German",
+                  "7%",
+                  "Review language"
+                ],
+                [
+                  "Japanese",
+                  "1%",
+                  "Review language"
+                ]
+              ]
+            },
+            {
+              "title": "US keyword volume",
+              "metric": "Keyword volume, United States English database (estimated monthly searches, not traffic share)",
+              "source_name": "Pushup keyword volume checker (Google, United States, English)",
+              "source_url": "https://www.pushup.io/tools/keyword-volume-checker",
+              "date": "Verified live 2027-01-01; typical month modelled from Google/provider data",
+              "rows": [
+                [
+                  "United States",
+                  "3,600/month",
+                  "Keyword: enlisted game (SEMrush US database: 2,900, November 2026 — provider difference)"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "Thailand and UAE search, traffic and app-rank data: publicly unavailable in the sources checked.",
+            "Japan, Thailand and UAE keyword volumes: publicly unavailable.",
+            "USA share disagreement unresolved: SEMrush 66.11% of site visits vs GameSensor 23% of Steam players measure different things."
+          ],
+          "sources": [
+            {
+              "name": "SEMrush enlisted.net",
+              "url": "https://www.semrush.com/website/enlisted.net/overview/"
+            },
+            {
+              "name": "GameSensor Enlisted",
+              "url": "https://gamesensor.info/app/2051620"
+            },
+            {
+              "name": "SteamCharts Enlisted",
+              "url": "https://steamcharts.com/app/2051620"
+            },
+            {
+              "name": "Pushup keyword volume checker (Google, United States, English)",
+              "url": "https://www.pushup.io/tools/keyword-volume-checker"
+            }
+          ]
+        }
       }
     },
     {

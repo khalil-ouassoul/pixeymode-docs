@@ -256,7 +256,7 @@ def country_demand_html(seo):
     return f"""
 <details open id="seo-country-demand"><summary>Country demand — where people search · {esc(cd['researched_on'])}</summary>
 <h4>How to read these numbers</h4><ul>{how}</ul>
-<div class="verified-claims"><strong>Country verdict: USA, Japan, Thailand, UAE</strong><ul>{verdict}</ul></div>
+<div class="verified-claims"><strong>Country verdict — open worldwide ranking</strong><ul>{verdict}</ul></div>
 {tables}
 <h4>Publicly unavailable</h4>
 <div class="claims"><strong>Publicly unavailable</strong><ul>{unavail}</ul></div>
@@ -267,7 +267,7 @@ def country_demand_html(seo):
 def seo_research_html(seo):
     r = seo.get("deep_research")
     if not r:
-        return ""
+        return country_demand_html(seo)
     metrics = "".join(
         f"<tr><td><strong>{esc(m['label'])}</strong></td><td>{esc(m['value'])}</td>"
         f"<td><a href='{esc(m['source_url'])}' rel='noopener'>{esc(m['source_name'])}</a></td></tr>"
@@ -518,6 +518,8 @@ beginner guide, image formats, SEO and verification. Scroll, or jump with “On 
                  ("editorial-status", "8 · Editorial status")]
     if seo.get("deep_research"):
         toc_items.insert(6, ("seo-deep-research", "6b · Deep SEO research"))
+    elif seo.get("country_demand"):
+        toc_items.insert(6, ("seo-country-demand", "6b · Country demand"))
     toc = '<nav class="toc" aria-label="On this page"><h2>On this page</h2>' + "".join(
         f'<a href="#{i}"' + (f' data-lang-only="{it[2]}"' if len(it) > 2 else '') + f'>{esc(it[1])}</a>'
         for it in toc_items for i in [it[0]]) + \
@@ -600,6 +602,8 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Country demand SEO: open ranking verdicts + stage 2 (5 games)",
+         "Audit correction applied: Endfield and Aniimo country verdicts now lead with the open worldwide ranking of the real top countries (Endfield Japan, United States, Germany, Indonesia, France; Aniimo United States, Indonesia, Philippines, France, Thailand), with the example countries secondary and unavailable data explicit. Stage 2 country demand added to Section 6 of Arknights, Azur Promilia, DarkOrbit, Drakensang Online and Enlisted with the same open ranking, metric types kept separate, every number sourced and dated, unavailable stated. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: Endfield + Aniimo (stage 1)",
          "Country-level search demand integrated into Section 6 of the Arknights: Endfield and Aniimo pages: traffic-share, Trends-index, keyword-volume and spend/app-proxy tables kept strictly separate, every number with source and date, USA/Japan/Thailand/UAE verdict, unavailable metrics stated explicitly. Scope correction: SEMrush 9,900 is the Japan-database volume for the English spelling searched in Japan, not a US or global volume, fixed everywhere it appeared. English content with full Arabic translation via the EN/Arabic toggle; no separate Darija block."),
         ("2027-01-01", "Aniimo logo in page header + publisher unified", "Audit fix matching Endfield treatment: Aniimo logo now visible at the top of its page for local documentation identification (FunPlus official Aniimo reveal page image, 1024x442 PNG, recorded 2027-01-01; original Pixeymode cover kept and distinguished). Authorized-logo check stays pending (no press-kit/logo pack found). Publisher unified from official sources: Kingsglory (publishing label established by FunPlus) was publisher until 15 Apr 2026, Pawprint Interactive Entertainment Pte. Ltd. (Pawprint Studio) since 15 Apr 2026; guide drafts EN+AR corrected. X rechecked 2027-01-01: URL official-linked, profile load still unverified (403/blocked), so links stay 6/7 and completeness stays 10/13 with authorized logo, X load and published editorial pending."),
