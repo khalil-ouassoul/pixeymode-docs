@@ -6,7 +6,7 @@ English + Arabic** at Khalil's request: EN / عربي toggle on every page, full
 Arabic translation (not a summary), RTL layout, choice remembered. SEO
 keywords/title tags/meta descriptions stay in English (that is how people
 search them) with Arabic explanations; numbers, dates, links, sources and
-verification statuses unchanged. Stage 3 country-demand SEO (2027-01-01): Entropy (identity explicitly ambiguous, data for Project Entropy), Foundation: Galactic Frontier, Game of Thrones: Winter Is Coming, Genshin Impact and Infinity Kingdom Section 6 carry open worldwide country tables. Stage 1 country-demand SEO (2027-01-01):
+verification statuses unchanged. Stage 4 country-demand SEO (2027-01-01): Invokers: Titan Legacy, Merge Gardens, MU: Dark Epoch, NARAKA: BLADEPOINT and Neverness To Everness Section 6 carry open worldwide country tables. Stage 3 country-demand SEO (2027-01-01): Entropy (identity explicitly ambiguous, data for Project Entropy), Foundation: Galactic Frontier, Game of Thrones: Winter Is Coming, Genshin Impact and Infinity Kingdom Section 6 carry open worldwide country tables. Stage 1 country-demand SEO (2027-01-01):
 Arknights: Endfield and Aniimo Section 6 carry country tables in
 `seo.country_demand` (traffic share vs Trends index vs keyword volume vs
 spend/app proxies kept separate, source + date per number, USA/Japan/

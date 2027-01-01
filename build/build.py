@@ -142,7 +142,16 @@ def sidebar(prefix, active=None):
     <span class="dot amber"></span> in progress <span class="dot grey"></span> not started</div>
 </aside>"""
 
+def wrap_tables(html_text):
+    """Every table gets its own overflow-x container so a wide table scrolls
+    inside itself on mobile instead of dragging the whole page sideways."""
+    def repl(m):
+        return m.group(0) if m.group(1) else f'<div class="table-wrap">{m.group(2)}</div>'
+    return re.sub(r'(<div class="table-wrap">\s*)?(<table\b.*?</table>)', repl,
+                  html_text, flags=re.S)
+
 def page(title, prefix, body, active=None, toc=""):
+    body = wrap_tables(body)
     return f"""<!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -602,6 +611,8 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Country demand SEO: stage 4 (5 games)",
+         "Stage 4 country demand added to Section 6 of Invokers: Titan Legacy, Merge Gardens, MU: Dark Epoch, NARAKA: BLADEPOINT and Neverness To Everness with open worldwide ranking, metric types kept separate, every number sourced and dated, unavailable stated. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: stage 3 (5 games)",
          "Stage 3 country demand added to Section 6 of Entropy, Foundation: Galactic Frontier, Game of Thrones: Winter Is Coming, Genshin Impact and Infinity Kingdom with open worldwide ranking, metric types kept separate, every number sourced and dated, unavailable stated. Entropy identity is explicitly ambiguous in this documentation (record unverified): country data is for Project Entropy and is not merged with the distinct 2026 Steam game titled Entropy. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: open ranking verdicts + stage 2 (5 games)",
@@ -678,7 +689,7 @@ h3{font-size:19px;margin:26px 0 8px}h4{margin:20px 0 6px}h5{margin:14px 0 4px}
 @media(max-width:820px){.cover-text{flex-direction:column;align-items:flex-start;gap:12px}.logo-slot{width:200px;min-height:84px}}.cover-note{color:#8a8f97;font-size:13px;margin:7px 2px}
 .page-head{display:flex;gap:18px;align-items:flex-start}.head-logo{border-radius:14px;margin-top:6px;width:56px;height:56px;object-fit:cover;flex:none}
 .status-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
-.pill{display:inline-block;padding:2px 11px;border-radius:999px;font-size:13px;font-weight:600;background:#f1f1ee;color:#4a4f57;white-space:nowrap}
+.pill{display:inline-block;max-width:100%;padding:2px 11px;border-radius:999px;font-size:13px;font-weight:600;background:#f1f1ee;color:#4a4f57;overflow-wrap:anywhere}
 .pill.green{background:#e2f4e9;color:#146c3c}.pill.amber{background:#fdf0dc;color:#8a5a12}.pill.grey{background:#f1f1ee;color:#5b6068}
 .bar{height:9px;background:#eeeeea;border-radius:99px;overflow:hidden;min-width:110px}
 .bar span{display:block;height:100%;background:linear-gradient(90deg,#931319,#ff1e2d);border-radius:99px}
@@ -687,11 +698,15 @@ h3{font-size:19px;margin:26px 0 8px}h4{margin:20px 0 6px}h5{margin:14px 0 4px}
 .stat strong{font-size:30px;display:block;color:#8f0f1a}.stat span{color:#6b7078;font-size:13.5px}
 .filters{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:18px 0}
 .filters input,.filters select{font:inherit;padding:8px 11px;border:1px solid #d9d9d2;border-radius:9px;margin-left:7px;background:#fff}
-.table-wrap{overflow-x:auto;border:1px solid #e6e6e1;border-radius:13px;margin:12px 0}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{text-align:left;padding:10px 13px;border-bottom:1px solid #efefeb;vertical-align:top}
+.table-wrap{overflow-x:auto;max-width:100%;min-width:0;-webkit-overflow-scrolling:touch;border:1px solid #e6e6e1;border-radius:13px;margin:12px 0}
+table{border-collapse:collapse;width:100%;max-width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid #efefeb;vertical-align:top;min-width:0;overflow-wrap:anywhere;word-break:break-word}
 thead th{background:#f7f7f4;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#6b7078}
-tbody tr:hover{background:#fcfcfa}td.url{word-break:break-all;min-width:230px}
+tbody tr:hover{background:#fcfcfa}td.url{word-break:break-all;overflow-wrap:anywhere;min-width:180px}
+td a,th a,code,.hash{overflow-wrap:anywhere;word-break:break-word}
+section,details,.draft,.claims,.verified-claims,.seo-research,.arabic-block,.cover,.stat,.filters,.main{min-width:0;max-width:100%}
+img,video,pre{max-width:100%}pre{overflow-x:auto}
+p,li,h1,h2,h3,h4,a{overflow-wrap:break-word}
 table.kv th{width:230px;background:#f7f7f4;color:#4a4f57}
 td.comp{display:flex;gap:10px;align-items:center}
 ul.plain{list-style:none;padding:0}ul.plain li{padding:10px 0;border-bottom:1px solid #efefeb}
@@ -712,7 +727,9 @@ summary{cursor:pointer;font-weight:700;color:#8f0f1a}
 .sidebar.open{transform:none}.main{padding:64px 19px 60px}
 .menu-btn{display:block;position:fixed;top:12px;left:12px;z-index:50;font:inherit;font-weight:700;
 border:1px solid #d9d9d2;background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
-h1{font-size:31px}.cover>img{height:220px}table.kv th{width:150px}}
+h1{font-size:31px}.cover>img{height:220px}table.kv th{width:128px}td.url{min-width:0}
+th,td{padding:9px 10px}.filters input,.filters select{max-width:100%;margin-left:0}
+.cover-text{padding:18px}.logo-slot{max-width:100%}.stat{flex-basis:130px}}
 
 .seo-research{margin-top:30px;border-top:2px solid #f3d7da;padding-top:8px}
 .seo-research details{margin:14px 0}
