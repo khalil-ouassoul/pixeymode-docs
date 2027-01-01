@@ -127,7 +127,7 @@ class TestDocsV4(unittest.TestCase):
                 if re.match(r"https?://|mailto:", ref):
                     continue
                 checked += 1
-                target = (p.parent / ref.split("#")[0]).resolve()
+                target = (p.parent / ref.split("#")[0].split("?")[0]).resolve()
                 # the one workspace-relative link to the existing Pixeymode preview
                 if not target.exists():
                     missing.append((str(p.relative_to(ROOT)), ref))
@@ -499,6 +499,37 @@ class TestDocsV4(unittest.TestCase):
                      "td.url{min-width:240px;overflow-wrap:anywhere;word-break:break-all}",
                      "code,.hash,td a{overflow-wrap:anywhere}"]:
             self.assertIn(rule, css)
+
+    def test_asset_versioning_and_topbar_no_overlap(self):
+        # Audit 2027-01-01 urgent: phone kept stale bare style.css from cache
+        # (tables crushed) and floating Menu/EN-AR buttons covered scrolled
+        # text. Every local asset ref must carry ?v=<content-hash>; Menu and
+        # the language toggle must live inside a solid fixed top bar.
+        import hashlib as _h
+        pages = list(ROOT.glob("*.html")) + list((ROOT / "games").glob("*.html"))
+        self.assertEqual(len(pages), 37)
+        for f in pages:
+            text = f.read_text(encoding="utf-8")
+            bare = re.findall(r'(?:src|href)="(?:\.\./)?(assets/[^"?#]+)"', text)
+            self.assertEqual(bare, [], (str(f), bare[:3]))
+            for asset in ("assets/style.css", "assets/app.js",
+                          "assets/i18n.js", "assets/i18n-ar.js"):
+                m = re.search(re.escape(asset) + r'\?v=([0-9a-f]{12})', text)
+                self.assertIsNotNone(m, (str(f), asset))
+                expect = _h.sha256((ROOT / asset).read_bytes()).hexdigest()[:12]
+                self.assertEqual(m.group(1), expect, (str(f), asset))
+            self.assertIn('<header class="topbar">', text, str(f))
+            self.assertIn('class="menu-btn"', text, str(f))
+        css = read("assets/style.css")
+        for rule in [".topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:70",
+                     "background:#fff;border-bottom:1px solid #e6e6e1",
+                     "scroll-margin-top:72px",
+                     ".lang-toggle{position:static",
+                     ".menu-btn{display:block;position:static"]:
+            self.assertIn(rule, css)
+        self.assertNotIn(".lang-toggle{position:fixed", css)
+        self.assertNotIn(".menu-btn{display:block;position:fixed", css)
+        self.assertIn("document.querySelector('.topbar')", read("assets/i18n.js"))
 
 if __name__ == "__main__":
     unittest.main()

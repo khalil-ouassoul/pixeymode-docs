@@ -55,7 +55,7 @@ function storeAttrs(){
 var bar=document.createElement('div');bar.className='lang-toggle';bar.setAttribute('role','group');
 bar.setAttribute('aria-label','Language / اللغة');
 bar.innerHTML='<button type="button" data-lang="en">EN</button><button type="button" data-lang="ar" lang="ar">عربي</button>';
-document.body.appendChild(bar);
+(document.querySelector('.topbar')||document.body).appendChild(bar);
 bar.addEventListener('click',function(e){
  var b=e.target.closest('button'); if(!b)return;
  lang=b.dataset.lang;

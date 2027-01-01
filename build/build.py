@@ -150,9 +150,41 @@ def wrap_tables(html_text):
     return re.sub(r'(<div class="table-wrap">\s*)?(<table\b.*?</table>)', repl,
                   html_text, flags=re.S)
 
+_ASSET_V = {}
+def asset_version(rel):
+    """Content hash for cache-busting: ?v=<hash> changes whenever the asset
+    content changes, so phones never keep a stale style.css/app.js/i18n."""
+    if rel in _ASSET_V: return _ASSET_V[rel]
+    if rel == "assets/style.css":
+        data = (" ".join(CSS.split()) + "\n").encode("utf-8")
+    elif rel == "assets/app.js":
+        data = JS.encode("utf-8")
+    elif rel == "assets/i18n.js":
+        data = I18N_JS.encode("utf-8")
+    elif rel == "assets/i18n-ar.js":
+        i18n_ar = load(ROOT / "data/i18n-ar.json") if (ROOT / "data/i18n-ar.json").exists() else {}
+        titles = sorted((g["title"] for g in GAMES), key=len, reverse=True)
+        data = ("window.PIXEY_TITLES=" + json.dumps(titles, ensure_ascii=False) + ";\n"
+                "window.PIXEY_I18N_AR=" + json.dumps(i18n_ar, ensure_ascii=False, sort_keys=True) + ";\n").encode("utf-8")
+    elif (ROOT / rel).exists():
+        data = (ROOT / rel).read_bytes()
+    else:
+        data = rel.encode("utf-8")
+    v = hashlib.sha256(data).hexdigest()[:12]
+    _ASSET_V[rel] = v
+    return v
+
+def version_assets(html_text, prefix):
+    """Append ?v=<content-hash> to every local asset src/href (css/js/images/
+    logos/covers/favicon). External URLs and page links are untouched."""
+    pat = re.compile(r'((?:src|href)=")(' + re.escape(prefix) + r'(assets/[^"?#]+))(")')
+    def repl(m):
+        return f'{m.group(1)}{m.group(2)}?v={asset_version(m.group(3))}{m.group(4)}'
+    return pat.sub(repl, html_text)
+
 def page(title, prefix, body, active=None, toc=""):
     body = wrap_tables(body)
-    return f"""<!DOCTYPE html>
+    return version_assets(f"""<!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · Pixeymode Local Documentation</title>
@@ -161,13 +193,13 @@ def page(title, prefix, body, active=None, toc=""):
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <script>try{{var _l=localStorage.getItem('pixeymode-docs-lang');if(_l==='ar'){{document.documentElement.lang='ar';document.documentElement.dir='rtl';}}}}catch(e){{}}</script></head>
 <body>
-<button class="menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">☰ Menu</button>
+<header class="topbar"><button class="menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">☰ Menu</button><span class="topbar-spacer"></span></header>
 <div class="layout">{sidebar(prefix, active)}
 <main class="main">{body}</main>{toc}</div>
 <script src="{prefix}assets/i18n-ar.js"></script>
 <script src="{prefix}assets/i18n.js"></script>
 <script src="{prefix}assets/app.js"></script>
-</body></html>"""
+</body></html>""", prefix)
 
 def pill(text, color="grey"): return f'<span class="pill {color}">{esc(text)}</span>'
 def bar(pct):
@@ -654,7 +686,7 @@ body{margin:0;font:16px/1.65 -apple-system,'Segoe UI',Roboto,'Helvetica Neue',Ar
 a{color:#b3121f;text-decoration:none}a:hover{text-decoration:underline}
 code{background:#f1f1ee;border:1px solid #e3e3de;border-radius:5px;padding:1px 6px;font-size:.88em;word-break:break-word}
 .layout{display:flex;max-width:1500px;margin:0 auto;min-height:100vh}
-.sidebar{width:280px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid #e6e6e1;padding:20px 16px}
+.sidebar{width:280px;flex:none;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;background:#fff;border-right:1px solid #e6e6e1;padding:20px 16px}
 .brand{display:flex;gap:11px;align-items:center;color:#24272b;margin-bottom:16px}
 .brand img{border-radius:10px;width:40px;height:40px;object-fit:cover;flex:none}.brand strong{font-size:19px;display:block;line-height:1.15}
 .brand small{color:#6b7078;display:block}
@@ -669,7 +701,7 @@ code{background:#f1f1ee;border:1px solid #e3e3de;border-radius:5px;padding:1px 6
 .dot.green{background:#1e9e57}.dot.amber{background:#e8a13a}.dot.grey{background:#c4c8cd}
 .side-foot{margin-top:22px;color:#6b7078;font-size:12.5px;border-top:1px solid #ecece7;padding-top:12px}
 .main{flex:1 1 auto;padding:34px 42px 80px;min-width:0;background:#fff}
-.toc{width:220px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:38px 18px;font-size:14px}
+.toc{width:220px;flex:none;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:38px 18px;font-size:14px}
 .toc h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#8a8f97}
 .toc a{display:block;padding:5px 9px;border-left:2px solid #e6e6e1;color:#4a4f57}
 .toc a:hover{border-color:#d21f2c;color:#8f0f1a;text-decoration:none}
@@ -725,13 +757,20 @@ details{border:1px solid #e6e6e1;border-radius:11px;padding:12px 18px;background
 summary{cursor:pointer;font-weight:700;color:#8f0f1a}
 .copy{font:inherit;font-size:13px;border:1px solid #d9d9d2;background:#fff;border-radius:8px;padding:3px 11px;cursor:pointer}
 .hash{font-size:12px}
+/* Fixed top bar with solid background: Menu + EN/عربي live inside it, so
+   scrolled text passes underneath the bar, never under bare floating buttons. */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:70;display:flex;align-items:center;
+justify-content:space-between;gap:12px;padding:0 14px;background:#fff;border-bottom:1px solid #e6e6e1;
+box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.topbar-spacer{flex:1}
+section[id],h2[id],article[id],details[id]{scroll-margin-top:72px}
 .menu-btn{display:none}
 .changelog li{padding:14px 0}
 @media(max-width:1180px){.sidebar{width:260px}.toc{display:none}}
 @media(max-width:820px){.layout{display:block}
-.sidebar{position:fixed;inset:0 auto 0 0;width:292px;z-index:40;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.18)}
-.sidebar.open{transform:none}.main{padding:64px 19px 60px}
-.menu-btn{display:block;position:fixed;top:12px;left:12px;z-index:50;font:inherit;font-weight:700;
+.sidebar{position:fixed;inset:0 auto 0 0;width:292px;z-index:80;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.18)}
+.sidebar.open{transform:none}.main{padding:76px 19px 60px}
+.menu-btn{display:block;position:static;font:inherit;font-weight:700;
 border:1px solid #d9d9d2;background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
 h1{font-size:31px}.cover>img{height:360px}
 .table-wrap table{min-width:640px;font-size:15px;line-height:1.5}
@@ -753,8 +792,8 @@ padding:22px 26px;margin:28px 0;font-size:17px;line-height:1.9}
 .arabic-block th,.arabic-block td{text-align:right}
 .arabic-block code{direction:ltr;unicode-bidi:embed}
 
-[data-lang-only][hidden]{display:none!important} .lang-toggle{position:fixed;top:12px;inset-inline-end:14px;z-index:60;display:flex;background:#fff;
-border:1px solid #d9d9d2;border-radius:999px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.10)}
+[data-lang-only][hidden]{display:none!important} .lang-toggle{position:static;display:flex;background:#fff;
+border:1px solid #d9d9d2;border-radius:999px;overflow:hidden;flex:none}
 .lang-toggle button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;padding:8px 16px;cursor:pointer;color:#5b6068}
 .lang-toggle button.active{background:#b3121f;color:#fff}
 .main{padding-top:66px}.toc{padding-top:72px}
@@ -768,10 +807,10 @@ border:1px solid #d9d9d2;border-radius:999px;overflow:hidden;box-shadow:0 4px 18
 [dir=rtl] code{direction:ltr;unicode-bidi:embed}
 [dir=rtl] td.url{direction:ltr;text-align:left}
 [dir=rtl] .hash{direction:ltr;unicode-bidi:embed}
-@media(max-width:820px){[dir=rtl] .menu-btn{left:auto;right:12px}
+@media(max-width:820px){
 [dir=rtl] .sidebar{inset:0 0 0 auto;transform:translateX(105%)}
 [dir=rtl] .sidebar.open{transform:none}}
-@media print{.lang-toggle{display:none!important}}
+@media print{.topbar,.lang-toggle{display:none!important}}
 @media print{.sidebar,.toc,.menu-btn,.filters,.copy{display:none!important}
 .layout{grid-template-columns:1fr}.main{padding:0}details{border:0}details>*{display:block}
 a{color:#24272b}section{break-inside:avoid}}
@@ -871,7 +910,7 @@ function storeAttrs(){
 var bar=document.createElement('div');bar.className='lang-toggle';bar.setAttribute('role','group');
 bar.setAttribute('aria-label','Language / اللغة');
 bar.innerHTML='<button type="button" data-lang="en">EN</button><button type="button" data-lang="ar" lang="ar">عربي</button>';
-document.body.appendChild(bar);
+(document.querySelector('.topbar')||document.body).appendChild(bar);
 bar.addEventListener('click',function(e){
  var b=e.target.closest('button'); if(!b)return;
  lang=b.dataset.lang;
