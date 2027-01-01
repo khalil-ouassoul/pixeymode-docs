@@ -40,6 +40,8 @@ function apply(){
    ['placeholder','title','aria-label','alt'].forEach(function(a){
      var k=el.dataset['orig_'+a.replace('-','_')];
      if(k!==undefined)el.setAttribute(a,translate(k));});});
+ document.querySelectorAll('[data-lang-only]').forEach(function(el){
+   el.hidden=el.dataset.langOnly!==lang;});
  document.querySelectorAll('.lang-toggle button').forEach(function(b){
    b.classList.toggle('active',b.dataset.lang===lang);
    b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});

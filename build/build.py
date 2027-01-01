@@ -192,7 +192,19 @@ def article_html(a, open_first=False):
         if buf: out.append("<ul>" + "".join(buf) + "</ul>")
         secs.append(f"<h4>{esc(s['heading'])}</h4>" + "".join(out))
     words = sum(len(b["text"].split()) for s in a["sections"] for b in s["blocks"])
-    return f"""<article class="draft" id="draft-{esc(a['slug'])}">
+    is_ar = a['slug'].endswith('-ar') or bool(re.search(r'[\u0600-\u06FF]', a['title']))
+    slugs = {x['slug'] for x in ARTICLES}
+    # Language separation: an Arabic draft shows only in Arabic mode; an English
+    # draft with an Arabic counterpart shows only in English mode. An English
+    # draft without a counterpart stays visible in Arabic mode, where the i18n
+    # dictionary translates it, so no content is lost in either language.
+    if is_ar:
+        lang_attr = ' data-lang-only="ar" lang="ar" dir="rtl"'
+    elif a['slug'] + '-ar' in slugs:
+        lang_attr = ' data-lang-only="en" lang="en"'
+    else:
+        lang_attr = ''
+    return f"""<article class="draft" id="draft-{esc(a['slug'])}"{lang_attr}>
   <div class="draft-head"><h3>{esc(a['title'])}</h3>
   {pill('Draft — partly verified, remainder unverified' if a.get('verified_claims') else 'Draft — unverified claims', 'amber')} {pill(a['label'], 'grey')}</div>
   <p class="muted">Prepared {esc(a['prepared_on'])} · imported {esc(a['imported_on'])} · source file {esc(a['source_file'])} ·
@@ -260,6 +272,7 @@ def seo_research_html(seo):
         for c in r["clusters"])
     return f"""
 <div class="seo-research" id="seo-deep-research">
+<div data-lang-only="en" lang="en">
 <h3>Deep SEO research — SEMrush / Ahrefs / SimilarWeb style · {esc(r['researched_on'])}</h3>
 <p class="muted">{esc(r['method'])}</p>
 <div class="verified-claims"><strong>Verdict</strong><p style="margin:6px 0 0">{esc(r['verdict'])}</p></div>
@@ -288,8 +301,8 @@ def seo_research_html(seo):
 <details id="seo-affiliate"><summary>Affiliate intent, honestly</summary><ul>{affiliate}</ul></details>
 <details id="seo-conflicts"><summary>Not verified / conflicts</summary>
 <div class="claims"><strong>Read before publishing</strong><ul>{conflicts}</ul></div></details>
-<h4>Research sources</h4><ul class="plain">{sources}</ul>
-<div class="arabic-block" id="seo-arabic" dir="rtl" lang="ar">
+<h4>Research sources</h4><ul class="plain">{sources}</ul></div>
+<div class="arabic-block" id="seo-arabic" dir="rtl" lang="ar" data-lang-only="ar">
 <h3>{esc(ar['title'])}</h3>
 <p>{esc(ar['intro'])}</p>
 <h4>{esc(ar['verdict_title'])}</h4><p>{esc(ar['verdict'])}</p>
@@ -303,6 +316,16 @@ def seo_research_html(seo):
 <h4>{esc(ar['plan_title'])}</h4><p>{esc(ar['plan_note'])}</p>
 <h4>{esc(ar['affiliate_title'])}</h4><p>{esc(ar['affiliate'])}</p>
 <h4>{esc(ar['unverified_title'])}</h4><ul>{ar_unv}</ul>
+<h4>جدول الأرقام العمومية بالمصادر</h4>
+<div class="table-wrap"><table><thead><tr><th>المقياس</th><th>القيمة</th><th>المصدر</th></tr></thead>
+<tbody>{metrics}</tbody></table></div>
+<h4>جدول خطة المحتوى الكامل</h4>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>تاريخ النشر</th><th>المقال (الكلمة المستهدفة في العنوان)</th>
+<th>نية البحث</th><th>الصيغة</th><th>الروابط الداخلية</th></tr></thead><tbody>{plan_rows}</tbody></table></div>
+<h4>أسئلة القراء</h4><ul>{paa}</ul>
+<h4>الجمهور والقنوات</h4><ul>{audience}</ul>
+<h4>هيكلة الروابط الداخلية</h4><p><code>{esc(r['hub_structure'])}</code></p>
+<h4>مصادر البحث</h4><ul class="plain">{sources}</ul>
 </div></div>"""
 
 # ---------- game page ----------
@@ -488,10 +511,11 @@ beginner guide, image formats, SEO and verification. Scroll, or jump with “On 
                  ("seo", "6 · SEO"), ("verification", "7 · Verification & sources"),
                  ("editorial-status", "8 · Editorial status")]
     if seo.get("deep_research"):
-        toc_items.insert(6, ("seo-deep-research", "6b · Deep SEO research"))
-        toc_items.insert(7, ("seo-arabic", "6c · SEO بالدارجة"))
+        toc_items.insert(6, ("seo-deep-research", "6b · Deep SEO research", "en"))
+        toc_items.insert(7, ("seo-arabic", "6c · SEO بالدارجة", "ar"))
     toc = '<nav class="toc" aria-label="On this page"><h2>On this page</h2>' + "".join(
-        f'<a href="#{i}">{esc(t)}</a>' for i, t in toc_items) + \
+        f'<a href="#{i}"' + (f' data-lang-only="{it[2]}"' if len(it) > 2 else '') + f'>{esc(it[1])}</a>'
+        for it in toc_items for i in [it[0]]) + \
         '<a class="top" href="#">↑ Back to top</a></nav>'
     return page(g["title"], prefix, body, active=g["slug"], toc=toc)
 
@@ -685,7 +709,7 @@ padding:22px 26px;margin:28px 0;font-size:17px;line-height:1.9}
 .arabic-block th,.arabic-block td{text-align:right}
 .arabic-block code{direction:ltr;unicode-bidi:embed}
 
-.lang-toggle{position:fixed;top:12px;inset-inline-end:14px;z-index:60;display:flex;background:#fff;
+[data-lang-only][hidden]{display:none!important} .lang-toggle{position:fixed;top:12px;inset-inline-end:14px;z-index:60;display:flex;background:#fff;
 border:1px solid #d9d9d2;border-radius:999px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.10)}
 .lang-toggle button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;padding:8px 16px;cursor:pointer;color:#5b6068}
 .lang-toggle button.active{background:#b3121f;color:#fff}
@@ -788,6 +812,8 @@ function apply(){
    ['placeholder','title','aria-label','alt'].forEach(function(a){
      var k=el.dataset['orig_'+a.replace('-','_')];
      if(k!==undefined)el.setAttribute(a,translate(k));});});
+ document.querySelectorAll('[data-lang-only]').forEach(function(el){
+   el.hidden=el.dataset.langOnly!==lang;});
  document.querySelectorAll('.lang-toggle button').forEach(function(b){
    b.classList.toggle('active',b.dataset.lang===lang);
    b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});

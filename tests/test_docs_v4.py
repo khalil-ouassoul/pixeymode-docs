@@ -260,5 +260,52 @@ class TestDocsV4(unittest.TestCase):
         self.assertIn("[dir=rtl]", css)
         self.assertIn(".lang-toggle", css)
 
+    def test_language_separation_en_ar(self):
+        # Khalil's rule: English mode shows only English, Arabic mode only
+        # Arabic (exceptions: SEO keywords, game/proper names, URLs, numbers).
+        # Arabic-script body text must live inside a data-lang-only="ar"
+        # subtree, which i18n.js hides in English mode; English drafts that
+        # have an Arabic counterpart and the English SEO research block must
+        # be data-lang-only="en", hidden in Arabic mode.
+        from html.parser import HTMLParser
+        class P(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.stack = []; self.bad = []
+            def handle_starttag(self, t, a):
+                self.stack.append((t, dict(a).get("data-lang-only")))
+            def handle_endtag(self, t):
+                for i in range(len(self.stack) - 1, -1, -1):
+                    if self.stack[i][0] == t:
+                        del self.stack[i:]; break
+            def handle_data(self, d):
+                if re.search(r"[\u0600-\u06FF]", d):
+                    langs = [l for _, l in self.stack if l]
+                    if not langs or langs[-1] != "ar":
+                        self.bad.append(d.strip()[:80])
+        pages = list(ROOT.glob("*.html")) + list((ROOT / "games").glob("*.html"))
+        self.assertEqual(len(pages), 37)
+        for f in pages:
+            parser = P(); parser.feed(f.read_text(encoding="utf-8"))
+            self.assertEqual(parser.bad, [], (str(f), parser.bad[:3]))
+        slugs = {a["slug"] for a in ARTICLES}
+        for a in ARTICLES:
+            page = read(f"games/{a['game_slug']}.html")
+            m = re.search(rf'<article class="draft" id="draft-{re.escape(a["slug"])}"([^>]*)>', page)
+            self.assertIsNotNone(m, a["slug"])
+            attrs = m.group(1)
+            if a["slug"].endswith("-ar"):
+                self.assertIn('data-lang-only="ar"', attrs, a["slug"])
+            elif a["slug"] + "-ar" in slugs:
+                self.assertIn('data-lang-only="en"', attrs, a["slug"])
+        for slug in ("aniimo", "arknights-endfield"):
+            page = read(f"games/{slug}.html")
+            self.assertIn('<div data-lang-only="en" lang="en">', page, slug)
+            self.assertIn('data-lang-only="ar"', page, slug)
+            self.assertRegex(page, r'class="arabic-block"[^>]*data-lang-only="ar"', slug)
+        i18n_js = read("assets/i18n.js")
+        self.assertIn("[data-lang-only]", i18n_js)
+        self.assertIn("el.hidden=el.dataset.langOnly!==lang", i18n_js)
+        self.assertIn("[data-lang-only][hidden]", read("assets/style.css"))
+
 if __name__ == "__main__":
     unittest.main()
