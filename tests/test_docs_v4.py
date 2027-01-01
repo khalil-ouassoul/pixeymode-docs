@@ -64,6 +64,14 @@ class TestDocsV4(unittest.TestCase):
                 self.assertIn("12/13 checks", page)
                 self.assertTrue((ROOT / "assets/logos/arknights-endfield.png").exists())
                 self.assertTrue((ROOT / "assets/covers/arknights-endfield.webp").exists())
+            elif g["slug"] == "aniimo":
+                # original Pixeymode cover wired in; official logo still pending authorized
+                self.assertIn("assets/covers/aniimo.webp", page)
+                self.assertIn("Original Pixeymode artwork", page)
+                self.assertIn("not official artwork", page)
+                self.assertNotIn("key visual", page)
+                self.assertTrue((ROOT / "assets/covers/aniimo.webp").exists())
+                self.assertIn("assets/logos/aniimo.png", page)
             else:
                 # no local asset yet: marked empty wordmark slot + cover slot ready
                 self.assertIn(f"assets/logos/{g['slug']}.png", page, g["slug"])

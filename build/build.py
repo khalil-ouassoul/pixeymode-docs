@@ -104,6 +104,10 @@ def logo_slot(g, prefix):
 def cover_html(g, prefix):
     path = local_asset(g, "covers")
     if path:
+        cover = g["identity"].get("cover_image") or {}
+        if cover.get("status") == "original_pixeymode_artwork":
+            return (f'<img src="{prefix}{path}" alt="Original Pixeymode artwork for {esc(g["title"])} '
+                    f'— editorial illustration, not official artwork and not a game screenshot">')
         return (f'<img src="{prefix}{path}" alt="{esc(g["title"])} key visual '
                 f'(local documentation identification)">')
     return (f'<img src="{prefix}assets/images/{cover_for(g)}" '
@@ -329,7 +333,9 @@ def game_page(g):
         if not items: return f'<p class="empty">{esc(empty)}</p>'
         out = []
         for e in items:
-            st = pill("Published (local)", "green") if e["status"] == "published_local" else pill("Draft — unverified", "amber")
+            st = (pill("Published (local)", "green") if e["status"] == "published_local"
+                  else pill("Ready (local)", "green") if e["status"] == "ready_local"
+                  else pill("Draft — unverified", "amber"))
             link = ""
             if e["status"] == "published_local" and e.get("url"):
                 link = f' <a href="{esc(e["url"])}">Open the existing Pixeymode preview →</a>'
@@ -359,10 +365,15 @@ def game_page(g):
         header_note = "Official logo: authorized asset on file"
     else:
         header_note = f"Official logo: {idn['official_logo']['status'].replace('_',' ')} — slot ready for an authorized file"
-    cover_note = ("Cover: game key visual shown for local documentation identification (source recorded in Identity/Verification); "
-                  "not an authorized press-kit asset." if cover_path else
-                  "Cover is a generic Pixeymode visual, not a screenshot and not official artwork. "
-                  f"Cover slot ready: assets/covers/{g['slug']}.webp")
+    if cover_path and (cover_local or {}).get("status") == "original_pixeymode_artwork":
+        cover_note = ("Cover: original Pixeymode artwork generated for Pixeymode (2027-01-01) — editorial illustration, "
+                      "not official artwork and not a game screenshot.")
+    elif cover_path:
+        cover_note = ("Cover: game key visual shown for local documentation identification (source recorded in Identity/Verification); "
+                      "not an authorized press-kit asset.")
+    else:
+        cover_note = ("Cover is a generic Pixeymode visual, not a screenshot and not official artwork. "
+                      f"Cover slot ready: assets/covers/{g['slug']}.webp")
     asset_rows = ""
     if logo_local:
         asset_rows += (f"<tr><th>Logo (local file)</th><td><code>{esc(logo_local['path'])}</code> · {esc(logo_local['dimensions'])} · "
@@ -370,11 +381,18 @@ def game_page(g):
                        f"<a href='{esc(logo_local['source_page'])}' rel='noopener'>IGDB press-kit page</a> · "
                        f"<a href='{esc(logo_local['source_url'])}' rel='noopener'>image file</a>. {esc(logo_local['usage'])}</div></td></tr>")
     if cover_local:
+        src_link = (f" · <a href='{esc(cover_local['source_url'])}' rel='noopener'>image file</a>"
+                    if cover_local.get("source_url") else "")
         asset_rows += (f"<tr><th>Cover image (local file)</th><td><code>{esc(cover_local['path'])}</code> · {esc(cover_local['dimensions'])} · "
-                       f"recorded {esc(cover_local['recorded_on'])}<div class='muted'>Source: {esc(cover_local['source_name'])} · "
-                       f"<a href='{esc(cover_local['source_url'])}' rel='noopener'>image file</a>. {esc(cover_local['note'])}</div></td></tr>")
+                       f"recorded {esc(cover_local['recorded_on'])}<div class='muted'>Source: {esc(cover_local['source_name'])}"
+                       f"{src_link}. {esc(cover_local['note'])}</div></td></tr>")
     asset_box = ""
-    if logo_path or cover_path:
+    if (cover_local or {}).get("status") == "original_pixeymode_artwork" and not logo_path:
+        asset_box = ('<div class="claims"><strong>Original Pixeymode artwork</strong>'
+                     '<p class="muted" style="margin:6px 0 0">The cover at the top of this page is original artwork '
+                     'generated for Pixeymode on 2027-01-01. It is an editorial illustration — not official artwork, '
+                     'not a game screenshot and not a logo. The official logo slot above stays pending an authorized asset.</p></div>')
+    elif logo_path or cover_path:
         asset_box = ('<div class="claims"><strong>Local identification assets — authorization still pending</strong>'
                      '<p class="muted" style="margin:6px 0 0">The logo and cover shown at the top of this page are for '
                      'local documentation identification only, with sources and dates recorded in Identity. They are not '
@@ -548,6 +566,8 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Aniimo original covers integrated",
+         "Aniimo now has its own original Pixeymode image pack: 3 generated masters (hub, beginner guide, news) declined in 17 formats each (51 images), with the hub game-hero as the page cover and selected beginner-guide/news covers under assets/images/aniimo/. These are original Pixeymode editorial illustrations — not official artwork, logos or screenshots — so no authorization is pending for the cover; the official Aniimo logo slot stays pending an authorized asset. Alt-text guidance and honest labelling are recorded in the pack README and Section 8 visual briefs."),
         ("2027-01-01", "Full bilingual English + Arabic documentation",
          "At Khalil's request the whole documentation is now bilingual: an EN / Arabic toggle on every page, full Arabic translation (not a summary) with right-to-left layout, choice remembered between visits. SEO keywords, title tags and meta descriptions stay in English because that is how people search them; their explanations are translated. Numbers, dates, links, sources and verification statuses are unchanged."),
         ("2027-01-01", "Endfield deep SEO research integrated + Arabic translation", "At Khalil's request, the full SEMrush/Ahrefs/SimilarWeb-style SEO research for Arknights: Endfield now lives in Section 6 of its documentation page: verdict, public metrics with sources/dates (SEMrush volume 9,900 and Japanese volumes, SimilarWeb 11.1M visits Nov 2026, parent-domain scope kept separate), all 16 keyword clusters with 77 long-tail keywords, intent and labelled difficulty inference, competitors, official-site can/cannot, audience, opportunities, hub structure, the 22-article 30-day plan, honest affiliate intent and unverified/conflicts. No volumes invented. A Moroccan Darija translation in Arabic script (RTL block, keywords kept in English) is on the same page. Other 31 games unchanged; completeness stays 12/13."),

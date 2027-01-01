@@ -13,6 +13,15 @@
           "status": "pending_authorized_asset",
           "asset": null,
           "note": "No authorized official vector logo on file. Typographic wordmark is used until an authorized asset is supplied; no placeholder or copied logo is published."
+        },
+        "cover_image": {
+          "status": "original_pixeymode_artwork",
+          "path": "assets/covers/aniimo.webp",
+          "source_url": null,
+          "source_name": "Original artwork generated for Pixeymode (image pack: images-aniimo, hub master)",
+          "recorded_on": "2027-01-01",
+          "dimensions": "1920x720",
+          "note": "Original Pixeymode editorial illustration, not official artwork, not a game screenshot and not a logo. No authorization pending for this cover; the official logo slot stays pending an authorized asset."
         }
       },
       "official_links": [
@@ -76,7 +85,26 @@
       "editorial": {
         "beginner_guides": [],
         "news_updates": [],
-        "visual_design_briefs": []
+        "visual_design_briefs": [
+          {
+            "title": "Aniimo Guide — original Pixeymode cover pack",
+            "status": "ready_local",
+            "url": null,
+            "note": "Original Pixeymode artwork generated 2027-01-01, declined in 17 formats (hero-home 1920x1080, featured/article-hero 1600x900, card/article-body 1200x675, game-hub 1200x800, game-hero 1920x720 used as this page cover, article-thumb 800x450, og/fb 1200x630, ig-post 1080x1350, ig-story/tiktok-cover 1080x1920, x 1600x900, yt-thumb 1280x720, yt-community 1080x1080, discord-banner 960x540). Editorial illustration only — not official artwork or a screenshot. Alt: describe the scene + Aniimo guide subject, never 'official screenshot'."
+          },
+          {
+            "title": "Aniimo Beginner Guide — original Pixeymode cover pack",
+            "status": "ready_local",
+            "url": null,
+            "note": "Original Pixeymode artwork generated 2027-01-01, 17 formats as above. Selected files in assets/images/aniimo/ (article-hero 1600x900, card 1200x675, og 1200x630). Editorial illustration only — not official artwork or a screenshot."
+          },
+          {
+            "title": "Aniimo News & Updates — original Pixeymode cover pack",
+            "status": "ready_local",
+            "url": null,
+            "note": "Original Pixeymode artwork generated 2027-01-01, 17 formats as above. Selected files in assets/images/aniimo/ (article-hero 1600x900, card 1200x675, og 1200x630). Editorial illustration only — not official artwork or a screenshot."
+          }
+        ]
       },
       "verification_notes": {
         "regional_restrictions": "To verify per region before publishing any availability claim.",
