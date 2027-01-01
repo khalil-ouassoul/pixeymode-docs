@@ -372,7 +372,7 @@ def game_page(g):
     if logo_local:
         asset_rows += (f"<tr><th>Logo (local file)</th><td><code>{esc(logo_local['path'])}</code> · {esc(logo_local['dimensions'])} · "
                        f"recorded {esc(logo_local['recorded_on'])}<div class='muted'>Source: "
-                       f"<a href='{esc(logo_local['source_page'])}' rel='noopener'>IGDB press-kit page</a> · "
+                       f"<a href='{esc(logo_local['source_page'])}' rel='noopener'>{esc(logo_local.get('source_name','source page'))}</a> · "
                        f"<a href='{esc(logo_local['source_url'])}' rel='noopener'>image file</a>. {esc(logo_local['usage'])}</div></td></tr>")
     if cover_local:
         src_link = (f" · <a href='{esc(cover_local['source_url'])}' rel='noopener'>image file</a>"
@@ -386,6 +386,13 @@ def game_page(g):
                      '<p class="muted" style="margin:6px 0 0">The cover at the top of this page is original artwork '
                      'generated for Pixeymode on 2027-01-01. It is an editorial illustration — not official artwork, '
                      'not a game screenshot and not a logo. The official logo slot above stays pending an authorized asset.</p></div>')
+    elif logo_path and (cover_local or {}).get("status") == "original_pixeymode_artwork":
+        asset_box = ('<div class="claims"><strong>Local identification logo — authorization still pending</strong>'
+                     '<p class="muted" style="margin:6px 0 0">The logo at the top of this page is for local documentation '
+                     'identification only, with source and date recorded in Identity; it is not an authorized press-kit '
+                     'asset. The cover is original Pixeymode artwork, not official artwork. Replace the logo with an '
+                     'authorized file or obtain authorization before any public/commercial launch. The authorized-logo '
+                     'check below therefore stays pending.</p></div>')
     elif logo_path or cover_path:
         asset_box = ('<div class="claims"><strong>Local identification assets — authorization still pending</strong>'
                      '<p class="muted" style="margin:6px 0 0">The logo and cover shown at the top of this page are for '
@@ -560,6 +567,7 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Aniimo logo in page header + publisher unified", "Audit fix matching Endfield treatment: Aniimo logo now visible at the top of its page for local documentation identification (FunPlus official Aniimo reveal page image, 1024x442 PNG, recorded 2027-01-01; original Pixeymode cover kept and distinguished). Authorized-logo check stays pending (no press-kit/logo pack found). Publisher unified from official sources: Kingsglory (publishing label established by FunPlus) was publisher until 15 Apr 2026, Pawprint Interactive Entertainment Pte. Ltd. (Pawprint Studio) since 15 Apr 2026; guide drafts EN+AR corrected. X rechecked 2027-01-01: URL official-linked, profile load still unverified (403/blocked), so links stay 6/7 and completeness stays 10/13 with authorized logo, X load and published editorial pending."),
         ("2027-01-01", "Aniimo guides restored + verification completed", "Repair: beginner/platform guides (EN + Arabic drafts, de4c33f) restored after covers overwrite (653088e) and merged with original Pixeymode covers. Aniimo verified from official sources: Pawprint Studio developer+publisher, live free-to-play (16 Sep 2026 PC/PS5/Xbox/Steam/Epic, 23 Sep 2026 mobile), 6/7 official links HTTP 200 verified, X URL official-linked but load 403 (not counted verified), Discord preview loaded. Separate Chinese client and press-kit/logo pack not found/unverified; original cover kept, logo slot pending authorized asset."),
         ("2027-01-01", "Aniimo deep SEO research integrated + Arabic translation",
          "The full SEMrush/Ahrefs/SimilarWeb-style SEO research for Aniimo now lives in Section 6 of its documentation page, with the status correction that Aniimo is live in Season 2 (launched 16 Sep 2026 PC/PS5/Xbox, 23 Sep 2026 mobile, free-to-play, Pawprint Studio; Season 2 Part I ends 20 Jan 2027, next update 21 Jan 2027): all 17 keyword clusters with 86 long-tail keywords, intent and labelled difficulty inference, public metrics with sources/dates or not-publicly-verified, competitors, official-site can/cannot, audience, opportunities, hub structure, the 24-article 30-day plan, honest affiliate intent and unverified/conflicts. No volumes invented. A complete Moroccan Darija translation in Arabic script (RTL block, keywords kept in English) is on the same page. Identity, platforms and official links remain To verify; this research does not complete those checks."),

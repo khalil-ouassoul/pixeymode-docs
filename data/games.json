@@ -7,12 +7,21 @@
       "title": "Aniimo",
       "identity": {
         "studio": "Pawprint Studio",
-        "publisher": "Pawprint Studio (rights company: Pawprint Interactive Entertainment Pte. Ltd.)",
+        "publisher": "Pawprint Studio — publisher since 15 Apr 2026 (Pawprint Interactive Entertainment Pte. Ltd.); Kingsglory Singapore Private Limited, a publishing label established by FunPlus, was publisher until 15 Apr 2026",
         "platforms": "Official PC Launcher, Steam, Epic Games Store, PlayStation 5, Xbox, iOS, Android — live, free-to-play; Steam release 16 Sep 2026",
         "official_logo": {
           "status": "pending_authorized_asset",
           "asset": null,
-          "note": "No authorized press-kit/logo pack found 2027-01-01 (Media Center offers wallpapers/videos/music only). Typographic wordmark used until an authorized asset is supplied; no copied logo is published."
+          "note": "Local documentation identification logo shown in the page header (FunPlus official Aniimo reveal page image, recorded 2027-01-01). This is NOT an authorized press-kit asset: no press-kit/logo pack was found 2027-01-01 (Media Center offers wallpapers/videos/music only) and Aniimo derivative-works guidelines require written permission to use logos as branding. The authorized-logo check therefore stays pending — replace this file with an authorized asset or obtain authorization before any public/commercial launch.",
+          "local_identification_asset": {
+            "path": "assets/logos/aniimo.svg",
+            "source_url": "https://funplus.com/wp-content/uploads/2025/06/Aniimo_logo_FREE%E2%80%93TO%E2%80%93PLAY-OPEN-WORLD-ACTION-ARPG-1024x442.png",
+            "source_page": "https://funplus.com/aniimo-revealed-at-xbox-games-showcase/",
+            "source_name": "FunPlus official Aniimo reveal page",
+            "recorded_on": "2027-01-01",
+            "dimensions": "1024x442",
+            "usage": "Local documentation identification only. Not an authorized press-kit asset; replace with an authorized file or obtain authorization before any public/commercial launch."
+          }
         },
         "cover_image": {
           "status": "original_pixeymode_artwork",
@@ -21,7 +30,7 @@
           "source_name": "Original artwork generated for Pixeymode (image pack: images-aniimo, hub master)",
           "recorded_on": "2027-01-01",
           "dimensions": "1920x720",
-          "note": "Original Pixeymode editorial illustration, not official artwork, not a game screenshot and not a logo. No authorization pending for this cover; the official logo slot stays pending an authorized asset."
+          "note": "Original Pixeymode editorial illustration, not official artwork, not a game screenshot and not a logo. No authorization pending for this cover; the header logo is a separate local-identification asset and its authorized check stays pending."
         }
       },
       "official_links": [
@@ -59,7 +68,7 @@
           "http_status": 403,
           "checked_on": "2027-01-01",
           "status": "url_verified_load_unverified",
-          "note": "URL official-linked; live load returned 403 on 2027-01-01, so not counted as HTTP 200 verified."
+          "note": "URL official-linked (Steam, official site, official YouTube). Rechecked 2027-01-01: profile load still not verified in this browser (403/blocked fetch; a bare HTTP 200 shell response is not profile verification), so not counted verified."
         },
         {
           "type": "Instagram",
@@ -148,7 +157,7 @@
       "verification_notes": {
         "regional_restrictions": "Global launch verified (PC/console 16 Sep 2026, mobile 23 Sep 2026). Store IDs: Google Play com.pawprint.aniimo, App Store id6752837899, Xbox 9PF0D0Z3X0F5, Epic aniimo-6c31e0. Per-region availability beyond this unverified.",
         "separate_chinese_client": "Not found / unverified: no separate Chinese client confirmed 2027-01-01; site languages list showed no Simplified Chinese, Steam lists Simplified + Traditional Chinese, Bilibili/RedNote/Douyin linked from Steam.",
-        "third_party_verification": "Verified 2027-01-01 from official sources only: aniimo.com, Steam app 4126040, official social channels. Global Closed Beta began 9 Jul 2026 09:00 UTC+8 with data wipe; Second Closed Beta ended 6 Feb 2026 11:00 UTC+8 (start not stated). Press kit/logo pack not found; Media Center has wallpapers/videos/music only."
+        "third_party_verification": "Verified 2027-01-01 from official sources only: aniimo.com, Steam app 4126040, official social channels. Global Closed Beta began 9 Jul 2026 09:00 UTC+8 with data wipe; Second Closed Beta ended 6 Feb 2026 11:00 UTC+8 (start not stated). Press kit/logo pack not found; Media Center has wallpapers/videos/music only. Publisher unified 2027-01-01: official Pawprint notification states publisher changed effective 15 Apr 2026 from Kingsglory Singapore Private Limited to Pawprint Interactive Entertainment Pte. Ltd. (Pawprint Studio); FunPlus official reveal page states Kingsglory is a publishing label established by FunPlus. Logo shown for local documentation identification from that FunPlus page; authorized asset still pending."
       },
       "sources": [
         {
@@ -175,6 +184,16 @@
           "name": "Aniimo official Discord invite",
           "url": "https://discord.com/invite/aniimo",
           "note": "Preview loaded 2027-01-01; not joined."
+        },
+        {
+          "name": "Pawprint Studio — Notification of Aniimo's New Publisher",
+          "url": "https://pawprintstudio.com/aniimo-publisher-notification",
+          "note": "Official: publisher changed effective 15 Apr 2026 from Kingsglory Singapore Private Limited to Pawprint Interactive Entertainment Pte. Ltd.; Kingsglory ceased operating that date. Checked 2027-01-01."
+        },
+        {
+          "name": "FunPlus — Aniimo revealed at Xbox Games Showcase",
+          "url": "https://funplus.com/aniimo-revealed-at-xbox-games-showcase/",
+          "note": "Official FunPlus page: Kingsglory is a publishing label established by FunPlus; Aniimo developed by Pawprint Studio. Logo image source for local documentation identification, recorded 2027-01-01."
         }
       ],
       "seo": {
@@ -1065,7 +1084,8 @@
             "source_page": "https://www.igdb.com/games/arknights-endfield/presskit",
             "recorded_on": "2027-01-01",
             "dimensions": "1280x640",
-            "usage": "Local documentation identification only. Not an authorized press-kit asset; replace with an authorized file or obtain authorization before any public/commercial launch."
+            "usage": "Local documentation identification only. Not an authorized press-kit asset; replace with an authorized file or obtain authorization before any public/commercial launch.",
+            "source_name": "IGDB press-kit page"
           }
         },
         "cover_image": {

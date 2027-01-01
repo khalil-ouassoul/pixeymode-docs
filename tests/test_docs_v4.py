@@ -71,7 +71,13 @@ class TestDocsV4(unittest.TestCase):
                 self.assertIn("not official artwork", page)
                 self.assertIn("Season 2 key visual", page)  # official visual source recorded; cover itself is original Pixeymode artwork
                 self.assertTrue((ROOT / "assets/covers/aniimo.webp").exists())
-                self.assertIn("assets/logos/aniimo.png", page)
+                self.assertIn("assets/logos/aniimo.svg", page)
+                self.assertIn("logo-slot filled", page)
+                self.assertIn("local documentation identification", page)
+                self.assertIn("FunPlus official Aniimo reveal page", page)
+                self.assertIn("publisher since 15 Apr 2026", page)
+                self.assertNotIn("published by Kingsglory", page)
+                self.assertTrue((ROOT / "assets/logos/aniimo.svg").exists())
             else:
                 # no local asset yet: marked empty wordmark slot + cover slot ready
                 self.assertIn(f"assets/logos/{g['slug']}.png", page, g["slug"])
