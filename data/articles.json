@@ -692,6 +692,493 @@
           "checked_on": "2027-01-01"
         }
       ]
+    },
+    {
+      "slug": "aniimo-beginner-guide",
+      "game_slug": "aniimo",
+      "type": "guide",
+      "title": "Aniimo — Beginner Guide: What We Know Officially",
+      "status": "draft_unverified",
+      "prepared_on": "2027-01-01",
+      "imported_on": "2027-01-01",
+      "source_file": "Official Aniimo pages checked 2027-01-01",
+      "label": "Beginner guide draft — official-source based, not hands-on; live-version details still to verify",
+      "summary": "A safe starting point built only from official Aniimo pages: what the game is, Twining, capture basics described officially, platforms and account continuity, plus a clear list of what still needs live verification.",
+      "claims_to_verify": [
+        "Current post-launch controls, menus and key bindings (the detailed handbook found is from the July 2025 closed beta and may differ from the live version)",
+        "Current capture rates, Aniipod economy, rewards and event availability in January 2027",
+        "Current system requirements and performance on each platform",
+        "Arabic language support (official launch FAQ lists English, Chinese and Japanese; Arabic is not confirmed)",
+        "Best starter Aniimo, tier lists and team compositions (no hands-on testing yet)"
+      ],
+      "sources": [
+        {
+          "name": "Aniimo official — Welcome / FAQ",
+          "url": "https://www.aniimo.com/newslist/detail/qU2hHD9M"
+        },
+        {
+          "name": "Aniimo official — Live on PC & Console",
+          "url": "https://www.aniimo.com/newslist/detail/100115"
+        },
+        {
+          "name": "Aniimo official — Letter from the Dev Team",
+          "url": "https://www.aniimo.com/newslist/detail/100064"
+        },
+        {
+          "name": "Aniimo official — Beta Survival Handbook (2025 test, historical)",
+          "url": "https://aniimo.com/newslist/detail/tipvtviq"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Developed by Pawprint Studio and published by Kingsglory; free-to-play Action RPG / open-world ARPG about capturing and bonding with Aniimo.",
+          "source_name": "Aniimo official Welcome / FAQ",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Official launch announcement: PC, console and Xbox cloud gaming on September 16; mobile on September 23 (year context 2026 in the dev letter).",
+          "source_name": "Aniimo official dev-team letter",
+          "source_url": "https://www.aniimo.com/newslist/detail/100064",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Live platforms named officially: Windows PC, Steam, Epic Games Store, PS5 and Xbox; mobile iOS and Android, with PC/mobile shared data and same-account continuation.",
+          "source_name": "Aniimo official launch notice",
+          "source_url": "https://www.aniimo.com/newslist/detail/100115",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Twining lets a Pathfinder merge/become an Aniimo and gain abilities; official material describes Command Mode and Twine Mode.",
+          "source_name": "Aniimo official Welcome + Beta Handbook",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Internet connection is required; launch languages stated officially were English, Chinese and Japanese.",
+          "source_name": "Aniimo official FAQ",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What Aniimo is",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Aniimo is a free-to-play open-world Action RPG developed by Pawprint Studio and published by Kingsglory. You play as a Pathfinder in Idyll, capturing and bonding with creatures called Aniimo, exploring, solving puzzles and battling. This guide is based on official sources only and is not a hands-on review."
+            }
+          ]
+        },
+        {
+          "heading": "The idea to understand first: Twining",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Aniimo's defining feature is Twining: instead of only commanding a creature, you can merge with an Aniimo and take its form, gaining its abilities and seeing the world from its point of view. Official material describes two combat approaches — Command Mode, where you direct your Aniimo, and Twine Mode, where you transform and fight in real time. Exact current controls must be checked in the live version before this guide gives key-by-key instructions."
+            }
+          ]
+        },
+        {
+          "heading": "Capture basics, as described officially",
+          "blocks": [
+            {
+              "type": "item",
+              "text": "Study the Aniimo first: official beta material says each Aniimo can require a different approach, using behaviour, traps and the environment."
+            },
+            {
+              "type": "item",
+              "text": "Approach carefully: the official beta handbook lists stealth or sleeping targets, Break damage in combat, better Aniipods and Researcher Level skills as ways to improve capture chances. Treat the exact numbers as unverified for the live version."
+            },
+            {
+              "type": "item",
+              "text": "Mind type counters: fire, water, grass and lightning counters were described officially for Alpha battles; build a balanced roster rather than relying on one type."
+            },
+            {
+              "type": "item",
+              "text": "Grow your team through care, training and evolution; official launch material says training was simplified, but current costs and caps still need live checking."
+            }
+          ]
+        },
+        {
+          "heading": "Your first sessions: a cautious checklist",
+          "blocks": [
+            {
+              "type": "item",
+              "text": "Use the same account on every platform you plan to play on, because official launch information says PC and mobile share data."
+            },
+            {
+              "type": "item",
+              "text": "Follow the story and Journey quests first; official launch notes say quest guidance was rebuilt to fix vague requirements and progression blockers."
+            },
+            {
+              "type": "item",
+              "text": "Collect Aniipods through exploration, quests and shops before spending premium resources; exact current sources and prices are unverified here."
+            },
+            {
+              "type": "item",
+              "text": "Do not chase tier lists yet. Pixeymode has not tested the live version hands-on, so any 'best starter' claim would be invented."
+            },
+            {
+              "type": "item",
+              "text": "Keep your account safe: official launch guidance warns never to share your account, scan unfamiliar QR codes or click unofficial links."
+            }
+          ]
+        },
+        {
+          "heading": "What we still need to verify in the live game",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Current controls and menus, capture rates, Aniipod economy, rewards, system requirements, Arabic language support and starter recommendations remain unverified. They will only be added after checking the live version or a dated official page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "aniimo-platforms-where-to-play",
+      "game_slug": "aniimo",
+      "type": "guide",
+      "title": "Aniimo Platforms — Where to Play and How to Choose",
+      "status": "draft_unverified",
+      "prepared_on": "2027-01-01",
+      "imported_on": "2027-01-01",
+      "source_file": "Official Aniimo pages checked 2027-01-01",
+      "label": "Platform guide draft — official-source based; performance and store details still to verify",
+      "summary": "Officially named platforms, launch timing, shared PC/mobile data and a practical way to choose where to start, without invented performance claims.",
+      "claims_to_verify": [
+        "Current post-launch controls, menus and key bindings (the detailed handbook found is from the July 2025 closed beta and may differ from the live version)",
+        "Current capture rates, Aniipod economy, rewards and event availability in January 2027",
+        "Current system requirements and performance on each platform",
+        "Arabic language support (official launch FAQ lists English, Chinese and Japanese; Arabic is not confirmed)",
+        "Best starter Aniimo, tier lists and team compositions (no hands-on testing yet)"
+      ],
+      "sources": [
+        {
+          "name": "Aniimo official — Welcome / FAQ",
+          "url": "https://www.aniimo.com/newslist/detail/qU2hHD9M"
+        },
+        {
+          "name": "Aniimo official — Live on PC & Console",
+          "url": "https://www.aniimo.com/newslist/detail/100115"
+        },
+        {
+          "name": "Aniimo official — Letter from the Dev Team",
+          "url": "https://www.aniimo.com/newslist/detail/100064"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Developed by Pawprint Studio and published by Kingsglory; free-to-play Action RPG / open-world ARPG about capturing and bonding with Aniimo.",
+          "source_name": "Aniimo official Welcome / FAQ",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Official launch announcement: PC, console and Xbox cloud gaming on September 16; mobile on September 23 (year context 2026 in the dev letter).",
+          "source_name": "Aniimo official dev-team letter",
+          "source_url": "https://www.aniimo.com/newslist/detail/100064",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Live platforms named officially: Windows PC, Steam, Epic Games Store, PS5 and Xbox; mobile iOS and Android, with PC/mobile shared data and same-account continuation.",
+          "source_name": "Aniimo official launch notice",
+          "source_url": "https://www.aniimo.com/newslist/detail/100115",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Twining lets a Pathfinder merge/become an Aniimo and gain abilities; official material describes Command Mode and Twine Mode.",
+          "source_name": "Aniimo official Welcome + Beta Handbook",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Internet connection is required; launch languages stated officially were English, Chinese and Japanese.",
+          "source_name": "Aniimo official FAQ",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Officially named platforms",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Official launch material names Windows PC, Steam, Epic Games Store, PS5 and Xbox for the PC/console launch, with iOS and Android mobile following. The dev-team letter also mentions Xbox cloud gaming. Always download from the official site or your platform's official store."
+            }
+          ]
+        },
+        {
+          "heading": "Launch timing, with the year kept explicit",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The official dev-team letter says Aniimo launched worldwide on PC, console and Xbox cloud gaming on September 16, with mobile arriving September 23, in the launch context of 2026. If you are reading this later, check the official news page for the current version and maintenance notices instead of relying on launch-week rewards."
+            }
+          ]
+        },
+        {
+          "heading": "One account across PC and mobile",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Official launch information says PC and mobile share the same data: create a character on PC, sign in on mobile with the same account, and continue where you left off. That makes your starting platform a comfort choice, not a permanent lock-in — but console-to-mobile account details still need explicit official confirmation in this documentation."
+            }
+          ]
+        },
+        {
+          "heading": "How to choose",
+          "blocks": [
+            {
+              "type": "item",
+              "text": "Choose PC if you want mouse/keyboard and the widest store choice (Windows, Steam, Epic)."
+            },
+            {
+              "type": "item",
+              "text": "Choose PS5 or Xbox if you prefer a controller and a living-room setup."
+            },
+            {
+              "type": "item",
+              "text": "Choose mobile if short sessions matter most, and check your device against official requirements first."
+            },
+            {
+              "type": "item",
+              "text": "Whatever you choose, an internet connection is required, and launch languages stated officially were English, Chinese and Japanese; Arabic support is unverified."
+            }
+          ]
+        },
+        {
+          "heading": "Before you download",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Check storage and system requirements on the official page for your platform, keep a stable connection for first login, and never pay anyone or enter a verification code to claim rewards — official guidance says rewards come through official events and in-game mail."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "aniimo-beginner-guide-ar",
+      "game_slug": "aniimo",
+      "type": "guide",
+      "title": "Aniimo — دليل المبتدئين: شنو عارفين رسمياً",
+      "status": "draft_unverified",
+      "prepared_on": "2027-01-01",
+      "imported_on": "2027-01-01",
+      "source_file": "Official Aniimo pages checked 2027-01-01",
+      "label": "مسودة دليل مبتدئين — مصادر رسمية فقط، ماشي تجربة لعب؛ تفاصيل النسخة الحية مازالت للتحقق",
+      "summary": "بداية آمنة مبنية غير على صفحات Aniimo الرسمية: شنو هي اللعبة، Twining، أساسيات الإمساك، المنصات واستمرارية الحساب، مع لائحة واضحة لشنو مازال خاصو يتحقق.",
+      "claims_to_verify": [
+        "Current post-launch controls, menus and key bindings (the detailed handbook found is from the July 2025 closed beta and may differ from the live version)",
+        "Current capture rates, Aniipod economy, rewards and event availability in January 2027",
+        "Current system requirements and performance on each platform",
+        "Arabic language support (official launch FAQ lists English, Chinese and Japanese; Arabic is not confirmed)",
+        "Best starter Aniimo, tier lists and team compositions (no hands-on testing yet)"
+      ],
+      "sources": [
+        {
+          "name": "Aniimo official — Welcome / FAQ",
+          "url": "https://www.aniimo.com/newslist/detail/qU2hHD9M"
+        },
+        {
+          "name": "Aniimo official — Live on PC & Console",
+          "url": "https://www.aniimo.com/newslist/detail/100115"
+        },
+        {
+          "name": "Aniimo official — Letter from the Dev Team",
+          "url": "https://www.aniimo.com/newslist/detail/100064"
+        },
+        {
+          "name": "Aniimo official — Beta Survival Handbook (2025 test, historical)",
+          "url": "https://aniimo.com/newslist/detail/tipvtviq"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Developed by Pawprint Studio and published by Kingsglory; free-to-play Action RPG / open-world ARPG about capturing and bonding with Aniimo.",
+          "source_name": "Aniimo official Welcome / FAQ",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Official launch announcement: PC, console and Xbox cloud gaming on September 16; mobile on September 23 (year context 2026 in the dev letter).",
+          "source_name": "Aniimo official dev-team letter",
+          "source_url": "https://www.aniimo.com/newslist/detail/100064",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Live platforms named officially: Windows PC, Steam, Epic Games Store, PS5 and Xbox; mobile iOS and Android, with PC/mobile shared data and same-account continuation.",
+          "source_name": "Aniimo official launch notice",
+          "source_url": "https://www.aniimo.com/newslist/detail/100115",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Twining lets a Pathfinder merge/become an Aniimo and gain abilities; official material describes Command Mode and Twine Mode.",
+          "source_name": "Aniimo official Welcome + Beta Handbook",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Internet connection is required; launch languages stated officially were English, Chinese and Japanese.",
+          "source_name": "Aniimo official FAQ",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "شنو هي Aniimo؟",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Aniimo هي لعبة Action RPG في عالم مفتوح، مجانية، من تطوير Pawprint Studio ونشر Kingsglory. كتلعب بشخصية Pathfinder في عالم Idyll، وكتجمع وكترتبط بمخلوقات سميتها Aniimo، وكتستكشف وكتحل الألغاز وكتقاتل. هاد الدليل مبني غير على مصادر رسمية، وماشي تجربة لعب شخصية."
+            }
+          ]
+        },
+        {
+          "heading": "الفكرة الأولى: Twining",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "أهم خاصية هي Twining: ما كتبقاش غير كتعطي الأوامر للمخلوق، بل كتندمج معاه وكتاخد الشكل ديالو وكتستعمل القدرات ديالو وكتشوف العالم من عينيه. المصادر الرسمية كتذكر Command Mode وTwine Mode. الأزرار والقوائم الحالية خاصها تتحقق في النسخة الحية قبل ما نعطيو تعليمات دقيقة."
+            }
+          ]
+        },
+        {
+          "heading": "أساسيات الإمساك كما وصفها المصدر الرسمي",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "ادرس الـAniimo قبل ما تقرب، حيت كل واحد يقدر يحتاج طريقة مختلفة. الاقتراب بالتخفي، إضعاف الهدف في القتال، استعمال Aniipod أحسن وتطوير Researcher Level مذكورين في دليل البيتا الرسمي، ولكن الأرقام الحالية غير مؤكدة. انتبه أيضاً لمضادات الأنواع: النار والماء والعشب والبرق."
+            }
+          ]
+        },
+        {
+          "heading": "أول جلساتك: قائمة حذرة",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "استعمل نفس الحساب في المنصات اللي غادي تلعب فيها، حيت المصدر الرسمي كيقول PC والموبايل كيتشاركو نفس البيانات. تبع القصة ومهام Journey أولاً، واجمع Aniipods من الاستكشاف والمهام قبل ما تصرف موارد مهمة. ما تتبعش قوائم الأفضل دابا، حيت Pixeymode ما جرباتش النسخة الحية بيدها."
+            }
+          ]
+        },
+        {
+          "heading": "شنو مازال خاصو يتحقق؟",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "الأزرار والقوائم الحالية، نسب الإمساك، اقتصاد Aniipod، المكافآت، متطلبات النظام، دعم اللغة العربية وأفضل بداية، كلها مازالت unverified حتى تتحقق في النسخة الحية أو صفحة رسمية مؤرخة."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "aniimo-platforms-where-to-play-ar",
+      "game_slug": "aniimo",
+      "type": "guide",
+      "title": "Aniimo — المنصات: فين تلعب وكيفاش تختار",
+      "status": "draft_unverified",
+      "prepared_on": "2027-01-01",
+      "imported_on": "2027-01-01",
+      "source_file": "Official Aniimo pages checked 2027-01-01",
+      "label": "مسودة دليل منصات — مصادر رسمية فقط؛ الأداء وتفاصيل المتاجر مازالت للتحقق",
+      "summary": "المنصات المذكورة رسمياً، توقيت الإطلاق، مشاركة البيانات بين PC والموبايل، وطريقة عملية للاختيار بلا ادعاءات أداء مخترعة.",
+      "claims_to_verify": [
+        "Current post-launch controls, menus and key bindings (the detailed handbook found is from the July 2025 closed beta and may differ from the live version)",
+        "Current capture rates, Aniipod economy, rewards and event availability in January 2027",
+        "Current system requirements and performance on each platform",
+        "Arabic language support (official launch FAQ lists English, Chinese and Japanese; Arabic is not confirmed)",
+        "Best starter Aniimo, tier lists and team compositions (no hands-on testing yet)"
+      ],
+      "sources": [
+        {
+          "name": "Aniimo official — Welcome / FAQ",
+          "url": "https://www.aniimo.com/newslist/detail/qU2hHD9M"
+        },
+        {
+          "name": "Aniimo official — Live on PC & Console",
+          "url": "https://www.aniimo.com/newslist/detail/100115"
+        },
+        {
+          "name": "Aniimo official — Letter from the Dev Team",
+          "url": "https://www.aniimo.com/newslist/detail/100064"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Developed by Pawprint Studio and published by Kingsglory; free-to-play Action RPG / open-world ARPG about capturing and bonding with Aniimo.",
+          "source_name": "Aniimo official Welcome / FAQ",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Official launch announcement: PC, console and Xbox cloud gaming on September 16; mobile on September 23 (year context 2026 in the dev letter).",
+          "source_name": "Aniimo official dev-team letter",
+          "source_url": "https://www.aniimo.com/newslist/detail/100064",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Live platforms named officially: Windows PC, Steam, Epic Games Store, PS5 and Xbox; mobile iOS and Android, with PC/mobile shared data and same-account continuation.",
+          "source_name": "Aniimo official launch notice",
+          "source_url": "https://www.aniimo.com/newslist/detail/100115",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Twining lets a Pathfinder merge/become an Aniimo and gain abilities; official material describes Command Mode and Twine Mode.",
+          "source_name": "Aniimo official Welcome + Beta Handbook",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Internet connection is required; launch languages stated officially were English, Chinese and Japanese.",
+          "source_name": "Aniimo official FAQ",
+          "source_url": "https://www.aniimo.com/newslist/detail/qU2hHD9M",
+          "checked_on": "2027-01-01"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "المنصات المذكورة رسمياً",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "المصادر الرسمية كتذكر Windows PC وSteam وEpic Games Store وPS5 وXbox، ومن بعد iOS وAndroid للموبايل، مع Xbox cloud gaming في رسالة فريق التطوير. حمّل دائماً من الموقع الرسمي أو متجر منصتك الرسمي."
+            }
+          ]
+        },
+        {
+          "heading": "توقيت الإطلاق",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "رسالة فريق التطوير الرسمية كتقول الإطلاق العالمي على PC والكونسول وXbox cloud كان في 16 شتنبر، والموبايل في 23 شتنبر، في سياق إطلاق 2026. إلا قريتي هادشي من بعد، شوف صفحة الأخبار الرسمية للنسخة الحالية."
+            }
+          ]
+        },
+        {
+          "heading": "حساب واحد بين PC والموبايل",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "المعلومات الرسمية كتقول PC والموبايل كيتشاركو نفس البيانات: صاوب شخصية في PC، دخل بنفس الحساب في الموبايل، وكمل منين وقفتي. تفاصيل ربط الكونسول بالموبايل مازالت خاصها تأكيد رسمي صريح في هاد التوثيق."
+            }
+          ]
+        },
+        {
+          "heading": "كيفاش تختار؟",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "اختار PC إلا بغيتي فأرة ولوحة مفاتيح، PS5 ولا Xbox إلا فضلتي يد التحكم، والموبايل إلا كانت الجلسات القصيرة أهم. في جميع الحالات خاصك اتصال بالإنترنت، واللغات المذكورة رسمياً عند الإطلاق هي الإنجليزية والصينية واليابانية؛ العربية غير مؤكدة."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
