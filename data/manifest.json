@@ -252,7 +252,7 @@
     {
       "slug": "world-of-sea-battle",
       "title": "World of Sea Battle",
-      "sha256": "d5c79db502de5adc1cc7cb58839f459b164675aebb1bacd8888892358147dce7",
+      "sha256": "1bf59232d37702ff16d799be1a9ae83f206e3fb0b093f0b42bdb8e44d3c5444d",
       "page": "games/world-of-sea-battle.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -261,7 +261,7 @@
     {
       "slug": "world-of-tanks",
       "title": "World of Tanks",
-      "sha256": "14d356fdfdcd9f4b3c115f8a29032e368e21678ad9bd72a78465299eb15f28b5",
+      "sha256": "b094a4d6c1a880be80a0c9aa7642180c1c5b27f53b7a6aca565d84724fd81363",
       "page": "games/world-of-tanks.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -270,7 +270,7 @@
     {
       "slug": "world-of-tanks-heat",
       "title": "World of Tanks HEAT",
-      "sha256": "834aa67765a2a4c744a87681170fe0baec4650f9fb1386897a367275c9679af5",
+      "sha256": "1ba1778a0b924c40a6aee2a69b4fe464792411cec6aab326741e0285e20b3de8",
       "page": "games/world-of-tanks-heat.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -279,7 +279,7 @@
     {
       "slug": "wuthering-waves",
       "title": "Wuthering Waves",
-      "sha256": "949091e306c101a791f4ed230ccbb231a4088ddb6265f635f5ee4987d1dc9597",
+      "sha256": "1e17b114765bb4ae6f1f5b33344591b4ce6e21bba9b90330b6427cc3b9701eb9",
       "page": "games/wuthering-waves.html",
       "completeness_percent": 69,
       "verified_links": 5,
@@ -288,7 +288,7 @@
     {
       "slug": "zenless-zone-zero",
       "title": "Zenless Zone Zero",
-      "sha256": "a4512dc1bf2299e770e2d9e8769d4351ebd9ba002da9ae09d79966911d5dd949",
+      "sha256": "58fc965f682faaa477eafb73fc075c7881ce3f6d2f3efb13cda60980d95ecc51",
       "page": "games/zenless-zone-zero.html",
       "completeness_percent": 62,
       "verified_links": 4,

@@ -611,6 +611,8 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Country demand SEO: final stage 7 (5 games)",
+         "Final stage 7 country demand added to Section 6 of World of Sea Battle, World of Tanks, World of Tanks HEAT, Wuthering Waves and Zenless Zone Zero with open worldwide ranking, metric types kept separate, every number sourced and dated, unavailable stated. All 32 games now carry country demand. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: stage 6 (5 games)",
          "Stage 6 country demand added to Section 6 of Star Trek Fleet Command, Taonga: The Island Farm, Three Kingdoms: Strategy for the World, War Thunder and Where Winds Meet with open worldwide ranking, metric types kept separate, every number sourced and dated, unavailable stated. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: stage 5 (5 games)",

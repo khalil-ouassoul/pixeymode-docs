@@ -9738,7 +9738,168 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking: United States 45.71% of worldofseabattle.com visits leads by a wide margin, then India 3.87%, Germany 2.94%, Indonesia 2.88% and Portugal 2.17% (SEMrush, Nov 2026, 456.45K visits). Steam country estimate agrees on the leader: United States 21%, Russia 17%, Germany 8.6%, France 4.2%, Poland 3.5% (GameSensor, 1 Jan 2027).",
+            "English-blog targeting: United States-first, with English 37% of Steam review language ahead of Russian 24% and German 8% (GameSensor, 1 Jan 2027); keyword volume for world of sea battle is 2,900/month with database scope unspecified, so it is not a country split (SEMrush, Nov 2026).",
+            "Secondary example check: Japan, Thailand and UAE are not in any published top-5 above and are publicly unavailable, not zero, checked 2027-01-01."
+          ],
+          "tables": [
+            {
+              "title": "Website traffic share by country (worldofseabattle.com)",
+              "metric": "Website traffic share % of visits (not search volume)",
+              "source_name": "SEMrush worldofseabattle.com overview",
+              "source_url": "https://www.semrush.com/website/worldofseabattle.com/overview/",
+              "date": "Nov 2026 data, updated 11 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "United States",
+                  "45.71% (208.62K)",
+                  "Traffic share"
+                ],
+                [
+                  "India",
+                  "3.87%",
+                  "Traffic share"
+                ],
+                [
+                  "Germany",
+                  "2.94%",
+                  "Traffic share"
+                ],
+                [
+                  "Indonesia",
+                  "2.88%",
+                  "Traffic share"
+                ],
+                [
+                  "Portugal",
+                  "2.17%",
+                  "Traffic share"
+                ]
+              ]
+            },
+            {
+              "title": "Keyword volume, database scope unspecified",
+              "metric": "SEMrush keyword volume; public overview does not state the database country (not worldwide, not a country split)",
+              "source_name": "SEMrush worldofseabattle.com overview",
+              "source_url": "https://www.semrush.com/website/worldofseabattle.com/overview/",
+              "date": "Nov 2026 data, updated 11 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "world of sea battle",
+                  "2,900/month",
+                  "Keyword volume, position 2, 53.98% of organic traffic"
+                ]
+              ]
+            },
+            {
+              "title": "Steam country estimate",
+              "metric": "GameSensor estimate from review language and author country (proxy, not search)",
+              "source_name": "GameSensor World of Sea Battle",
+              "source_url": "https://gamesensor.info/app/2948190",
+              "date": "1 Jan 2027, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "United States",
+                  "21%",
+                  "Steam country estimate"
+                ],
+                [
+                  "Russia",
+                  "17%",
+                  "Steam country estimate"
+                ],
+                [
+                  "Germany",
+                  "8.6%",
+                  "Steam country estimate"
+                ],
+                [
+                  "France",
+                  "4.2%",
+                  "Steam country estimate"
+                ],
+                [
+                  "Poland",
+                  "3.5%",
+                  "Steam country estimate"
+                ]
+              ]
+            },
+            {
+              "title": "Steam review language share",
+              "metric": "Steam review language share (language, not country)",
+              "source_name": "GameSensor World of Sea Battle",
+              "source_url": "https://gamesensor.info/app/2948190",
+              "date": "1 Jan 2027, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "English",
+                  "37%",
+                  "Steam review language share"
+                ],
+                [
+                  "Russian",
+                  "24%",
+                  "Steam review language share"
+                ],
+                [
+                  "German",
+                  "8%",
+                  "Steam review language share"
+                ],
+                [
+                  "Chinese",
+                  "7%",
+                  "Steam review language share"
+                ]
+              ]
+            },
+            {
+              "title": "Steam concurrent players",
+              "metric": "Steam concurrent players (activity, not country demand)",
+              "source_name": "RageQuit World of Sea Battle Steam charts",
+              "source_url": "https://ragequit.gg/steam-charts/world-of-sea-battle/",
+              "date": "1 Jan 2027 13:29 UTC, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Worldwide",
+                  "2,647 concurrent; median daily peak 2,304 in 30 days to 31 Dec 2026",
+                  "Steam concurrent players"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "Google Trends country index: publicly unavailable, direct Explore was sign-in gated and no dated republication was found, checked live 2027-01-01.",
+            "App rank and spend by country: publicly unavailable for this PC title, checked 2027-01-01.",
+            "Japan, Thailand and UAE demand data: publicly unavailable, checked 2027-01-01."
+          ],
+          "sources": [
+            {
+              "name": "SEMrush worldofseabattle.com overview",
+              "url": "https://www.semrush.com/website/worldofseabattle.com/overview/"
+            },
+            {
+              "name": "GameSensor World of Sea Battle",
+              "url": "https://gamesensor.info/app/2948190"
+            },
+            {
+              "name": "RageQuit World of Sea Battle Steam charts",
+              "url": "https://ragequit.gg/steam-charts/world-of-sea-battle/"
+            }
+          ]
+        }
       }
     },
     {
@@ -9878,7 +10039,192 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking: on the larger worldoftanks.eu domain (7.04M visits) Ukraine 16.99% leads, then Germany 13.79%, United States 12.07%, Poland 10.46% and Czechia 5.77%; on worldoftanks.com (1.57M visits) United States 43.54% leads, then Brazil 14.2%, Japan 5.86%, Canada 4.57% and Germany 4.2% (SEMrush, Nov 2026). Domain shares are not merged without weighting by visits.",
+            "English-blog targeting: United States is large on both domains; keyword volume for world of tanks is 18,100/month on the .com overview with database scope unspecified, while Russian танки is 74,000/month and wot is 40,500/month on the .eu overview (SEMrush, Nov 2026).",
+            "Secondary example check: Japan is 5.86% of .com traffic only; Thailand and UAE are not in the published top-5 lists and are publicly unavailable, checked 2027-01-01. World of Tanks Blitz ranks are a separate title and are excluded."
+          ],
+          "tables": [
+            {
+              "title": "Website traffic share by country (worldoftanks.eu)",
+              "metric": "Website traffic share % of visits on the .eu domain (not search volume)",
+              "source_name": "SEMrush worldoftanks.eu overview",
+              "source_url": "https://www.semrush.com/website/worldoftanks.eu/overview/",
+              "date": "Nov 2026 data, updated 11 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Ukraine",
+                  "16.99% (1.2M)",
+                  "Traffic share"
+                ],
+                [
+                  "Germany",
+                  "13.79%",
+                  "Traffic share"
+                ],
+                [
+                  "United States",
+                  "12.07%",
+                  "Traffic share"
+                ],
+                [
+                  "Poland",
+                  "10.46%",
+                  "Traffic share"
+                ],
+                [
+                  "Czechia",
+                  "5.77%",
+                  "Traffic share"
+                ]
+              ]
+            },
+            {
+              "title": "Website traffic share by country (worldoftanks.com)",
+              "metric": "Website traffic share % of visits on the .com domain (not search volume)",
+              "source_name": "SEMrush worldoftanks.com overview",
+              "source_url": "https://www.semrush.com/website/worldoftanks.com/overview/",
+              "date": "Nov 2026 data, updated 11 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "United States",
+                  "43.54% (684.24K)",
+                  "Traffic share"
+                ],
+                [
+                  "Brazil",
+                  "14.2%",
+                  "Traffic share"
+                ],
+                [
+                  "Japan",
+                  "5.86%",
+                  "Traffic share"
+                ],
+                [
+                  "Canada",
+                  "4.57%",
+                  "Traffic share"
+                ],
+                [
+                  "Germany",
+                  "4.2%",
+                  "Traffic share"
+                ]
+              ]
+            },
+            {
+              "title": "Keyword volume, database scope unspecified",
+              "metric": "SEMrush keyword volume; public overviews do not state the database country (not worldwide, not a country split)",
+              "source_name": "SEMrush worldoftanks.com overview",
+              "source_url": "https://www.semrush.com/website/worldoftanks.com/overview/",
+              "date": "Nov 2026 data, updated 11 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "world of tanks",
+                  "18,100/month",
+                  "Keyword volume, position 1 on .com"
+                ],
+                [
+                  "танки",
+                  "74,000/month",
+                  "Russian keyword volume on .eu"
+                ],
+                [
+                  "wot",
+                  "40,500/month",
+                  "Keyword volume on .eu"
+                ]
+              ]
+            },
+            {
+              "title": "Interest share by country, low confidence",
+              "metric": "Interest share with unclear methodology and date (conflicts with .eu traffic where Ukraine leads; reported, not resolved)",
+              "source_name": "Icon Era World of Tanks statistics",
+              "source_url": "https://icon-era.com/statistics/world-of-tanks/",
+              "date": "Page last updated about 186 days before 1 Jan 2027, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Russia",
+                  "22%",
+                  "Interest share, low confidence"
+                ],
+                [
+                  "Germany",
+                  "14%",
+                  "Interest share, low confidence"
+                ],
+                [
+                  "Poland",
+                  "11%",
+                  "Interest share, low confidence"
+                ],
+                [
+                  "Czechia",
+                  "9%",
+                  "Interest share, low confidence"
+                ],
+                [
+                  "Ukraine",
+                  "8%",
+                  "Interest share, low confidence"
+                ],
+                [
+                  "United States",
+                  "7%",
+                  "Interest share, low confidence"
+                ]
+              ]
+            },
+            {
+              "title": "Steam concurrent players",
+              "metric": "Steam concurrent players (activity, not country demand; no country split published)",
+              "source_name": "SteamCharts World of Tanks",
+              "source_url": "https://steamcharts.com/app/1407200",
+              "date": "Last 30 days to about 1 Jan 2027, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Worldwide",
+                  "Average 10,397 concurrent, peak 19,518",
+                  "Steam concurrent players"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "Spend by country: publicly unavailable from a credible dated public source, checked 2027-01-01.",
+            "App rank for the main game: publicly unavailable; published ranks are for World of Tanks Blitz, a separate title, and are excluded.",
+            "Thailand and UAE demand data: publicly unavailable, checked 2027-01-01."
+          ],
+          "sources": [
+            {
+              "name": "SEMrush worldoftanks.eu overview",
+              "url": "https://www.semrush.com/website/worldoftanks.eu/overview/"
+            },
+            {
+              "name": "SEMrush worldoftanks.com overview",
+              "url": "https://www.semrush.com/website/worldoftanks.com/overview/"
+            },
+            {
+              "name": "Icon Era World of Tanks statistics",
+              "url": "https://icon-era.com/statistics/world-of-tanks/"
+            },
+            {
+              "name": "SteamCharts World of Tanks",
+              "url": "https://steamcharts.com/app/1407200"
+            }
+          ]
+        }
       }
     },
     {
@@ -10018,7 +10364,125 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking: only a Steam country estimate is public — United States 17% and China 17% tied first, then Russia 10%, Germany 9.3% and France 3.6% (GameSensor, 1 Jan 2027, estimated about 200K players). Website traffic share, keyword volume and Trends index are publicly unavailable.",
+            "English-blog targeting: English is 31% of Steam review language, ahead of Chinese 21%, Russian 14%, German 10% and Japanese 5% (GameSensor, 1 Jan 2027), so English demand exists but the audience is multilingual and still small.",
+            "Secondary example check: Japan is visible only as 5% review language; Thailand and UAE are publicly unavailable, checked 2027-01-01."
+          ],
+          "tables": [
+            {
+              "title": "Steam country estimate",
+              "metric": "GameSensor estimate from review language and author country (proxy, not search)",
+              "source_name": "GameSensor World of Tanks HEAT",
+              "source_url": "https://gamesensor.info/app/2100280",
+              "date": "1 Jan 2027, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "United States",
+                  "17%",
+                  "Steam country estimate"
+                ],
+                [
+                  "China",
+                  "17%",
+                  "Steam country estimate"
+                ],
+                [
+                  "Russia",
+                  "10%",
+                  "Steam country estimate"
+                ],
+                [
+                  "Germany",
+                  "9.3%",
+                  "Steam country estimate"
+                ],
+                [
+                  "France",
+                  "3.6%",
+                  "Steam country estimate"
+                ]
+              ]
+            },
+            {
+              "title": "Steam review language share",
+              "metric": "Steam review language share (language, not country)",
+              "source_name": "GameSensor World of Tanks HEAT",
+              "source_url": "https://gamesensor.info/app/2100280",
+              "date": "1 Jan 2027, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "English",
+                  "31%",
+                  "Steam review language share"
+                ],
+                [
+                  "Chinese",
+                  "21%",
+                  "Steam review language share"
+                ],
+                [
+                  "Russian",
+                  "14%",
+                  "Steam review language share"
+                ],
+                [
+                  "German",
+                  "10%",
+                  "Steam review language share"
+                ],
+                [
+                  "Japanese",
+                  "5%",
+                  "Steam review language share"
+                ]
+              ]
+            },
+            {
+              "title": "Steam concurrent players",
+              "metric": "Steam concurrent players (activity, not country demand)",
+              "source_name": "RageQuit World of Tanks HEAT Steam charts",
+              "source_url": "https://ragequit.gg/steam-charts/world-of-tanks-heat/",
+              "date": "30 Dec 2026 13:15 UTC, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Worldwide",
+                  "151 concurrent; Dec 2026 average 178, Nov 2026 average 137",
+                  "Steam concurrent players"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "Website traffic share, keyword volume and Google Trends country index: publicly unavailable, no indexed SEMrush overview for wotheat.com and direct Trends was sign-in gated, checked 2027-01-01.",
+            "App rank and spend by country: publicly unavailable, PC/console title with no mobile app, checked 2027-01-01.",
+            "Thailand and UAE demand data: publicly unavailable, checked 2027-01-01."
+          ],
+          "sources": [
+            {
+              "name": "GameSensor World of Tanks HEAT",
+              "url": "https://gamesensor.info/app/2100280"
+            },
+            {
+              "name": "RageQuit World of Tanks HEAT Steam charts",
+              "url": "https://ragequit.gg/steam-charts/world-of-tanks-heat/"
+            },
+            {
+              "name": "Wargaming World of Tanks HEAT announcement",
+              "url": "https://wargaming.com/en/news/wargaming-announces-world-of-tanks-heat/"
+            }
+          ]
+        }
       }
     },
     {
@@ -10181,7 +10645,250 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking: search intensity peaks in South Korea (Trends index 100), then Taiwan 37, China 24, Japan 24, Philippines 24 and Singapore 24 (ActivePlayer dated republication, updated 4 Dec 2026; relative index, not volume). Publisher-domain traffic is led by United States 39.57%, Taiwan 6.38%, China 6.21%, South Korea 5.83% and Japan 5.25% (SEMrush kurogames-global.com, Nov 2026; publisher-global domain, not game-only).",
+            "Spend and app strength sit in East Asia: overseas mobile revenue was Japan about 38%, South Korea about 28% and United States about 13% in Jun 2026 (Sensor Tower via secondary reports); Google Play Action rank was South Korea #5, Taiwan #9, Australia #10, Thailand #12 and Japan #14 on 16 Dec 2026 (Similarweb).",
+            "English-blog targeting: United States gives traffic volume but low Trends intensity (index 5); keyword volume for wuthering waves is 90,500/month with database scope unspecified (SEMrush, Nov 2026). Secondary example check: Thailand Trends index 18 with app rank #12; UAE current rank is publicly unavailable, checked 2027-01-01."
+          ],
+          "tables": [
+            {
+              "title": "Trends index by country (relative, dated republication)",
+              "metric": "Google Trends relative interest index 0-100 via dated public republication (not volume, not share)",
+              "source_name": "ActivePlayer Wuthering Waves",
+              "source_url": "https://activeplayer.io/wuthering-waves/",
+              "date": "Updated 4 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "South Korea",
+                  "100",
+                  "Trends index"
+                ],
+                [
+                  "Taiwan",
+                  "37",
+                  "Trends index"
+                ],
+                [
+                  "China",
+                  "24",
+                  "Trends index"
+                ],
+                [
+                  "Japan",
+                  "24",
+                  "Trends index"
+                ],
+                [
+                  "Philippines",
+                  "24",
+                  "Trends index"
+                ],
+                [
+                  "Singapore",
+                  "24",
+                  "Trends index"
+                ],
+                [
+                  "Hong Kong",
+                  "21",
+                  "Trends index"
+                ],
+                [
+                  "Malaysia",
+                  "20",
+                  "Trends index"
+                ],
+                [
+                  "Thailand",
+                  "18",
+                  "Trends index"
+                ],
+                [
+                  "United States",
+                  "5",
+                  "Trends index"
+                ]
+              ]
+            },
+            {
+              "title": "Website traffic share by country (kurogames-global.com)",
+              "metric": "Website traffic share % of visits on the publisher-global domain (not game-only, not search volume)",
+              "source_name": "SEMrush kurogames-global.com overview",
+              "source_url": "https://www.semrush.com/website/kurogames-global.com/overview/",
+              "date": "Nov 2026 data, updated 11 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "United States",
+                  "39.57% (638.56K)",
+                  "Traffic share"
+                ],
+                [
+                  "Taiwan",
+                  "6.38%",
+                  "Traffic share"
+                ],
+                [
+                  "China",
+                  "6.21%",
+                  "Traffic share"
+                ],
+                [
+                  "South Korea",
+                  "5.83%",
+                  "Traffic share"
+                ],
+                [
+                  "Japan",
+                  "5.25%",
+                  "Traffic share"
+                ]
+              ]
+            },
+            {
+              "title": "Keyword volume, database scope unspecified",
+              "metric": "SEMrush keyword volume; public overview does not state the database country (not worldwide, not a country split)",
+              "source_name": "SEMrush kurogames-global.com overview",
+              "source_url": "https://www.semrush.com/website/kurogames-global.com/overview/",
+              "date": "Nov 2026 data, updated 11 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "wuthering waves",
+                  "90,500/month",
+                  "Keyword volume, position 12"
+                ]
+              ]
+            },
+            {
+              "title": "Overseas mobile spend share by country",
+              "metric": "Overseas mobile revenue share excluding China (spend proxy, not search)",
+              "source_name": "Sensor Tower via Longbridge Wuthering Waves report",
+              "source_url": "https://longbridge.com/en/news/292142241",
+              "date": "Jun 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Japan",
+                  "About 38%",
+                  "Overseas mobile spend share"
+                ],
+                [
+                  "South Korea",
+                  "About 28%",
+                  "Overseas mobile spend share"
+                ],
+                [
+                  "United States",
+                  "About 13%",
+                  "Overseas mobile spend share"
+                ]
+              ]
+            },
+            {
+              "title": "Google Play Action rank by country",
+              "metric": "Google Play Action rank per country (rank, not share)",
+              "source_name": "Similarweb Wuthering Waves app",
+              "source_url": "https://www.similarweb.com/app/google/com.kurogame.wutheringwaves.global/",
+              "date": "16 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "South Korea",
+                  "#5",
+                  "Google Play Action rank"
+                ],
+                [
+                  "Taiwan",
+                  "#9",
+                  "Google Play Action rank"
+                ],
+                [
+                  "Australia",
+                  "#10",
+                  "Google Play Action rank"
+                ],
+                [
+                  "Thailand",
+                  "#12",
+                  "Google Play Action rank"
+                ],
+                [
+                  "Japan",
+                  "#14",
+                  "Google Play Action rank"
+                ]
+              ]
+            },
+            {
+              "title": "Steam Top Grossing rank by country",
+              "metric": "Steam Top Grossing rank per country on one date (rank, not share)",
+              "source_name": "GameMobileIndex Steam grossing insight",
+              "source_url": "https://gamemobileindex.com/en/insights/2026-12-23/essay",
+              "date": "23 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Taiwan",
+                  "#1",
+                  "Steam Top Grossing rank"
+                ],
+                [
+                  "United States",
+                  "#4",
+                  "Steam Top Grossing rank"
+                ],
+                [
+                  "Japan",
+                  "#4",
+                  "Steam Top Grossing rank"
+                ],
+                [
+                  "South Korea",
+                  "#5",
+                  "Steam Top Grossing rank"
+                ],
+                [
+                  "Thailand",
+                  "#6",
+                  "Steam Top Grossing rank"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "Direct Google Trends without sign-in: publicly unavailable, verified live 2027-01-01; the dated republication above is relative index only.",
+            "UAE current app rank: publicly unavailable for Dec 2026, checked 2027-01-01; only a Q4 2025 iOS revenue note was found and it is not used as a current rank.",
+            "Keyword volume database scope: publicly unavailable on the SEMrush public overview, checked 2027-01-01."
+          ],
+          "sources": [
+            {
+              "name": "ActivePlayer Wuthering Waves",
+              "url": "https://activeplayer.io/wuthering-waves/"
+            },
+            {
+              "name": "SEMrush kurogames-global.com overview",
+              "url": "https://www.semrush.com/website/kurogames-global.com/overview/"
+            },
+            {
+              "name": "Sensor Tower via Longbridge Wuthering Waves report",
+              "url": "https://longbridge.com/en/news/292142241"
+            },
+            {
+              "name": "Similarweb Wuthering Waves app",
+              "url": "https://www.similarweb.com/app/google/com.kurogame.wutheringwaves.global/"
+            },
+            {
+              "name": "GameMobileIndex Steam grossing insight",
+              "url": "https://gamemobileindex.com/en/insights/2026-12-23/essay"
+            }
+          ]
+        }
       }
     },
     {
@@ -10344,7 +11051,265 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Open worldwide ranking: Japan leads search intensity (Trends index 100), then South Korea 93, Taiwan 52, China 51, Philippines 47 and Malaysia 45 (ActivePlayer dated republication, updated 4 Dec 2026; relative index, not volume). Lifetime mobile spend agrees on the leader: Japan 42%, China 27% and United States 10% of $603.9M (AppMagic via PocketGamer, to Jul 2026).",
+            "Publisher-domain traffic is also Japan-first: Japan 21.9%, United States 16.86%, Russia 4.65%, Vietnam 4.23% and South Korea 3.45% on hoyoverse.com (SEMrush, Nov 2026; all HoYoverse titles, not Zenless Zone Zero only). Japanese keyword volumes are ゼンレスゾーンゼロ 368,000/month and ゼンゼロ 301,000/month with database scope unspecified; English keyword volume is publicly unavailable.",
+            "English-blog targeting: United States is mid-tier (Trends index 19, spend share 10%); Thailand is strong (Trends index 42, Google Play Role Playing #1 on 28 Nov 2026) and UAE is present but low in grossing ranks (#50 Android and #87 iOS in Dec 2026)."
+          ],
+          "tables": [
+            {
+              "title": "Trends index by country (relative, dated republication)",
+              "metric": "Google Trends relative interest index 0-100 via dated public republication (not volume, not share)",
+              "source_name": "ActivePlayer Zenless Zone Zero",
+              "source_url": "https://activeplayer.io/zenless-zone-zero/",
+              "date": "Updated 4 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Japan",
+                  "100",
+                  "Trends index"
+                ],
+                [
+                  "South Korea",
+                  "93",
+                  "Trends index"
+                ],
+                [
+                  "Taiwan",
+                  "52",
+                  "Trends index"
+                ],
+                [
+                  "China",
+                  "51",
+                  "Trends index"
+                ],
+                [
+                  "Philippines",
+                  "47",
+                  "Trends index"
+                ],
+                [
+                  "Malaysia",
+                  "45",
+                  "Trends index"
+                ],
+                [
+                  "Russia",
+                  "43",
+                  "Trends index"
+                ],
+                [
+                  "Singapore",
+                  "42",
+                  "Trends index"
+                ],
+                [
+                  "Thailand",
+                  "42",
+                  "Trends index"
+                ],
+                [
+                  "United States",
+                  "19",
+                  "Trends index"
+                ]
+              ]
+            },
+            {
+              "title": "Website traffic share by country (hoyoverse.com)",
+              "metric": "Website traffic share % of visits on the publisher domain for all HoYoverse titles (not game-only, not search volume)",
+              "source_name": "SEMrush hoyoverse.com overview",
+              "source_url": "https://www.semrush.com/website/hoyoverse.com/overview/",
+              "date": "Nov 2026 data, updated 11 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Japan",
+                  "21.9% (7.88M)",
+                  "Traffic share"
+                ],
+                [
+                  "United States",
+                  "16.86%",
+                  "Traffic share"
+                ],
+                [
+                  "Russia",
+                  "4.65%",
+                  "Traffic share"
+                ],
+                [
+                  "Vietnam",
+                  "4.23%",
+                  "Traffic share"
+                ],
+                [
+                  "South Korea",
+                  "3.45%",
+                  "Traffic share"
+                ]
+              ]
+            },
+            {
+              "title": "Keyword volume, database scope unspecified",
+              "metric": "SEMrush keyword volume in native script; public overview does not state the database country (not worldwide, not a country split)",
+              "source_name": "SEMrush hoyoverse.com overview",
+              "source_url": "https://www.semrush.com/website/hoyoverse.com/overview/",
+              "date": "Nov 2026 data, updated 11 Dec 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "ゼンレスゾーンゼロ",
+                  "368,000/month",
+                  "Japanese keyword volume"
+                ],
+                [
+                  "ゼンゼロ",
+                  "301,000/month",
+                  "Japanese keyword volume"
+                ]
+              ]
+            },
+            {
+              "title": "Lifetime mobile spend share by country",
+              "metric": "Lifetime mobile spend share, App Store and Google Play only (spend proxy, not search)",
+              "source_name": "AppMagic via PocketGamer Zenless Zone Zero",
+              "source_url": "https://www.pocketgamer.biz/zenless-zone-zero-celebrates-two-years-with-over-600m-on-mobile/",
+              "date": "To Jul 2026, published 13 Jul 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Japan",
+                  "42%",
+                  "Lifetime mobile spend share"
+                ],
+                [
+                  "China",
+                  "27%",
+                  "Lifetime mobile spend share"
+                ],
+                [
+                  "United States",
+                  "10%",
+                  "Lifetime mobile spend share"
+                ]
+              ]
+            },
+            {
+              "title": "Google Play Role Playing rank by country",
+              "metric": "Google Play Role Playing rank per country (rank, not share)",
+              "source_name": "Similarweb Zenless Zone Zero app",
+              "source_url": "https://www.similarweb.com/app/google/com.HoYoverse.Nap/greece/",
+              "date": "28 Nov 2026, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Thailand",
+                  "#1",
+                  "Google Play Role Playing rank"
+                ],
+                [
+                  "Mexico",
+                  "#2",
+                  "Google Play Role Playing rank"
+                ],
+                [
+                  "Taiwan",
+                  "#2",
+                  "Google Play Role Playing rank"
+                ],
+                [
+                  "Turkey",
+                  "#4",
+                  "Google Play Role Playing rank"
+                ],
+                [
+                  "United Kingdom",
+                  "#4",
+                  "Google Play Role Playing rank"
+                ]
+              ]
+            },
+            {
+              "title": "App Top Grossing ranks, selected countries",
+              "metric": "App Top Grossing rank per country and store (rank, not share)",
+              "source_name": "AppRankTrends Zenless Zone Zero iOS",
+              "source_url": "https://appranktrends.com/en/app/ios/1606356401",
+              "date": "5 Dec 2026 iOS and 10 Dec 2026 Android, read 2027-01-01 (index)",
+              "rows": [
+                [
+                  "Japan",
+                  "#4",
+                  "iOS Games Action Top Grossing rank"
+                ],
+                [
+                  "Canada",
+                  "#4",
+                  "iOS Games Action Top Grossing rank"
+                ],
+                [
+                  "United Kingdom",
+                  "#7",
+                  "iOS Games Action Top Grossing rank"
+                ],
+                [
+                  "South Korea",
+                  "#15",
+                  "iOS Games Action Top Grossing rank"
+                ],
+                [
+                  "United States",
+                  "#34",
+                  "iOS Games Action Top Grossing rank"
+                ],
+                [
+                  "Thailand",
+                  "#34",
+                  "Android Games Top Grossing rank"
+                ],
+                [
+                  "UAE",
+                  "#50 Android, #87 iOS",
+                  "App Top Grossing rank"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "English keyword volume for zenless zone zero: publicly unavailable on the SEMrush public overview, checked 2027-01-01.",
+            "Direct Google Trends without sign-in: publicly unavailable, verified live 2027-01-01; the dated republication above is relative index only.",
+            "Steam country split: publicly unavailable; only review language was found (English 46%, Russian 29%, Spanish 8%), which is language, not country."
+          ],
+          "sources": [
+            {
+              "name": "ActivePlayer Zenless Zone Zero",
+              "url": "https://activeplayer.io/zenless-zone-zero/"
+            },
+            {
+              "name": "SEMrush hoyoverse.com overview",
+              "url": "https://www.semrush.com/website/hoyoverse.com/overview/"
+            },
+            {
+              "name": "AppMagic via PocketGamer Zenless Zone Zero",
+              "url": "https://www.pocketgamer.biz/zenless-zone-zero-celebrates-two-years-with-over-600m-on-mobile/"
+            },
+            {
+              "name": "Similarweb Zenless Zone Zero app",
+              "url": "https://www.similarweb.com/app/google/com.HoYoverse.Nap/greece/"
+            },
+            {
+              "name": "AppRankTrends Zenless Zone Zero iOS",
+              "url": "https://appranktrends.com/en/app/ios/1606356401"
+            }
+          ]
+        }
       }
     }
   ]
