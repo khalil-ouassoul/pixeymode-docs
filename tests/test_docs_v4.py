@@ -246,6 +246,27 @@ class TestDocsV4(unittest.TestCase):
             for n in needles:
                 self.assertIn(n, page, (slug, n))
 
+    def test_country_demand_stage3(self):
+        for slug, needles in (
+            ("entropy", ["Identity ambiguity, explicit", "Project Entropy", "Kazakhstan", "Publicly unavailable"]),
+            ("foundation-galactic-frontier", ["United States 22.44%", "Japan 12.12%", "Publicly unavailable"]),
+            ("game-of-thrones-winter-is-coming", ["weakest public country evidence", "3.3M+", "Publicly unavailable"]),
+            ("genshin-impact", ["China 33.8%", "Russia 100", "3,350,000/month", "Publicly unavailable"]),
+            ("infinity-kingdom", ["South Africa #7", "Norway #15", "Publicly unavailable"]),
+        ):
+            g = next(x for x in GAMES if x["slug"] == slug)
+            cd = g["seo"]["country_demand"]
+            self.assertEqual(cd["researched_on"], "2027-01-01")
+            self.assertTrue(cd["verdict"] and cd["tables"] and cd["unavailable"])
+            for t in cd["tables"]:
+                self.assertTrue(t["source_url"].startswith("https://"))
+                self.assertTrue(t["date"] and t["rows"])
+            page = read(f"games/{slug}.html")
+            self.assertIn('id="seo-country-demand"', page, slug)
+            self.assertIn("Country verdict — open worldwide ranking", page, slug)
+            for n in needles:
+                self.assertIn(n, page, (slug, n))
+
     def test_bilingual_toggle_and_dictionary_coverage(self):
         import collections
         from html.parser import HTMLParser

@@ -72,7 +72,7 @@
     {
       "slug": "entropy",
       "title": "Entropy",
-      "sha256": "d4aa9c03e4a10a25e48c23863bbdc7ed527ef8265b43e1d1db011e60b02c474d",
+      "sha256": "49766ad843fc30e1449835c51971e248004ebc43e63cb5a33f45fe51b9dcfe25",
       "page": "games/entropy.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -81,7 +81,7 @@
     {
       "slug": "foundation-galactic-frontier",
       "title": "Foundation: Galactic Frontier",
-      "sha256": "a47d282c2df4d39f7acc9cb98190a09a409962c36f9d033b002c57545766c691",
+      "sha256": "5bbd51a5e026ca0f5e85564054afe5c891b0319de8604ddd7c7d1230adc33686",
       "page": "games/foundation-galactic-frontier.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -90,7 +90,7 @@
     {
       "slug": "game-of-thrones-winter-is-coming",
       "title": "Game of Thrones: Winter Is Coming",
-      "sha256": "7f5828830e2e0f023714932d7da9a850208190a212d016386bc0b51226fd8957",
+      "sha256": "2d528c6df3e0ac6ca013a91b07935da7eb67e8e1dcfb7e20b217022d332f00c6",
       "page": "games/game-of-thrones-winter-is-coming.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -99,7 +99,7 @@
     {
       "slug": "genshin-impact",
       "title": "Genshin Impact",
-      "sha256": "0dce93fe70a98a1def8ec0c8f4c4c790200acdf80636b4dceeee66e3a5c40356",
+      "sha256": "acc94b6dcfdad5a278cdbdeb350f16eb664f90dccc7df2e85be42cd6903dbc4b",
       "page": "games/genshin-impact.html",
       "completeness_percent": 62,
       "verified_links": 4,
@@ -108,7 +108,7 @@
     {
       "slug": "infinity-kingdom",
       "title": "Infinity Kingdom",
-      "sha256": "4db8ebce533cd0214efc39c619e61c336b2986d5818a5084d09484182a95732e",
+      "sha256": "2c272937b2e9134ce9a184a72aea52478aeefbaa5dab0054ec45eb58e88d2c55",
       "page": "games/infinity-kingdom.html",
       "completeness_percent": 0,
       "verified_links": 0,

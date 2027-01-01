@@ -602,6 +602,8 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Country demand SEO: stage 3 (5 games)",
+         "Stage 3 country demand added to Section 6 of Entropy, Foundation: Galactic Frontier, Game of Thrones: Winter Is Coming, Genshin Impact and Infinity Kingdom with open worldwide ranking, metric types kept separate, every number sourced and dated, unavailable stated. Entropy identity is explicitly ambiguous in this documentation (record unverified): country data is for Project Entropy and is not merged with the distinct 2026 Steam game titled Entropy. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: open ranking verdicts + stage 2 (5 games)",
          "Audit correction applied: Endfield and Aniimo country verdicts now lead with the open worldwide ranking of the real top countries (Endfield Japan, United States, Germany, Indonesia, France; Aniimo United States, Indonesia, Philippines, France, Thailand), with the example countries secondary and unavailable data explicit. Stage 2 country demand added to Section 6 of Arknights, Azur Promilia, DarkOrbit, Drakensang Online and Enlisted with the same open ranking, metric types kept separate, every number sourced and dated, unavailable stated. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: Endfield + Aniimo (stage 1)",
