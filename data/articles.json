@@ -1183,6 +1183,246 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "aniimo-launch-news",
+      "game_slug": "aniimo",
+      "type": "news",
+      "title": "Aniimo Is Out Now on PC, PS5 and Xbox, With Mobile Following a Week Later",
+      "status": "draft_unverified",
+      "prepared_on": "2027-01-01",
+      "imported_on": "2027-01-01",
+      "source_file": "Official sources checked 2027-01-01 (FunPlus launch page; aniimo.com dev letter)",
+      "label": "News — official sources, not a hands-on review.",
+      "summary": "Launch news from official sources: dates, platforms, Twining, Game Pass; Mac date still unverified.",
+      "claims_to_verify": [
+        "Exact Mac release date (unverified)",
+        "Current version/season and latest patch after launch (unverified in this News draft)",
+        "Exact official social handles (unverified in this News draft)",
+        "Regional / separate Chinese client (unverified)",
+        "Any review score or hands-on claim — not tested by Pixeymode yet"
+      ],
+      "sources": [
+        {
+          "name": "FunPlus — Aniimo is available now",
+          "url": "https://funplus.com/aniimo-is-available-now/"
+        },
+        {
+          "name": "Aniimo official — A Letter from the Aniimo Dev Team",
+          "url": "https://www.aniimo.com/newslist/detail/100064"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Pawprint Studio is the development studio and publishing label backed by FunPlus.",
+          "source_name": "FunPlus launch page",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Aniimo launched 16 September 2026 on PC (Steam/Epic), PS5 and Xbox Series X|S; iOS/Android followed 23 September 2026; Mac announced for a later date.",
+          "source_name": "FunPlus launch page; Aniimo dev letter",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Free-to-play creature-catching open-world RPG in Idyll; Pathfinders collect more than 200 Aniimo at launch and merge via Twining; joined Xbox Game Pass at launch.",
+          "source_name": "FunPlus launch page",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "News",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Pawprint Studio's free-to-play creature-catching open-world RPG Aniimo launched on 16 September 2026 on PC via Steam and Epic Games Store, PlayStation 5 and Xbox Series X|S, with iOS and Android following on 23 September 2026. Players, called Pathfinders, explore Idyll, collect more than 200 Aniimo at launch, and use Twining to merge with and directly control their creatures. The game also joined Xbox Game Pass at launch. A Mac version was announced for a later date, which Pixeymode will update once an official date is published."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "aniimo-official-source-preview",
+      "game_slug": "aniimo",
+      "type": "news",
+      "title": "Aniimo Preview: Becoming the Creature Is the Whole Idea",
+      "status": "draft_unverified",
+      "prepared_on": "2027-01-01",
+      "imported_on": "2027-01-01",
+      "source_file": "Official sources checked 2027-01-01 (FunPlus launch page; aniimo.com dev letter)",
+      "label": "Official-source preview — based on official pages, not played by Pixeymode yet.",
+      "summary": "Preview of the Twining idea from Pawprint Studio's official dev letter; hands-on fun still untested.",
+      "claims_to_verify": [
+        "Exact Mac release date (unverified)",
+        "Current version/season and latest patch after launch (unverified in this News draft)",
+        "Exact official social handles (unverified in this News draft)",
+        "Regional / separate Chinese client (unverified)",
+        "Any review score or hands-on claim — not tested by Pixeymode yet"
+      ],
+      "sources": [
+        {
+          "name": "FunPlus — Aniimo is available now",
+          "url": "https://funplus.com/aniimo-is-available-now/"
+        },
+        {
+          "name": "Aniimo official — A Letter from the Aniimo Dev Team",
+          "url": "https://www.aniimo.com/newslist/detail/100064"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Pawprint Studio is the development studio and publishing label backed by FunPlus.",
+          "source_name": "FunPlus launch page",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Aniimo launched 16 September 2026 on PC (Steam/Epic), PS5 and Xbox Series X|S; iOS/Android followed 23 September 2026; Mac announced for a later date.",
+          "source_name": "FunPlus launch page; Aniimo dev letter",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Free-to-play creature-catching open-world RPG in Idyll; Pathfinders collect more than 200 Aniimo at launch and merge via Twining; joined Xbox Game Pass at launch.",
+          "source_name": "FunPlus launch page",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Official-source preview",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Most creature collectors ask you to stand beside your companions. Aniimo's pitch, in Pawprint Studio's own dev letter, is to become them: bond and twine with Aniimo, join their families, and see Idyll through their eyes, wings and senses. Around that idea sits an open world of ecosystems, a Homeland you can build and farm, co-op help systems, and PvP modes such as Egg Heist. Whether Twining stays fun after the first hours is a hands-on question Pixeymode has not tested yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "aniimo-launch-news-ar",
+      "game_slug": "aniimo",
+      "type": "news",
+      "title": "Aniimo خرجات دابا على PC وPS5 وXbox، والموبايل من بعد بأسبوع",
+      "status": "draft_unverified",
+      "prepared_on": "2027-01-01",
+      "imported_on": "2027-01-01",
+      "source_file": "Official sources checked 2027-01-01 (FunPlus launch page; aniimo.com dev letter)",
+      "label": "News من مصادر رسمية، ماشي Review بعد اللعب.",
+      "summary": "خبر الإطلاق من مصادر رسمية: التواريخ، المنصات، Twining، Game Pass؛ تاريخ Mac مازال غير متحقق.",
+      "claims_to_verify": [
+        "Exact Mac release date (unverified)",
+        "Current version/season and latest patch after launch (unverified in this News draft)",
+        "Exact official social handles (unverified in this News draft)",
+        "Regional / separate Chinese client (unverified)",
+        "Any review score or hands-on claim — not tested by Pixeymode yet"
+      ],
+      "sources": [
+        {
+          "name": "FunPlus — Aniimo is available now",
+          "url": "https://funplus.com/aniimo-is-available-now/"
+        },
+        {
+          "name": "Aniimo official — A Letter from the Aniimo Dev Team",
+          "url": "https://www.aniimo.com/newslist/detail/100064"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Pawprint Studio is the development studio and publishing label backed by FunPlus.",
+          "source_name": "FunPlus launch page",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Aniimo launched 16 September 2026 on PC (Steam/Epic), PS5 and Xbox Series X|S; iOS/Android followed 23 September 2026; Mac announced for a later date.",
+          "source_name": "FunPlus launch page; Aniimo dev letter",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Free-to-play creature-catching open-world RPG in Idyll; Pathfinders collect more than 200 Aniimo at launch and merge via Twining; joined Xbox Game Pass at launch.",
+          "source_name": "FunPlus launch page",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "News — بالعربية",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "لعبة Aniimo، وهي RPG عالم مفتوح مجانية لجمع المخلوقات من Pawprint Studio، خرجات في 16 شتنبر 2026 على PC عبر Steam وEpic، وعلى PlayStation 5 وXbox Series X|S، ومن بعد في 23 شتنبر 2026 على iOS وAndroid. اللاعبين، اللي كيتسماو Pathfinders، كيستكشفو عالم Idyll، كيجمعو كثر من 200 Aniimo عند الإطلاق، وكيستعملو Twining باش يندمجو مع المخلوقات ويتحكمو فيهم مباشرة. اللعبة دخلات حتى لـXbox Game Pass عند الإطلاق. نسخة Mac تعلنات لتاريخ لاحق، وPixeymode غادي تحدث الخبر ملي يتنشر تاريخ رسمي."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "aniimo-official-source-preview-ar",
+      "game_slug": "aniimo",
+      "type": "news",
+      "title": "Preview ديال Aniimo: الفكرة كاملة هي تولي نتا هو المخلوق",
+      "status": "draft_unverified",
+      "prepared_on": "2027-01-01",
+      "imported_on": "2027-01-01",
+      "source_file": "Official sources checked 2027-01-01 (FunPlus launch page; aniimo.com dev letter)",
+      "label": "Preview من مصادر رسمية — ماشي تجربة لعب من Pixeymode.",
+      "summary": "Preview لفكرة Twining من رسالة فريق التطوير الرسمية؛ المتعة بعد اللعب مازالت غير مختبرة.",
+      "claims_to_verify": [
+        "Exact Mac release date (unverified)",
+        "Current version/season and latest patch after launch (unverified in this News draft)",
+        "Exact official social handles (unverified in this News draft)",
+        "Regional / separate Chinese client (unverified)",
+        "Any review score or hands-on claim — not tested by Pixeymode yet"
+      ],
+      "sources": [
+        {
+          "name": "FunPlus — Aniimo is available now",
+          "url": "https://funplus.com/aniimo-is-available-now/"
+        },
+        {
+          "name": "Aniimo official — A Letter from the Aniimo Dev Team",
+          "url": "https://www.aniimo.com/newslist/detail/100064"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Pawprint Studio is the development studio and publishing label backed by FunPlus.",
+          "source_name": "FunPlus launch page",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Aniimo launched 16 September 2026 on PC (Steam/Epic), PS5 and Xbox Series X|S; iOS/Android followed 23 September 2026; Mac announced for a later date.",
+          "source_name": "FunPlus launch page; Aniimo dev letter",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Free-to-play creature-catching open-world RPG in Idyll; Pathfinders collect more than 200 Aniimo at launch and merge via Twining; joined Xbox Game Pass at launch.",
+          "source_name": "FunPlus launch page",
+          "source_url": "https://funplus.com/aniimo-is-available-now/",
+          "checked_on": "2027-01-01"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Preview — بالعربية",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "أغلب ألعاب جمع المخلوقات كتخليك واقف حدا الرفقاء ديالك. فكرة Aniimo، بحسب رسالة فريق التطوير الرسمية، هي تولي نتا هو المخلوق: ترتبط وتندمج مع Aniimo، تدخل لعائلاتهم، وتشوف Idyll بعينيهم وأجنحتهم وحواسهم. حول هاد الفكرة كاين عالم مفتوح بأنظمة بيئية، وHomeland تقدر تبني وتزرع فيه، وأنظمة تعاون، وأطوار PvP بحال Egg Heist. واش Twining غادي يبقى ممتع بعد الساعات الأولى؟ هادا سؤال خاصو تجربة لعب، وPixeymode مازال ما جرباتوش."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
