@@ -1,0 +1,11 @@
+preview-*.png
+*.zip
+.env
+.env.*
+*.key
+*.pem
+internal/
+*.internal.json
+
+__pycache__/
+*.pyc

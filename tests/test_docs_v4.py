@@ -1,0 +1,161 @@
+import hashlib, html, json, re, subprocess, sys, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GAMES = json.loads((ROOT / "data/games.json").read_text())["games"]
+ARTICLES = json.loads((ROOT / "data/articles.json").read_text())["articles"]
+FORMATS = json.loads((ROOT / "data/image-formats.json").read_text())["formats"]
+MANIFEST = json.loads((ROOT / "data/manifest.json").read_text())
+
+def read(p): return (ROOT / p).read_text(encoding="utf-8")
+
+class TestDocsV4(unittest.TestCase):
+    def test_counts(self):
+        self.assertEqual(len(GAMES), 32)
+        self.assertEqual(len(FORMATS), 18)
+        self.assertEqual(len(list((ROOT / "games").glob("*.html"))), 32)
+        for p in ["index.html", "verification-log.html", "image-formats.html",
+                  "seo-templates.html", "changelog.html"]:
+            self.assertTrue((ROOT / p).exists(), p)
+
+    def test_endfield_verified_record_preserved(self):
+        e = next(g for g in GAMES if g["slug"] == "arknights-endfield")
+        verified = [l for l in e["official_links"] if l["status"] == "verified"]
+        self.assertEqual(len(verified), 7)
+        discord = next(l for l in e["official_links"] if l["type"] == "Discord")
+        self.assertEqual(discord["status"], "verified")
+        self.assertEqual(discord["url"], "https://discord.gg/Ssh74ME2Y4")
+        self.assertEqual(discord["http_status"], 200)
+        self.assertEqual(discord["checked_on"], "2027-01-01")
+        page = read("games/arknights-endfield.html")
+        self.assertIn("7/7 official links verified", page)
+        self.assertIn("12/13 checks · 92%", page)
+        self.assertIn("discord.gg/Ssh74ME2Y4", page)
+        self.assertNotIn("discord.com/invite", page)
+        # audit-resolved dates, exact anniversary date never asserted
+        for text in ["22 Jan 2026", "14 Oct 2026", "7 Jan 2027", "The Pallid",
+                     "Mountain Contour", "pending authorized asset"]:
+            self.assertIn(text, page)
+        self.assertNotIn("anniversary on 22 Jan 2027", page)
+
+    def test_one_page_everything_visible(self):
+        for g in GAMES:
+            page = read(f"games/{g['slug']}.html")
+            for anchor in ["identity", "official-links", "news", "beginner-guide",
+                           "image-formats", "seo", "verification", "editorial-status"]:
+                self.assertIn(f'id="{anchor}"', page, (g["slug"], anchor))
+                self.assertIn(f'href="#{anchor}"', page, (g["slug"], anchor))
+            self.assertIn(g["seo"]["primary_keyword"], page)
+            self.assertIn("Homepage hero", page)          # image formats visible
+            self.assertIn("TikTok cover", page)           # all 18, incl. last
+            self.assertIn("assets/images/logo.webp", page)  # Pixeymode logo present
+            self.assertNotIn('role="tab"', page)          # nothing tab-hidden
+
+    def test_logo_slot_on_every_game_page(self):
+        for g in GAMES:
+            page = read(f"games/{g['slug']}.html")
+            self.assertIn("logo-slot", page, g["slug"])
+            self.assertIn("pending authorized asset", page, g["slug"])
+            if g["slug"] == "arknights-endfield":
+                # local identification logo + cover wired in; authorized check stays pending
+                self.assertIn("assets/logos/arknights-endfield.png", page)
+                self.assertIn("assets/covers/arknights-endfield.webp", page)
+                self.assertIn("local documentation identification", page)
+                self.assertIn("12/13 checks", page)
+                self.assertTrue((ROOT / "assets/logos/arknights-endfield.png").exists())
+                self.assertTrue((ROOT / "assets/covers/arknights-endfield.webp").exists())
+            else:
+                # no local asset yet: marked empty wordmark slot + cover slot ready
+                self.assertIn(f"assets/logos/{g['slug']}.png", page, g["slug"])
+                self.assertIn(f"assets/covers/{g['slug']}.webp", page, g["slug"])
+
+    def test_drafts_inline_and_flagged(self):
+        page = read("games/arknights-endfield.html")
+        for a in ARTICLES:
+            self.assertEqual(a["status"], "draft_unverified")
+            self.assertIn(html.escape(a["title"].split("—")[0].strip()), page)
+            for claim in a["claims_to_verify"]:
+                self.assertIn(claim.split("(")[0].strip()[:40], page)
+        self.assertIn("Still unverified — verify before publication", page)
+        self.assertIn("Verified claims (official sources)", page)
+        for a in ARTICLES:
+            for vc in a.get("verified_claims", []):
+                self.assertIn(vc["checked_on"], page)
+                self.assertIn(vc["source_url"], page)
+        self.assertIn("Read the full draft here", page)
+
+    def test_hashes_match_manifest_and_pages(self):
+        recs = {r["slug"]: r for r in MANIFEST["records"]}
+        self.assertEqual(len(recs), 32)
+        for g in GAMES:
+            canon = json.dumps(g, sort_keys=True, ensure_ascii=False).encode()
+            h = hashlib.sha256(canon).hexdigest()
+            self.assertEqual(h, recs[g["slug"]]["sha256"])
+            self.assertIn(h, read(f"games/{g['slug']}.html"))
+
+    def test_no_internal_leaks(self):
+        banned = ["afbooster", "payout", "discord.com/invite"]
+        for p in ROOT.rglob("*"):
+            if p.is_file() and p.suffix in {".html", ".json", ".md", ".js", ".css"} \
+               and "tests" not in p.parts and p.name != "build.py":
+                text = p.read_text(encoding="utf-8", errors="ignore").lower()
+                for term in banned:
+                    if p.name == "README.md" and term in {"afbooster", "payout"}:
+                        continue  # README states the exclusion policy only, no data
+                    self.assertNotIn(term, text, (str(p), term))
+
+    def test_local_references_resolve(self):
+        missing, checked = [], 0
+        for p in list(ROOT.glob("*.html")) + list((ROOT / "games").glob("*.html")):
+            for ref in re.findall(r'(?:href|src)="([^"#]+)"', p.read_text(encoding="utf-8")):
+                if re.match(r"https?://|mailto:", ref):
+                    continue
+                checked += 1
+                target = (p.parent / ref.split("#")[0]).resolve()
+                # the one workspace-relative link to the existing Pixeymode preview
+                if not target.exists():
+                    missing.append((str(p.relative_to(ROOT)), ref))
+        print(f"local references checked: {checked}, missing: {missing}")
+        self.assertEqual(missing, [])
+
+    def test_css_one_line_and_js_syntax(self):
+        css = read("assets/style.css").strip()
+        self.assertNotIn("\n", css)
+        r = subprocess.run(["node", "--check", str(ROOT / "assets/app.js")],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_ingest_rejects_unsourced(self):
+        bad = ROOT / "tests" / "_bad.json"
+        bad.write_text(json.dumps([{"game_slug": "aniimo", "type": "news", "title": "x"}]))
+        try:
+            r = subprocess.run([sys.executable, str(ROOT / "build/ingest.py"), str(bad)],
+                               capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+        finally:
+            bad.unlink(missing_ok=True)
+
+    def test_endfield_deep_seo_research_and_arabic(self):
+        e = next(g for g in GAMES if g["slug"] == "arknights-endfield")
+        r = e["seo"]["deep_research"]
+        self.assertEqual(len(r["clusters"]), 16)
+        self.assertEqual(sum(len(c["long_tail_keywords"]) for c in r["clusters"]), 77)
+        self.assertEqual(len(r["content_plan_30_days"]), 22)
+        page = read("games/arknights-endfield.html")
+        for text in ["Deep SEO research", "9,900", "110,000", "11.1M", "93.51%",
+                     "not publicly verified", "inference, not a tool score",
+                     "warfarin vs namtch", "aic live-run", "22-article",
+                     'dir="rtl"', 'lang="ar"', "الترجمة بالدارجة المغربية",
+                     "كل المجموعات ديال الكلمات المفتاحية", "12/13 checks"]:
+            self.assertIn(text, page, text)
+        for c in r["clusters"]:
+            self.assertIn(c["cluster"], page)
+            self.assertIn(c["cluster_ar"], page)
+            for kw in c["long_tail_keywords"]:
+                self.assertIn(kw, page, kw)
+        # other games do not carry the research block
+        other = read("games/genshin-impact.html")
+        self.assertNotIn("Deep SEO research", other)
+
+if __name__ == "__main__":
+    unittest.main()

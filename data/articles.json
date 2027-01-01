@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "description": "Editorial drafts imported from Khalil's local files 2027-01-01; audit-cleaned 2027-01-01 against official sources. Each draft separates verified claims (with exact source + check date) from claims still unverified; drafts are not published as fact until the unverified remainder is checked.",
+  "articles": [
+    {
+      "slug": "arknights-endfield-beginner-guide",
+      "game_slug": "arknights-endfield",
+      "type": "guide",
+      "title": "Arknights: Endfield — Beginner's Guide",
+      "status": "draft_unverified",
+      "prepared_on": "2026-12-31",
+      "imported_on": "2027-01-01",
+      "source_file": "01_Beginner_Guide_EN.html",
+      "label": "Beginner guide — first draft, identity verified, gameplay claims unverified, not hands-on",
+      "summary": "Core loops, classes, elements, first-week free operators, starter teams, currency and gacha tips, and common beginner mistakes. Audit 2027-01-01: developer/publisher identity verified from official sources; gameplay, reward and pity claims still unverified (third-party sources).",
+      "claims_to_verify": [
+        "Free operator/weapon sign-in rewards and days",
+        "Beginner banner pulls and guarantees",
+        "Currency recommendations",
+        "Limited-banner pity numbers (80/120)",
+        "Class, attribute and element mechanics"
+      ],
+      "sources": [
+        {
+          "name": "Arknights: Endfield Beginner Guide 2026 — Endfield Hub",
+          "url": "https://endfieldhub.org/blog/arknights-endfield-beginner-guide-2026"
+        },
+        {
+          "name": "Arknights: Endfield Beginner Guide — Prydwen",
+          "url": "https://www.prydwen.gg/arknights-endfield/guides/beginner-guide"
+        },
+        {
+          "name": "Arknights: Endfield Beginner Guide — PlayerRig",
+          "url": "https://playerrig.com/guides/arknights-endfield/"
+        },
+        {
+          "name": "Endfield Beginner Guide — Kaption",
+          "url": "https://kaption.one/start/arknights-endfield/"
+        },
+        {
+          "name": "Arknights: Endfield Characters — Mobalytics",
+          "url": "https://mobalytics.gg/arknights-endfield/characters"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Introduction",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Arknights: Endfield , developed by Hypergryph and published by GRYPHLINE, blends 3D real-time squad action RPG combat with base building and factory automation on the frontier planet Talos-II . While it shares the Arknights universe, it features its own standalone story and protagonist—the Endministrator —so you don't need prior knowledge of the original tower-defense game to jump in."
+            }
+          ]
+        },
+        {
+          "heading": "The Three Core Gameplay Loops",
+          "blocks": [
+            {
+              "type": "item",
+              "text": "Exploration: Lead your squad across Talos-II's frontier zones to gather resources, unlock Authority and Exploration Levels, complete story missions, and set up Pylons and Ziplines for faster traversal."
+            },
+            {
+              "type": "item",
+              "text": "Real-Time Combat: Freely move your squad in real time, chain Basic Attacks (with Finishers performed by the controlled operator), cast SP-based Battle Skills , and trigger synergistic Combo Skills that recover Ultimate Energy."
+            },
+            {
+              "type": "item",
+              "text": "Base Building & Automation (AIC): Design production lines in your Automated Industry Complex (AIC) to mine ore, craft gear, and generate materials passively while you explore."
+            }
+          ]
+        },
+        {
+          "heading": "Classes, Attributes & Elements",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Operator Classes"
+            },
+            {
+              "type": "item",
+              "text": "Guard: Applies Vulnerable and Physical Statuses ; strong melee DPS (e.g., Endministrator)."
+            },
+            {
+              "type": "item",
+              "text": "Caster: Applies Arts Inflictions and triggers Arts Reactions ."
+            },
+            {
+              "type": "item",
+              "text": "Striker: Exploits Physical or Arts effects set up by teammates for decisive burst damage."
+            },
+            {
+              "type": "item",
+              "text": "Vanguard / Defender / Supporter: Utility, resource/team support, protection, and healing roles."
+            },
+            {
+              "type": "heading",
+              "text": "Core Attributes"
+            },
+            {
+              "type": "item",
+              "text": "Strength: Max HP"
+            },
+            {
+              "type": "item",
+              "text": "Agility: Physical DMG Reduction"
+            },
+            {
+              "type": "item",
+              "text": "Intellect: Arts DMG Reduction"
+            },
+            {
+              "type": "item",
+              "text": "Will: Healing received"
+            },
+            {
+              "type": "heading",
+              "text": "Five Elements"
+            },
+            {
+              "type": "item",
+              "text": "Physical: Inflicts Vulnerable , Lift, Crush, Knock Down, and Breach."
+            },
+            {
+              "type": "item",
+              "text": "Cryo: Triggers Solidification ."
+            },
+            {
+              "type": "item",
+              "text": "Electric: Triggers Electrification (increases Arts DMG taken)."
+            },
+            {
+              "type": "item",
+              "text": "Heat (Fire): Triggers Combustion ."
+            },
+            {
+              "type": "item",
+              "text": "Nature: Triggers Corrosion (resistance reduction; re-applying refreshes duration)."
+            }
+          ]
+        },
+        {
+          "heading": "Your First Week: Free Operators & Pulls",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "New accounts receive a generous start if you follow the main story and daily sign-ins:"
+            },
+            {
+              "type": "item",
+              "text": "Awakening Sign-In (14 days): Claim Ardelia (6★) on Day 3 (healer and damage amplifier) and her matching 6★ weapon on Day 10."
+            },
+            {
+              "type": "item",
+              "text": "Main Story Freebies: Recruit Endministrator (Physical), Perlica (Electric), Chen Qianyu (Physical), and Wulfgard (Heat) automatically through early progression."
+            },
+            {
+              "type": "item",
+              "text": "New Horizons (Beginner Banner): Story missions up to Paving the Way grant 40 dedicated pulls—guaranteed 6★ Operator within 40 pulls plus a 6★ weapon selector upon completion."
+            },
+            {
+              "type": "item",
+              "text": "Authority & Exploration Levels: Prioritize the Operational Manual and Weekly Routine (unlocked at AL15) to raise your caps and unlock higher-tier material farming."
+            }
+          ]
+        },
+        {
+          "heading": "Starter Free-to-Play Team Ideas",
+          "blocks": [
+            {
+              "type": "item",
+              "text": "Physical Starter Team: Endministrator + Chen Qianyu + Ardelia + Perlica (Chen lifts enemies to shatter Endministrator's crystals for bonus damage)."
+            },
+            {
+              "type": "item",
+              "text": "Heat & Electric Combo Team: Wulfgard + Perlica + Ardelia + Endministrator."
+            },
+            {
+              "type": "item",
+              "text": "Thunder Team: Avywenna (Main DPS) + Perlica + Arclight + Ardelia (or Antal)."
+            }
+          ]
+        },
+        {
+          "heading": "Currency & Gacha Tips",
+          "blocks": [
+            {
+              "type": "item",
+              "text": "Currency — Recommended Use — Key Rule"
+            },
+            {
+              "type": "item",
+              "text": "New Horizons Permits — Beginner Banner only — Spend immediately as earned"
+            },
+            {
+              "type": "item",
+              "text": "Basic / Standard Tickets — Standard Banner — Spend as earned; don't hoard"
+            },
+            {
+              "type": "item",
+              "text": "Oroberyl — Limited (Chartered) Banners — Never spend on Standard Banner; aim for 120 pulls before committing to a limited target"
+            },
+            {
+              "type": "item",
+              "text": "AIC Quota / Bond Quota — Headhunt Permits & upgrade mats — Prioritize banner-specific Chartered Permits"
+            }
+          ]
+        },
+        {
+          "heading": "Common Beginner Mistakes to Avoid",
+          "blocks": [
+            {
+              "type": "item",
+              "text": "Investing in too many operators at once: Focus on one core four-character team first (DPS → main support → secondary support → flex slot)."
+            },
+            {
+              "type": "item",
+              "text": "Spending Oroberyl on the Standard Banner: Save premium currency for limited operators you truly want."
+            },
+            {
+              "type": "item",
+              "text": "Ignoring the AIC Factory: Passive resource income compounds daily—set up automated mining and gear lines early."
+            },
+            {
+              "type": "item",
+              "text": "Skipping sign-in days: Missing days in the 14-day Awakening Sign-In risks losing guaranteed 6★ rewards."
+            },
+            {
+              "type": "item",
+              "text": "Using Transmute blindly: Converting materials costs Sanity, so plan upgrades before spending."
+            }
+          ]
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Developed by Hypergryph, published globally by GRYPHLINE (Steam listing names Mountain Contour as developer / Gryph Frontier as publisher).",
+          "source_name": "Official site + Steam listing",
+          "source_url": "https://endfield.gryphline.com/en-us",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Global debut 22 Jan 2026; Steam date 14 Oct 2026 is Steam-only.",
+          "source_name": "Official news (news/3821) + Steam listing",
+          "source_url": "https://endfield.gryphline.com/en-us/news/3821",
+          "checked_on": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "slug": "arknights-endfield-version-2-0-news",
+      "game_slug": "arknights-endfield",
+      "type": "news",
+      "title": "Arknights: Endfield 2.0 “The Pallid's End” & 1st Anniversary News",
+      "status": "draft_unverified",
+      "prepared_on": "2026-12-31",
+      "imported_on": "2027-01-01",
+      "source_file": "02_News_Version_2_0_The_Pallids_End_EN.html",
+      "label": "News draft — version/banner dates verified 2027-01-01, rewards/regions/modes unverified",
+      "summary": "Coverage of Version 2.0 [The Pallid's End], banners, regions, modes and anniversary rewards. Audit 2027-01-01: version name, 7 Jan 2027 launch, approaching-anniversary association and Warfarin/Namtch banner windows verified from official sources; regions, modes, rewards and redeem code remain unverified (code withheld). The Steam 14 Oct 2026 date is Steam-only and no longer conflicts with the 22 Jan 2026 global debut.",
+      "claims_to_verify": [
+        "Exact 1st anniversary date (not stated officially; do not assert 22 Jan 2027)",
+        "Zhuang Fangyi rerun banner and weapon banners (Sanguine Meridian, Lone Barge, Shocking Arc) dates/details",
+        "Banner pool update (Purrchena / Dessert Moment)",
+        "New regions, modes and systems",
+        "Anniversary rewards and redeem code (code withheld)",
+        "Warfarin/Namtch classes, elements and signature weapons as described in the draft"
+      ],
+      "sources": [
+        {
+          "name": "[The Pallid's End] Version DEV Comm — Official Arknights: Endfield",
+          "url": "https://endfield.gryphline.com/en-us/news/3821"
+        },
+        {
+          "name": "Endfield 2.0 Recap: Jan 7 Release, Banners, Free 6-Star — Endfield Hub",
+          "url": "https://endfieldhub.org/blog/arknights-endfield-2-0-recap-release-date-banners-free-rewards"
+        },
+        {
+          "name": "Arknights: Endfield 2.0 Update & Anniversary Rewards — Sportskeeda",
+          "url": "https://www.sportskeeda.com/esports/arknights-endfield-2-0-update-anniversary-rewards-new-characters-redeem-code"
+        },
+        {
+          "name": "Endfield 2.0 Version Calendar + Oroberyl Count — NeptuneImpact",
+          "url": "https://neptuneimpact.com/endfield/version-calendar/"
+        },
+        {
+          "name": "Official New Version Guide — GRYPHLINE",
+          "url": "https://endfield.gryphline.com/version_briefing/latest"
+        },
+        {
+          "name": "Official current-banners news (news/0740) — GRYPHLINE",
+          "url": "https://endfield.gryphline.com/en-us/news/0740"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Overview",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Arknights: Endfield Version 2.0 — The Pallid's End launches on January 7, 2027 , associated with the approaching 1st Anniversary (exact anniversary date not stated officially) and kicking off a major new story chapter in the Cretaceous Frontiers (Gypsosia) region. Alongside four new playable areas, players can look forward to two new limited 6★ Operators, a massive slate of anniversary rewards—including a free permanent 6★ Operator and Weapon of choice —and a brand-new settlement-building mode."
+            }
+          ]
+        },
+        {
+          "heading": "New Banners & Operators",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Character Banners (Server Time)"
+            },
+            {
+              "type": "item",
+              "text": "Warfarin (6★, New): After the version update on January 7, 2027 – January 28, 2027 11:59 server time (verified). A damage dealer centered around Combustion and Heat Infliction ."
+            },
+            {
+              "type": "item",
+              "text": "Zhuang Fangyi (6★ Electric Striker, Rerun): January 22 – February 12, 2027 ( RE-Factor #1: Spring Calls and Thunder Perches )."
+            },
+            {
+              "type": "item",
+              "text": "Namtch (6★, New): January 28, 2027 12:00 server time – before the next version maintenance (verified start; draft end date February 18, 2027 unverified)."
+            },
+            {
+              "type": "heading",
+              "text": "Weapon Banners"
+            },
+            {
+              "type": "item",
+              "text": "Sanguine Meridian (New): Available with Warfarin."
+            },
+            {
+              "type": "item",
+              "text": "Lone Barge (6★ Arts Unit, Rerun): January 22 – February 12, 2027 ."
+            },
+            {
+              "type": "item",
+              "text": "Shocking Arc (6★ Handcannon, New): Available from January 28, 2027 ( Innate Glamour Radiant Issue )."
+            },
+            {
+              "type": "paragraph",
+              "text": "Banner Pool Update: Past giveaway 5★ operator Purrchena and 5★ sword Dessert Moment will be added to the permanent Chartered/RE-Factor and Arsenal pools after the update."
+            }
+          ]
+        },
+        {
+          "heading": "New Regions & Story Content",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Version 2.0 introduces four new maps tied to the new main mission ( Golden Breach Hanna ) and narrative event ( Till the End of Days ):"
+            },
+            {
+              "type": "item",
+              "text": "Rhodes Island: The iconic landship finally joins Endfield ."
+            },
+            {
+              "type": "item",
+              "text": "Pilgrim's Canyon: Red rock territory fractured by Originium."
+            },
+            {
+              "type": "item",
+              "text": "Compound of Pillars: Home of the Golden Branch Tribe and Namtch's people."
+            },
+            {
+              "type": "item",
+              "text": "Sigairon (The Silent Acropolis): A ruined Foundation city housing a towering construct."
+            }
+          ]
+        },
+        {
+          "heading": "New Game Modes & Systems",
+          "blocks": [
+            {
+              "type": "item",
+              "text": "Habsite Development (AIC Factory): Build settlements ( habsites ) for the Golden Branch Tribe in Gypsosia without traditional power lines. Supply goods to raise Habitability and earn Tasselite ."
+            },
+            {
+              "type": "item",
+              "text": "Shattered Protocol (Launching Jan 28): A large-scale team combat mode where all operators—including Warfarin and Namtch—are available to use , and your owned operators are temporarily boosted to Lv. 90 with enhanced skills and gear."
+            },
+            {
+              "type": "item",
+              "text": "Adornments System: Customize your roster with three new cosmetic categories: Operator Outfits , Operator Accessories , and Weapon Shells (including max-potential shells earned after collecting 6 copies of a 6★ weapon)."
+            },
+            {
+              "type": "item",
+              "text": "Echoes of War & Umbral Monument: New endgame challenge seasons ( Dissociating at launch, Wandering on Jan 28) plus the Inkwashed Beings series starting Jan 22."
+            },
+            {
+              "type": "item",
+              "text": "Quality-of-Life Updates: Story Mode option to retry difficult main-mission bosses at lowered difficulty."
+            },
+            {
+              "type": "item",
+              "text": "Early unlock for Gypsosia so newer players can jump into 2.0 content sooner."
+            },
+            {
+              "type": "item",
+              "text": "15 Team Presets with a new All Teams one-tap switching screen."
+            },
+            {
+              "type": "item",
+              "text": "Three new progression materials ( Eternoderma , Weeping Ironleaf , Kreidenstone ) for future operators."
+            }
+          ]
+        },
+        {
+          "heading": "1st Anniversary Rewards & Redeem Code",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Active Livestream Redeem Code"
+            },
+            {
+              "type": "heading",
+              "text": "Key Anniversary Giveaway Highlights"
+            },
+            {
+              "type": "item",
+              "text": "6★ Operator of Choice (Permanent) — Starting January 22, 2027"
+            },
+            {
+              "type": "item",
+              "text": "6★ Weapon of Choice (15 permanent options) — Starting January 22, 2027"
+            },
+            {
+              "type": "item",
+              "text": "Free 6★ Sword: Farsight + 3,000 Oroberyl + 5 Basic HH Permits ( Festive Gifts sign-in)"
+            },
+            {
+              "type": "item",
+              "text": "Free Perlica Outfit: Sunshine's Regression"
+            },
+            {
+              "type": "item",
+              "text": "Anniversary Gifts & Events: At least 20,000+ Oroberyl from events (including Fortune Connect-and-Win starting Feb 3), plus Chartered HH Permits ( Blood Unbound & Sprout the Goldtassels ), display items, and accessories."
+            },
+            {
+              "type": "paragraph",
+              "text": "Note: Official maintenance times and exact end date for Version 2.0 will be updated once GRYPHLINE posts the final launch notice."
+            }
+          ]
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Version 2.0 [The Pallid's End] launches 7 Jan 2027, associated with the approaching 1st anniversary (exact anniversary date not stated officially).",
+          "source_name": "Official news (news/3821)",
+          "source_url": "https://endfield.gryphline.com/en-us/news/3821",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Global debut was 22 Jan 2026; Steam 14 Oct 2026 is the Steam-only release date, not the global debut.",
+          "source_name": "Official news (news/3821) + Steam listing",
+          "source_url": "https://endfield.gryphline.com/en-us/news/3821",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Current banners [A Spark That Lights the Dark] 6★ Estella, [Precious Scarlet] 6★ Laevatain, [Arms of Precision]: 16 Dec 2026 12:00 – 7 Jan 2027 06:00 server time.",
+          "source_name": "Official news (news/0740)",
+          "source_url": "https://endfield.gryphline.com/en-us/news/0740",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Upcoming 2.0 banner Warfarin 6★: after the version update – 28 Jan 2027 11:59 server time.",
+          "source_name": "Official version briefing",
+          "source_url": "https://endfield.gryphline.com/version_briefing/latest",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Upcoming 2.0 banner Namtch 6★: 28 Jan 2027 12:00 – before the next version maintenance (draft end date 18 Feb 2027 not verified).",
+          "source_name": "Official version briefing",
+          "source_url": "https://endfield.gryphline.com/version_briefing/latest",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Current version [Meeting You in the World o'Shrooms] update notes: maintenance 25 Nov 2026 (version number not stated).",
+          "source_name": "Official update notes (checked 2027-01-01)",
+          "source_url": "https://endfield.gryphline.com/version_briefing/latest",
+          "checked_on": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "slug": "arknights-endfield-dossier",
+      "game_slug": "arknights-endfield",
+      "type": "dossier",
+      "title": "Arknights: Endfield — Detailed Documentation Dossier",
+      "status": "draft_unverified",
+      "prepared_on": "2027-01-01",
+      "imported_on": "2027-01-01",
+      "source_file": "endfield__1.html (English variant; Arabic variants endfield.html/endfield__2.html)",
+      "label": "Documentation dossier draft — launch/banner dates verified 2027-01-01, lore/operators/design unverified",
+      "summary": "Story and world notes, key operators, news timeline, gameplay systems, banner table and an industrial sci-fi design system, imported from Khalil's English dossier variant. Audit 2027-01-01: 22 Jan 2026 launch, Mountain Contour Steam attribution and Warfarin/Namtch windows verified; lore, operator, Rossi-rerun and design claims remain flagged.",
+      "claims_to_verify": [
+        "Operator roster, classes, signature weapons and lore details",
+        "Rossi rerun banner window (16 Dec 2026 – 6 Jan 2027) and Lupine Scarlet — not in verified current-banner list",
+        "First-anniversary celebration details and exact anniversary date (not stated officially)",
+        "Lore and gameplay-system details",
+        "Design palette as official identity"
+      ],
+      "sources": [
+        {
+          "name": "Official news — global debut / Version 2.0 (news/3821)",
+          "url": "https://endfield.gryphline.com/en-us/news/3821"
+        },
+        {
+          "name": "Official news — current banners (news/0740)",
+          "url": "https://endfield.gryphline.com/en-us/news/0740"
+        },
+        {
+          "name": "Official version briefing",
+          "url": "https://endfield.gryphline.com/version_briefing/latest"
+        },
+        {
+          "name": "Steam listing (Mountain Contour / Gryph Frontier)",
+          "url": "https://store.steampowered.com/app/4732690/Arknights_Endfield/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Story & Lore",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Talos-II and Colonization"
+            },
+            {
+              "type": "paragraph",
+              "text": "The story takes place on the moon Talos-II , roughly 152 years after pioneers from Terra crossed through the Cosmic Gate (Æthergate). After the gate was destroyed during the First Aggeloi War , settlers were cut off from their homeland and built the \"Civilization Band\" amid harsh wastelands and mysterious threats."
+            },
+            {
+              "type": "heading",
+              "text": "Endfield Industries & OMV Dijiang"
+            },
+            {
+              "type": "paragraph",
+              "text": "Endfield Industries —carrying a legacy linked to Rhodes Island—leads exploration, industrial development, and defense against the Aggeloi and Landbreakers . Headquartered aboard the orbital vessel OMV Dijiang , the protagonist known as the Endministrator awakens from long stasis with fragmented memories to lead the team and control Originium and the Protocol Network."
+            }
+          ]
+        },
+        {
+          "heading": "Key Operators",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Endministrator"
+            },
+            {
+              "type": "paragraph",
+              "text": "The enigmatic protagonist leading Endfield Industries operations, wielding control over Originium and the Protocol Network."
+            },
+            {
+              "type": "heading",
+              "text": "Perlica"
+            },
+            {
+              "type": "paragraph",
+              "text": "Supervisor of the industrial team and a Techno-Protocol specialist who handles crises with calm precision and supports the Endministrator in the field."
+            },
+            {
+              "type": "heading",
+              "text": "Chen Qianyu"
+            },
+            {
+              "type": "paragraph",
+              "text": "A martial artist from the Hongshan school and core member of the Crisis Team; excels at applying Stagger and Vulnerable."
+            },
+            {
+              "type": "heading",
+              "text": "Rossi"
+            },
+            {
+              "type": "paragraph",
+              "text": "A limited operator currently available in her rerun banner (Patch 1.7 through January 6, 2027) with her signature weapon Lupine Scarlet ."
+            },
+            {
+              "type": "heading",
+              "text": "Warfarin"
+            },
+            {
+              "type": "paragraph",
+              "text": "Arriving in Version 2.0 (January 7 – 28, 2027) with her signature weapon Sanguine Meridian , playing a key role in the Reconvener project."
+            },
+            {
+              "type": "heading",
+              "text": "Namtch"
+            },
+            {
+              "type": "paragraph",
+              "text": "A new limited operator debuting in Phase 2 of Version 2.0 (January 28 – February 17, 2027) with her weapon Shocking Arc ."
+            }
+          ]
+        },
+        {
+          "heading": "News & Timeline",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Rerun banner for limited operator Rossi (6★) and her signature weapon Lupine Scarlet ."
+            },
+            {
+              "type": "paragraph",
+              "text": "Launch of the major 2.0 update opening the Cretaceous Frontiers (Gypsosia) region, adding new story chapters connected to Rhodes Island , plus banners for Warfarin and Namtch ."
+            },
+            {
+              "type": "paragraph",
+              "text": "Approaching first anniversary of the official launch (January 22, 2026; exact anniversary date not stated officially), featuring a personalized player year-in-review and commemorative collectibles aboard OMV Dijiang."
+            }
+          ]
+        },
+        {
+          "heading": "Gameplay Guide & Systems",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Combat System"
+            },
+            {
+              "type": "paragraph",
+              "text": "Control a squad of 4 operators simultaneously with instant switching. Focus on building Stagger to interrupt enemy attacks, applying Vulnerable through Combo Skills, and unleashing your Ultimate during the weakness window."
+            },
+            {
+              "type": "heading",
+              "text": "Automated Industry Complex (AIC Factory)"
+            },
+            {
+              "type": "paragraph",
+              "text": "Gather resources across Talos-II and use Conveyors and Electric Pylons to build automated production lines that craft gear and generate profit through trade."
+            },
+            {
+              "type": "heading",
+              "text": "Current & Upcoming Banners"
+            },
+            {
+              "type": "item",
+              "text": "Operator — Rarity / Class — Signature Weapon — Duration"
+            },
+            {
+              "type": "item",
+              "text": "Rossi (Rerun) — 6★ Sword Physical Guard — Lupine Scarlet — Dec 16, 2026 – Jan 6, 2027"
+            },
+            {
+              "type": "item",
+              "text": "Warfarin (New) — class/weapon unverified — after version update Jan 7, 2027 – Jan 28, 2027 11:59 server time (verified window)"
+            },
+            {
+              "type": "item",
+              "text": "Namtch (New) — class/weapon unverified — Jan 28, 2027 12:00 server time – before next version maintenance (verified start; Feb 17, 2027 end unverified)"
+            }
+          ]
+        },
+        {
+          "heading": "Design System",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The design system embraces an Industrial Sci-Fi aesthetic: high-contrast dark surfaces, sharp geometric lines and angles, and industrial amber/yellow accents to highlight interactive elements and warnings."
+            }
+          ]
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Official global launch / debut: 22 Jan 2026 (Steam 14 Oct 2026 is Steam-only).",
+          "source_name": "Official news (news/3821) + Steam listing",
+          "source_url": "https://endfield.gryphline.com/en-us/news/3821",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Mountain Contour is named developer on the Steam listing (publisher: Gryph Frontier), alongside Hypergryph / GRYPHLINE identity.",
+          "source_name": "Steam listing",
+          "source_url": "https://store.steampowered.com/app/4732690/Arknights_Endfield/",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Warfarin banner: after the 7 Jan 2027 version update – 28 Jan 2027 11:59 server time.",
+          "source_name": "Official version briefing",
+          "source_url": "https://endfield.gryphline.com/version_briefing/latest",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Namtch banner: 28 Jan 2027 12:00 server time – before the next version maintenance (dossier end date 17 Feb 2027 not verified).",
+          "source_name": "Official version briefing",
+          "source_url": "https://endfield.gryphline.com/version_briefing/latest",
+          "checked_on": "2027-01-01"
+        },
+        {
+          "claim": "Current banners to 7 Jan 2027 06:00 server time are Estella / Laevatain / [Arms of Precision] — the dossier Rossi rerun window is not in the verified list and stays unverified.",
+          "source_name": "Official news (news/0740)",
+          "source_url": "https://endfield.gryphline.com/en-us/news/0740",
+          "checked_on": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

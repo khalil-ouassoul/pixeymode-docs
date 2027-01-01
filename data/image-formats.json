@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "rule": "No official game logos or artwork without authorization (press-kit terms or written permission). Generic Pixeymode visuals must be labelled as not screenshots. SVG only for Pixeymode's own icons/wordmark, never copied game logos.",
+  "responsive_srcset": {
+    "hero": [
+      768,
+      1280,
+      1920
+    ],
+    "cards": [
+      480,
+      800,
+      1200
+    ],
+    "article": [
+      640,
+      960,
+      1200,
+      1600
+    ],
+    "sizes_example": "sizes=\"(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 1200px\""
+  },
+  "formats": [
+    {
+      "use": "Homepage hero",
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "16:9",
+      "format": "WebP (AVIF optional)",
+      "max_weight": "≤250 KB",
+      "naming": "hero-home-1920x1080.webp",
+      "alt_text": "Generic Pixeymode visual or authorized art only; alt describes scene, never claims screenshot",
+      "safe_zone": "Keep headline zone (left 55%) low-detail; subject right; safe crop center-right"
+    },
+    {
+      "use": "Homepage featured article",
+      "width": 1600,
+      "height": 900,
+      "aspect_ratio": "16:9",
+      "format": "WebP",
+      "max_weight": "≤200 KB",
+      "naming": "featured-{slug}-1600x900.webp",
+      "alt_text": "Describe visual + article topic",
+      "safe_zone": "Title-safe bottom third; no text baked in"
+    },
+    {
+      "use": "Homepage listing/news/guide cards",
+      "width": 1200,
+      "height": 675,
+      "aspect_ratio": "16:9",
+      "format": "WebP",
+      "max_weight": "≤120 KB",
+      "naming": "card-{slug}-1200x675.webp",
+      "alt_text": "Topic + game name",
+      "safe_zone": "Center crop safe; faces/subjects away from edges"
+    },
+    {
+      "use": "Game hub card",
+      "width": 1200,
+      "height": 800,
+      "aspect_ratio": "3:2",
+      "format": "WebP",
+      "max_weight": "≤120 KB",
+      "naming": "game-{slug}-1200x800.webp",
+      "alt_text": "{Game} record visual (generic/authorized)",
+      "safe_zone": "Wordmark zone bottom; no unofficial logo"
+    },
+    {
+      "use": "Game page hero/header",
+      "width": 1920,
+      "height": 720,
+      "aspect_ratio": "8:3",
+      "format": "WebP",
+      "max_weight": "≤220 KB",
+      "naming": "game-{slug}-hero-1920x720.webp",
+      "alt_text": "Generic/authorized visual, labelled",
+      "safe_zone": "Panoramic crop; keep center band detailed, edges fade"
+    },
+    {
+      "use": "Article hero",
+      "width": 1600,
+      "height": 900,
+      "aspect_ratio": "16:9",
+      "format": "WebP",
+      "max_weight": "≤200 KB",
+      "naming": "article-{slug}-hero-1600x900.webp",
+      "alt_text": "Article topic visual",
+      "safe_zone": "Same as featured; reuse card crop via srcset"
+    },
+    {
+      "use": "Article in-body image",
+      "width": 1200,
+      "height": 675,
+      "aspect_ratio": "16:9 (or native ratio)",
+      "format": "WebP (PNG for UI/diagrams with text)",
+      "max_weight": "≤150 KB",
+      "naming": "article-{slug}-body-01-1200x675.webp",
+      "alt_text": "Explain what reader should notice",
+      "safe_zone": "No upscale beyond source; caption + credit line"
+    },
+    {
+      "use": "Article thumbnail",
+      "width": 800,
+      "height": 450,
+      "aspect_ratio": "16:9",
+      "format": "WebP",
+      "max_weight": "≤60 KB",
+      "naming": "article-{slug}-thumb-800x450.webp",
+      "alt_text": "Short topic alt",
+      "safe_zone": "Derived crop of hero, center-safe"
+    },
+    {
+      "use": "Open Graph / Twitter share",
+      "width": 1200,
+      "height": 630,
+      "aspect_ratio": "1.91:1",
+      "format": "JPG or PNG (WebP fallback only)",
+      "max_weight": "≤300 KB",
+      "naming": "og-{slug}-1200x630.jpg",
+      "alt_text": "Share title visual",
+      "safe_zone": "Logo/title inside central 1080x566 safe zone"
+    },
+    {
+      "use": "Instagram post",
+      "width": 1080,
+      "height": 1080,
+      "aspect_ratio": "1:1 (or 1080x1350 4:5)",
+      "format": "JPG",
+      "max_weight": "≤500 KB",
+      "naming": "ig-post-{slug}-1080x1080.jpg",
+      "alt_text": "Caption carries alt meaning",
+      "safe_zone": "4:5 preferred for feed height; safe margins 60px"
+    },
+    {
+      "use": "Instagram story / reel cover",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "format": "JPG (cover) / MP4 (reel)",
+      "max_weight": "≤500 KB cover",
+      "naming": "ig-story-{slug}-1080x1920.jpg",
+      "alt_text": "—",
+      "safe_zone": "Keep text between y=250 and y=1670 (UI safe zones)"
+    },
+    {
+      "use": "Facebook post / link",
+      "width": 1200,
+      "height": 630,
+      "aspect_ratio": "1.91:1",
+      "format": "JPG",
+      "max_weight": "≤300 KB",
+      "naming": "fb-{slug}-1200x630.jpg",
+      "alt_text": "Share title visual",
+      "safe_zone": "Same master as OG"
+    },
+    {
+      "use": "X post",
+      "width": 1600,
+      "height": 900,
+      "aspect_ratio": "16:9",
+      "format": "JPG/WebP",
+      "max_weight": "≤400 KB",
+      "naming": "x-{slug}-1600x900.jpg",
+      "alt_text": "Alt text required on X",
+      "safe_zone": "Center-safe; preview crops sides on some clients"
+    },
+    {
+      "use": "YouTube thumbnail",
+      "width": 1280,
+      "height": 720,
+      "aspect_ratio": "16:9",
+      "format": "JPG/PNG",
+      "max_weight": "≤2 MB (aim ≤500 KB)",
+      "naming": "yt-thumb-{slug}-1280x720.jpg",
+      "alt_text": "Video topic",
+      "safe_zone": "Big text ≤4 words; bottom-right timestamp safe zone clear"
+    },
+    {
+      "use": "YouTube community post",
+      "width": 1080,
+      "height": 1080,
+      "aspect_ratio": "1:1",
+      "format": "JPG",
+      "max_weight": "≤500 KB",
+      "naming": "yt-community-{slug}-1080x1080.jpg",
+      "alt_text": "Post topic",
+      "safe_zone": "Reuse IG post master"
+    },
+    {
+      "use": "Discord banner",
+      "width": 960,
+      "height": 540,
+      "aspect_ratio": "16:9",
+      "format": "PNG/JPG",
+      "max_weight": "≤500 KB",
+      "naming": "discord-banner-960x540.png",
+      "alt_text": "Server identity",
+      "safe_zone": "Center logo safe; edges may crop on mobile"
+    },
+    {
+      "use": "Discord icon",
+      "width": 512,
+      "height": 512,
+      "aspect_ratio": "1:1",
+      "format": "PNG",
+      "max_weight": "≤200 KB",
+      "naming": "discord-icon-512x512.png",
+      "alt_text": "Pixeymode logo",
+      "safe_zone": "Circular crop safe: keep mark in central 80%"
+    },
+    {
+      "use": "TikTok cover",
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "format": "JPG",
+      "max_weight": "≤500 KB",
+      "naming": "tiktok-cover-{slug}-1080x1920.jpg",
+      "alt_text": "Video topic",
+      "safe_zone": "Title in middle third; avoid right rail + bottom caption zones"
+    }
+  ]
+}

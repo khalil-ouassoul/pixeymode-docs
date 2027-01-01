@@ -1,0 +1,731 @@
+#!/usr/bin/env python3
+"""Pixeymode Local Documentation V4 builder.
+Ergonomic, clear, one page per game. Data copied from docs-hub-v3 (source of truth preserved).
+Local only. No affiliate/tracking links. Internal offers/payouts never read or rendered.
+"""
+import hashlib, html, json, re, shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+V3 = ROOT.parent / "docs-hub-v3"
+GEN_DATE = "2027-01-01"
+COVERS = ["hero.webp", "controller.webp", "headset.webp", "keyboard.webp"]
+
+def esc(x): return html.escape(str(x if x is not None else ""), quote=True)
+def load(p): return json.loads(Path(p).read_text(encoding="utf-8"))
+
+games_doc = load(ROOT / "data/games.json")  # V4 is now the living source of truth; V3 preserved untouched
+articles_doc = load(ROOT / "data/articles.json")
+formats_doc = load(ROOT / "data/image-formats.json")
+GAMES = sorted(games_doc["games"], key=lambda g: g["title"].lower())
+ARTICLES = articles_doc["articles"]
+FORMATS = formats_doc["formats"]
+BY_SLUG = {g["slug"]: g for g in GAMES}
+ART_BY_GAME = {}
+for a in ARTICLES: ART_BY_GAME.setdefault(a["game_slug"], []).append(a)
+
+# ---------- validation / honesty guards ----------
+FORBIDDEN = ["payout", "afbooster", "tracking link", "affiliate link"]
+def validate():
+    assert len(GAMES) == 32, len(GAMES)
+    assert len(FORMATS) == 18, len(FORMATS)
+    for g in GAMES:
+        blob = json.dumps(g).lower()
+        for term in FORBIDDEN:
+            # allow the honest phrase "no affiliate link until verified" in SEO guidance
+            cleaned = blob.replace("no affiliate link until verified", "")
+            assert term not in cleaned, (g["slug"], term)
+        assert len(g["official_links"]) == 7
+        for l in g["official_links"]:
+            if l["status"] == "verified":
+                assert l["url"] and l["http_status"] and l["checked_on"], (g["slug"], l)
+            else:
+                assert not l["url"], (g["slug"], l)  # unverified carries no URL
+        assert g["seo"]["primary_keyword"] and len(g["seo"]["secondary_keywords"]) == 8
+    for a in ARTICLES:
+        assert a["status"] == "draft_unverified" and a["claims_to_verify"]
+        for vc in a.get("verified_claims", []):
+            assert vc["claim"] and vc["source_name"] and vc["source_url"].startswith("https://") and vc["checked_on"], (a["slug"], vc)
+
+def checks(g):
+    idn = g["identity"]
+    items = [
+        ("Studio verified", idn["studio"] != "To verify"),
+        ("Publisher verified", idn["publisher"] != "To verify"),
+        ("Platforms verified", idn["platforms"] != "To verify"),
+        ("Authorized official logo on file", idn["official_logo"]["status"] == "authorized"),
+    ] + [(f"{l['type']} link verified", l["status"] == "verified") for l in g["official_links"]] + [
+        ("Dated sources recorded", bool(g["sources"])),
+        ("Published editorial linked", any(e.get("status") == "published_local"
+            for v in g["editorial"].values() for e in v)),
+    ]
+    assert len(items) == 13
+    return items
+
+def completeness(g):
+    c = checks(g); done = sum(1 for _, ok in c if ok)
+    return done, round(done / 13 * 100)
+
+def verified_links(g): return sum(1 for l in g["official_links"] if l["status"] == "verified")
+def last_checked(g):
+    dates = [l["checked_on"] for l in g["official_links"] if l.get("checked_on")]
+    return max(dates) if dates else None
+def status_of(g):
+    done, pct = completeness(g)
+    if pct >= 80: return ("mostly verified", "green")
+    if done > 0: return ("in progress", "amber")
+    return ("not started", "grey")
+def record_hash(g):
+    canon = json.dumps(g, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(canon).hexdigest()
+def cover_for(g): return COVERS[sum(g["slug"].encode()) % len(COVERS)]
+
+def local_asset(g, kind):
+    """Per-game logo/cover slot: assets/<kind>/<slug>.webp|png|svg if present.
+    A present file is a LOCAL documentation identification asset unless the record
+    says authorized — presence alone never completes the authorized-logo check."""
+    for ext in ("webp", "png", "svg"):
+        if (ROOT / "assets" / kind / f"{g['slug']}.{ext}").exists():
+            return f"assets/{kind}/{g['slug']}.{ext}"
+    return None
+
+def logo_slot(g, prefix):
+    path = local_asset(g, "logos")
+    if path:
+        authorized = g["identity"]["official_logo"]["status"] == "authorized"
+        alt = (f"{esc(g['title'])} official logo (authorized asset)" if authorized
+               else f"{esc(g['title'])} logo (local documentation identification)")
+        return f'<div class="logo-slot filled"><img src="{prefix}{path}" alt="{alt}"></div>'
+    return (f'<div class="logo-slot empty" title="Drop a logo file at assets/logos/{g["slug"]}.png">'
+            f'<span class="logo-word">{esc(g["title"])}</span>'
+            f'<span class="logo-note">Logo slot — pending authorized asset<br>'
+            f'<code>assets/logos/{g["slug"]}.png</code></span></div>')
+
+def cover_html(g, prefix):
+    path = local_asset(g, "covers")
+    if path:
+        return (f'<img src="{prefix}{path}" alt="{esc(g["title"])} key visual '
+                f'(local documentation identification)">')
+    return (f'<img src="{prefix}assets/images/{cover_for(g)}" '
+            f'alt="Generic Pixeymode visual for {esc(g["title"])} — not a game screenshot">')
+
+# ---------- shared chrome ----------
+def sidebar(prefix, active=None):
+    items = []
+    for g in GAMES:
+        label, color = status_of(g)
+        cls = "game-link active" if g["slug"] == active else "game-link"
+        items.append(f'<a class="{cls}" data-search="{esc(g["title"].lower())}" href="{prefix}games/{g["slug"]}.html">'
+                     f'<span class="dot {color}" title="{esc(label)}"></span>{esc(g["title"])}</a>')
+    lib = [("Overview", "index.html"), ("Verification log", "verification-log.html"),
+           ("Image formats", "image-formats.html"), ("SEO templates", "seo-templates.html"),
+           ("Changelog", "changelog.html")]
+    lib_html = "".join(f'<a class="lib-link" href="{prefix}{href}">{name}</a>' for name, href in lib)
+    return f"""<aside class="sidebar" id="sidebar">
+  <a class="brand" href="{prefix}index.html"><img src="{prefix}assets/images/logo.webp" alt="Pixeymode logo" width="40" height="40">
+    <span><strong>Pixeymode</strong><small>Local Documentation</small></span></a>
+  <label class="searchbox"><span aria-hidden="true">⌕</span>
+    <input id="game-search" type="search" placeholder="Search games…  (Ctrl+K)" aria-label="Search games"></label>
+  <p class="side-note">Internal documentation, kept up to date from official sources. Not the public site.</p>
+  <h2 class="side-h">Games <span class="muted">A–Z · {len(GAMES)}</span></h2>
+  <nav class="game-list" aria-label="Games">{''.join(items)}</nav>
+  <p class="no-results" id="no-results" hidden>No game matches that search.</p>
+  <h2 class="side-h">Library</h2>
+  <nav class="lib-list" aria-label="Library">{lib_html}</nav>
+  <div class="side-foot"><span class="dot green"></span> mostly verified
+    <span class="dot amber"></span> in progress <span class="dot grey"></span> not started</div>
+</aside>"""
+
+def page(title, prefix, body, active=None, toc=""):
+    return f"""<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} · Pixeymode Local Documentation</title>
+<meta name="description" content="Pixeymode local documentation: verified identity, official links, news, guides, image formats and SEO for each game on one page.">
+<link rel="icon" href="{prefix}assets/images/favicon.webp">
+<link rel="stylesheet" href="{prefix}assets/style.css"></head>
+<body>
+<button class="menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">☰ Menu</button>
+<div class="layout">{sidebar(prefix, active)}
+<main class="main">{body}</main>{toc}</div>
+<script src="{prefix}assets/app.js"></script>
+</body></html>"""
+
+def pill(text, color="grey"): return f'<span class="pill {color}">{esc(text)}</span>'
+def bar(pct):
+    return f'<div class="bar" role="img" aria-label="{pct}% of checks done"><span style="width:{pct}%"></span></div>'
+
+# ---------- article rendering (inline, same page) ----------
+def article_html(a, open_first=False):
+    claims = "".join(f"<li>{esc(c)}</li>" for c in a["claims_to_verify"])
+    verified = "".join(
+        f'<li>{esc(v["claim"])} <span class="muted">— verified {esc(v["checked_on"])} · '
+        f'<a href="{esc(v["source_url"])}" rel="noopener">{esc(v["source_name"])}</a></span></li>'
+        for v in a.get("verified_claims", []))
+    verified_box = (f'<div class="verified-claims"><strong>✓ Verified claims (official sources)</strong><ul>{verified}</ul></div>'
+                    if verified else "")
+    sources = "".join(f'<li><a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a></li>' for s in a["sources"])
+    secs = []
+    for s in a["sections"]:
+        blocks = []
+        for b in s["blocks"]:
+            t = esc(b["text"])
+            if b["type"] == "heading": blocks.append(f"<h5>{t}</h5>")
+            elif b["type"] == "item": blocks.append(f"<li>{t}</li>")
+            else: blocks.append(f"<p>{t}</p>")
+        # wrap consecutive li
+        out, buf = [], []
+        for b in blocks:
+            if b.startswith("<li>"): buf.append(b)
+            else:
+                if buf: out.append("<ul>" + "".join(buf) + "</ul>"); buf = []
+                out.append(b)
+        if buf: out.append("<ul>" + "".join(buf) + "</ul>")
+        secs.append(f"<h4>{esc(s['heading'])}</h4>" + "".join(out))
+    words = sum(len(b["text"].split()) for s in a["sections"] for b in s["blocks"])
+    return f"""<article class="draft" id="draft-{esc(a['slug'])}">
+  <div class="draft-head"><h3>{esc(a['title'])}</h3>
+  {pill('Draft — partly verified, remainder unverified' if a.get('verified_claims') else 'Draft — unverified claims', 'amber')} {pill(a['label'], 'grey')}</div>
+  <p class="muted">Prepared {esc(a['prepared_on'])} · imported {esc(a['imported_on'])} · source file {esc(a['source_file'])} ·
+  {len(a['sections'])} sections · about {words} words. Full text is on this page below — no need to click away.</p>
+  <p>{esc(a['summary'])}</p>
+  {verified_box}
+  <div class="claims"><strong>⚠ Still unverified — verify before publication</strong><ul>{claims}</ul></div>
+  <details {'open' if open_first else ''}><summary>Read the full draft here</summary>
+  <div class="draft-body">{''.join(secs)}</div></details>
+  <h4>Sources used by the draft</h4><ul class="sources">{sources}</ul></article>"""
+
+def formats_table():
+    rows = "".join(
+        f"<tr><td><strong>{esc(f['use'])}</strong></td><td>{f['width']} × {f['height']}</td>"
+        f"<td>{esc(f['aspect_ratio'])}</td><td>{esc(f['format'])}</td><td>{esc(f['max_weight'])}</td>"
+        f"<td><code>{esc(f['naming'])}</code></td><td>{esc(f['alt_text'])}</td><td>{esc(f['safe_zone'])}</td></tr>"
+        for f in FORMATS)
+    src = formats_doc["responsive_srcset"]
+    return f"""<p>{esc(formats_doc['rule'])}</p>
+<div class="table-wrap"><table><thead><tr><th>Placement</th><th>Dimensions</th><th>Ratio</th><th>Format</th>
+<th>Max weight</th><th>File naming</th><th>Alt text</th><th>Safe zone</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="muted">Responsive srcset widths — hero: {', '.join(map(str, src['hero']))} px ·
+cards: {', '.join(map(str, src['cards']))} px · article: {', '.join(map(str, src['article']))} px.
+Example: <code>{esc(src['sizes_example'])}</code>. Lazy-load below the fold; hero loads first.</p>"""
+
+
+# ---------- deep SEO research (only games that have it recorded) ----------
+def seo_research_html(seo):
+    r = seo.get("deep_research")
+    if not r:
+        return ""
+    metrics = "".join(
+        f"<tr><td><strong>{esc(m['label'])}</strong></td><td>{esc(m['value'])}</td>"
+        f"<td><a href='{esc(m['source_url'])}' rel='noopener'>{esc(m['source_name'])}</a></td></tr>"
+        for m in r["metrics"])
+    cluster_rows = "".join(
+        f"<tr><td><strong>{esc(c['cluster'])}</strong><div class='muted small'>Volume: {esc(c['search_volume'])}</div></td>"
+        f"<td>{'<br>'.join('<code>'+esc(k)+'</code>' for k in c['long_tail_keywords'])}</td>"
+        f"<td>{esc(c['intent'])}</td><td>{esc(c['difficulty_inference'])} "
+        f"<span class='muted'>(inference, not a tool score)</span></td>"
+        f"<td>{esc(c['content_to_create'])}</td></tr>" for c in r["clusters"])
+    total_kw = sum(len(c["long_tail_keywords"]) for c in r["clusters"])
+    paa = "".join(f"<li>{esc(q)}</li>" for q in r["paa_questions"])
+    competitors = "".join(f"<li>{esc(x)}</li>" for x in r["competitors"])
+    audience = "".join(f"<li>{esc(x)}</li>" for x in r["audience"])
+    opportunities = "".join(f"<li>{esc(x)}</li>" for x in r["opportunities"])
+    affiliate = "".join(f"<li>{esc(x)}</li>" for x in r["affiliate_intent"])
+    conflicts = "".join(f"<li>{esc(x)}</li>" for x in r["unverified_conflicts"])
+    plan_rows = "".join(
+        f"<tr><td>{a['order']}</td><td>{esc(a['publish'])}</td><td><strong>{esc(a['article'])}</strong></td>"
+        f"<td>{esc(a['intent'])}</td><td>{esc(a['format'])}</td><td>{esc(a['internal_links'])}</td></tr>"
+        for a in r["content_plan_30_days"])
+    sources = "".join(
+        f"<li><a href='{esc(x['url'])}' rel='noopener'>{esc(x['name'])}</a></li>" for x in r["sources"])
+    off = r["official_site"]
+    ar = r["arabic_translation"]
+    ar_metrics = "".join(f"<li>{esc(x)}</li>" for x in ar["metrics"])
+    ar_comp = "".join(f"<li>{esc(x)}</li>" for x in ar["competitors"])
+    ar_opp = "".join(f"<li>{esc(x)}</li>" for x in ar["opportunities"])
+    ar_unv = "".join(f"<li>{esc(x)}</li>" for x in ar["unverified"])
+    ar_cluster_rows = "".join(
+        f"<tr><td><strong>{esc(c['cluster_ar'])}</strong><div class='muted small' dir='ltr'>{esc(c['cluster'])}</div></td>"
+        f"<td>{esc(c['intent_ar'])}</td>"
+        f"<td dir='ltr' style='text-align:left'>{'<br>'.join('<code>'+esc(k)+'</code>' for k in c['long_tail_keywords'])}</td></tr>"
+        for c in r["clusters"])
+    return f"""
+<div class="seo-research" id="seo-deep-research">
+<h3>Deep SEO research — SEMrush / Ahrefs / SimilarWeb style · {esc(r['researched_on'])}</h3>
+<p class="muted">{esc(r['method'])}</p>
+<div class="verified-claims"><strong>Verdict</strong><p style="margin:6px 0 0">{esc(r['verdict'])}</p></div>
+<p>{pill(f"{len(r['clusters'])} keyword clusters", 'green')} {pill(f"{total_kw} long-tail keywords listed", 'green')}
+{pill(f"{len(r['content_plan_30_days'])}-article 30-day plan", 'grey')} {pill('No invented volumes', 'amber')}</p>
+<h4 id="seo-metrics">Public metrics, with sources and dates</h4>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th><th>Source</th></tr></thead>
+<tbody>{metrics}</tbody></table></div>
+<details open id="seo-clusters"><summary>All keyword clusters found ({len(r['clusters'])} clusters · {total_kw} long-tail keywords)</summary>
+<p class="muted">Every cluster from the research is listed here, not only the primary keyword. Difficulty is inference from SERP occupants and freshness, never a tool score. Volume for every cluster except the SEMrush primary keyword: not publicly verified.</p>
+<div class="table-wrap"><table><thead><tr><th>Cluster</th><th>Long-tail keywords</th><th>Intent</th>
+<th>Difficulty (inference)</th><th>Content to create</th></tr></thead><tbody>{cluster_rows}</tbody></table></div>
+<h4>Questions readers ask (PAA-style, observed in ranking FAQs)</h4><ul>{paa}</ul></details>
+<details id="seo-competitors"><summary>Competitors and winning formats</summary><ul>{competitors}</ul></details>
+<details id="seo-official-audience"><summary>Official site, audience and channels</summary>
+<table class="kv"><tbody>
+<tr><th>Official site structure</th><td>{esc(off['structure'])}</td></tr>
+<tr><th>Cannot outrank</th><td>{esc(off['cannot_outrank'])}</td></tr>
+<tr><th>Can outrank / complement</th><td>{esc(off['can_outrank'])}</td></tr>
+</tbody></table><h4>Audience, geography and channels</h4><ul>{audience}</ul></details>
+<details id="seo-opportunities"><summary>Content gaps, opportunities and hub structure</summary>
+<ol>{opportunities}</ol><h4>Internal-linking hub structure</h4><p><code>{esc(r['hub_structure'])}</code></p></details>
+<details open id="seo-plan"><summary>Prioritized 30-day content plan ({len(r['content_plan_30_days'])} articles, 2-31 Jan 2027)</summary>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Publish</th><th>Article (target keyword in title)</th>
+<th>Intent</th><th>Format</th><th>Internal links</th></tr></thead><tbody>{plan_rows}</tbody></table></div></details>
+<details id="seo-affiliate"><summary>Affiliate intent, honestly</summary><ul>{affiliate}</ul></details>
+<details id="seo-conflicts"><summary>Not verified / conflicts</summary>
+<div class="claims"><strong>Read before publishing</strong><ul>{conflicts}</ul></div></details>
+<h4>Research sources</h4><ul class="plain">{sources}</ul>
+<div class="arabic-block" id="seo-arabic" dir="rtl" lang="ar">
+<h3>{esc(ar['title'])}</h3>
+<p>{esc(ar['intro'])}</p>
+<h4>{esc(ar['verdict_title'])}</h4><p>{esc(ar['verdict'])}</p>
+<h4>{esc(ar['metrics_title'])}</h4><ul>{ar_metrics}</ul>
+<h4>{esc(ar['clusters_title'])}</h4><p>{esc(ar['clusters_note'])}</p>
+<div class="table-wrap"><table><thead><tr><th>المجموعة</th><th>نية البحث</th>
+<th>الكلمات المفتاحية بالإنجليزية</th></tr></thead><tbody>{ar_cluster_rows}</tbody></table></div>
+<h4>{esc(ar['competitors_title'])}</h4><ul>{ar_comp}</ul>
+<h4>{esc(ar['official_title'])}</h4><p>{esc(ar['official'])}</p>
+<h4>{esc(ar['opportunities_title'])}</h4><ul>{ar_opp}</ul>
+<h4>{esc(ar['plan_title'])}</h4><p>{esc(ar['plan_note'])}</p>
+<h4>{esc(ar['affiliate_title'])}</h4><p>{esc(ar['affiliate'])}</p>
+<h4>{esc(ar['unverified_title'])}</h4><ul>{ar_unv}</ul>
+</div></div>"""
+
+# ---------- game page ----------
+def game_page(g):
+    prefix = "../"
+    done, pct = completeness(g)
+    label, color = status_of(g)
+    vl = verified_links(g)
+    lc = last_checked(g) or "not checked yet"
+    idn, seo = g["identity"], g["seo"]
+    arts = ART_BY_GAME.get(g["slug"], [])
+    guides = [a for a in arts if a["type"] == "guide"]
+    news = [a for a in arts if a["type"] == "news"]
+    dossiers = [a for a in arts if a["type"] == "dossier"]
+
+    link_rows = []
+    for l in g["official_links"]:
+        if l["status"] == "verified":
+            url = f'<a href="{esc(l["url"])}" rel="noopener">{esc(l["url"])}</a>'
+            st = pill(f"✓ Verified · HTTP {l['http_status']}", "green")
+        else:
+            url = '<span class="muted">URL withheld until verified</span>'
+            st = pill("Not verified yet", "amber" if l.get("checked_on") else "grey")
+        note = f'<div class="muted small">{esc(l["note"])}</div>' if l.get("note") else ""
+        link_rows.append(f"<tr><td><strong>{esc(l['type'])}</strong>{note}</td><td>{esc(l['region'])}</td>"
+                         f"<td class='url'>{url}</td><td>{st}</td><td>{esc(l['checked_on'] or '—')}</td></tr>")
+
+    def editorial_list(key, empty):
+        items = g["editorial"].get(key, [])
+        if not items: return f'<p class="empty">{esc(empty)}</p>'
+        out = []
+        for e in items:
+            st = pill("Published (local)", "green") if e["status"] == "published_local" else pill("Draft — unverified", "amber")
+            link = ""
+            if e["status"] == "published_local" and e.get("url"):
+                link = f' <a href="{esc(e["url"])}">Open the existing Pixeymode preview →</a>'
+            out.append(f"<li><strong>{esc(e['title'])}</strong> {st}<div class='muted'>{esc(e['note'])}{link}</div></li>")
+        return "<ul class='plain'>" + "".join(out) + "</ul>"
+
+    news_html = "".join(article_html(a) for a in news) or \
+        '<p class="empty">No news entries yet. News is added only with a dated official source.</p>'
+    guide_html = "".join(article_html(a, open_first=True) for a in guides) or \
+        '<p class="empty">No beginner guide yet. Planned from the SEO keyword map below.</p>'
+    dossier_html = "".join(article_html(a) for a in dossiers)
+
+    kw_rows = "".join(f"<tr><td><code>{esc(k['keyword'])}</code></td><td>{esc(k['intent'])}</td>"
+                       f"<td>{esc(k['content'])}</td></tr>" for k in seo["secondary_keywords"])
+    sources_html = "".join(
+        f'<li><a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a><div class="muted">{esc(s["note"])}</div></li>'
+        for s in g["sources"]) or '<li class="muted">No dated sources recorded yet.</li>'
+    check_rows = "".join(f"<tr><td>{esc(n)}</td><td>{pill('✓ Done','green') if ok else pill('Pending','grey')}</td></tr>"
+                          for n, ok in checks(g))
+    vn = g["verification_notes"]
+    logo_path, cover_path = local_asset(g, "logos"), local_asset(g, "covers")
+    logo_local = idn["official_logo"].get("local_identification_asset")
+    cover_local = idn.get("cover_image")
+    if logo_path and idn["official_logo"]["status"] != "authorized":
+        header_note = "Logo shown for local documentation identification — authorized asset still pending"
+    elif logo_path:
+        header_note = "Official logo: authorized asset on file"
+    else:
+        header_note = f"Official logo: {idn['official_logo']['status'].replace('_',' ')} — slot ready for an authorized file"
+    cover_note = ("Cover: game key visual shown for local documentation identification (source recorded in Identity/Verification); "
+                  "not an authorized press-kit asset." if cover_path else
+                  "Cover is a generic Pixeymode visual, not a screenshot and not official artwork. "
+                  f"Cover slot ready: assets/covers/{g['slug']}.webp")
+    asset_rows = ""
+    if logo_local:
+        asset_rows += (f"<tr><th>Logo (local file)</th><td><code>{esc(logo_local['path'])}</code> · {esc(logo_local['dimensions'])} · "
+                       f"recorded {esc(logo_local['recorded_on'])}<div class='muted'>Source: "
+                       f"<a href='{esc(logo_local['source_page'])}' rel='noopener'>IGDB press-kit page</a> · "
+                       f"<a href='{esc(logo_local['source_url'])}' rel='noopener'>image file</a>. {esc(logo_local['usage'])}</div></td></tr>")
+    if cover_local:
+        asset_rows += (f"<tr><th>Cover image (local file)</th><td><code>{esc(cover_local['path'])}</code> · {esc(cover_local['dimensions'])} · "
+                       f"recorded {esc(cover_local['recorded_on'])}<div class='muted'>Source: {esc(cover_local['source_name'])} · "
+                       f"<a href='{esc(cover_local['source_url'])}' rel='noopener'>image file</a>. {esc(cover_local['note'])}</div></td></tr>")
+    asset_box = ""
+    if logo_path or cover_path:
+        asset_box = ('<div class="claims"><strong>Local identification assets — authorization still pending</strong>'
+                     '<p class="muted" style="margin:6px 0 0">The logo and cover shown at the top of this page are for '
+                     'local documentation identification only, with sources and dates recorded in Identity. They are not '
+                     'authorized press-kit assets: replace them with authorized files or obtain authorization before any '
+                     'public/commercial launch. The authorized-logo check below therefore stays pending.</p></div>')
+
+    body = f"""
+<header class="cover">{cover_html(g, prefix)}
+  <div class="cover-text">{logo_slot(g, prefix)}
+  <div><p class="kicker">Game documentation · one page, everything here</p>
+  <h1>{esc(g['title'])}</h1>
+  <p class="wordmark">{esc(header_note)}</p></div></div></header>
+<p class="cover-note">{esc(cover_note)}</p>
+<div class="status-row">{pill(f'{vl}/7 official links verified', 'green' if vl else 'grey')}
+  {pill(f'Last checked: {lc}', 'grey')} {pill(f'Documentation {done}/13 checks · {pct}%', color)}
+  {pill(label, color)}</div>
+{bar(pct)}
+<p class="lede">Everything documented for {esc(g['title'])} is on this single page: identity, official links, news,
+beginner guide, image formats, SEO and verification. Scroll, or jump with “On this page”.</p>
+
+<section id="identity"><h2><span class="num">1</span> Identity</h2>
+<table class="kv"><tbody>
+<tr><th>Game</th><td>{esc(g['title'])}</td></tr>
+<tr><th>Studio / developer</th><td>{esc(idn['studio'])}</td></tr>
+<tr><th>Publisher</th><td>{esc(idn['publisher'])}</td></tr>
+<tr><th>Platforms</th><td>{esc(idn['platforms'])}</td></tr>
+<tr><th>Official logo</th><td>{pill(idn['official_logo']['status'].replace('_',' '), 'amber')}
+<div class="muted">{esc(idn['official_logo']['note'])}</div></td></tr>
+{asset_rows}
+<tr><th>Record fingerprint</th><td><code class="hash">{record_hash(g)}</code>
+<button class="copy" data-copy="{record_hash(g)}">Copy</button>
+<div class="muted small">SHA-256 of this documentation record (canonical JSON), generated {GEN_DATE}. It fingerprints our record, not any game file.</div></td></tr>
+</tbody></table></section>
+
+<section id="official-links"><h2><span class="num">2</span> Official links</h2>
+<p class="muted">Verified means the page was actually opened and checked on the date shown. Unverified rows carry no URL.</p>
+<div class="table-wrap"><table><thead><tr><th>Channel</th><th>Region</th><th>URL</th><th>Status</th><th>Checked</th></tr></thead>
+<tbody>{''.join(link_rows)}</tbody></table></div></section>
+
+<section id="news"><h2><span class="num">3</span> News</h2>
+{editorial_list('news_updates', 'No news entries recorded yet.')}
+{news_html}</section>
+
+<section id="beginner-guide"><h2><span class="num">4</span> Beginner guide</h2>
+{editorial_list('beginner_guides', 'No beginner guide recorded yet.')}
+{guide_html}</section>
+
+<section id="image-formats"><h2><span class="num">5</span> Image formats</h2>
+<p class="muted">The full {len(FORMATS)}-format specification that applies to this game on Pixeymode and social media.</p>
+{formats_table()}</section>
+
+<section id="seo"><h2><span class="num">6</span> SEO</h2>
+<table class="kv"><tbody>
+<tr><th>Primary keyword</th><td><code>{esc(seo['primary_keyword'])}</code></td></tr>
+<tr><th>Title tag</th><td>{esc(seo['title_tag'])} <span class="muted">({len(seo['title_tag'])} characters)</span></td></tr>
+<tr><th>Meta description</th><td>{esc(seo['meta_description'])} <span class="muted">({len(seo['meta_description'])} characters)</span></td></tr>
+<tr><th>URL slug</th><td><code>{esc(seo['url_slug'])}</code></td></tr>
+<tr><th>Search volume</th><td>{esc(seo['search_volume'])}</td></tr>
+<tr><th>Schema suggestion</th><td>{esc(seo['schema_type'])}</td></tr>
+<tr><th>Internal linking</th><td>{'<br>'.join('<code>'+esc(x)+'</code>' for x in seo['internal_links'])}</td></tr>
+<tr><th>Keyword → content map</th><td>{esc(seo['keyword_content_map'])}</td></tr>
+</tbody></table>
+<h3>Secondary keywords by intent</h3>
+<div class="table-wrap"><table><thead><tr><th>Keyword</th><th>Intent</th><th>Content to write</th></tr></thead>
+<tbody>{kw_rows}</tbody></table></div>
+{seo_research_html(seo)}</section>
+
+<section id="verification"><h2><span class="num">7</span> Verification notes &amp; sources</h2>
+{asset_box}
+<table class="kv"><tbody>
+<tr><th>Regional restrictions</th><td>{esc(vn['regional_restrictions'])}</td></tr>
+<tr><th>Separate Chinese client</th><td>{esc(vn['separate_chinese_client'])}</td></tr>
+<tr><th>Third-party verification</th><td>{esc(vn['third_party_verification'])}</td></tr>
+</tbody></table>
+<h3>Sources</h3><ul class="plain">{sources_html}</ul>
+<h3>Documentation checks ({done}/13)</h3>
+<div class="table-wrap"><table><tbody>{check_rows}</tbody></table></div></section>
+
+<section id="editorial-status"><h2><span class="num">8</span> Editorial status</h2>
+<h3>Visual design briefs / dossier</h3>
+{editorial_list('visual_design_briefs', 'No visual design brief recorded yet.')}
+{dossier_html}
+<p class="muted">Drafts stay flagged until every claim is checked against official sources. Nothing here is published as fact before that.</p>
+</section>"""
+
+    toc_items = [("identity", "1 · Identity"), ("official-links", "2 · Official links"), ("news", "3 · News"),
+                 ("beginner-guide", "4 · Beginner guide"), ("image-formats", "5 · Image formats"),
+                 ("seo", "6 · SEO"), ("verification", "7 · Verification & sources"),
+                 ("editorial-status", "8 · Editorial status")]
+    if seo.get("deep_research"):
+        toc_items.insert(6, ("seo-deep-research", "6b · Deep SEO research"))
+        toc_items.insert(7, ("seo-arabic", "6c · SEO بالدارجة"))
+    toc = '<nav class="toc" aria-label="On this page"><h2>On this page</h2>' + "".join(
+        f'<a href="#{i}">{esc(t)}</a>' for i, t in toc_items) + \
+        '<a class="top" href="#">↑ Back to top</a></nav>'
+    return page(g["title"], prefix, body, active=g["slug"], toc=toc)
+
+# ---------- overview / library pages ----------
+def overview():
+    total_links = sum(verified_links(g) for g in GAMES)
+    total_checks = sum(completeness(g)[0] for g in GAMES)
+    rows = []
+    for g in GAMES:
+        done, pct = completeness(g); label, color = status_of(g)
+        rows.append(f"""<tr data-search="{esc(g['title'].lower())}" data-status="{esc(label)}">
+<td><span class="dot {color}"></span> <a href="games/{g['slug']}.html"><strong>{esc(g['title'])}</strong></a></td>
+<td>{pill(label, color)}</td><td>{verified_links(g)}/7</td>
+<td>{esc(last_checked(g) or '—')}</td>
+<td class="comp">{bar(pct)}<span>{done}/13 · {pct}%</span></td>
+<td><code>{esc(g['seo']['primary_keyword'])}</code></td></tr>""")
+    body = f"""
+<header class="page-head"><img class="head-logo" src="assets/images/logo.webp" alt="Pixeymode logo" width="56" height="56">
+<div><p class="kicker">Local documentation · always up to date</p>
+<h1>Every game, one clear page.</h1>
+<p class="lede">This is the internal documentation for Pixeymode — not the public site. Open a game and everything is on
+its single page: identity, official links, news, beginner guide, image formats, SEO and verification.</p></div></header>
+<div class="stat-row">
+<div class="stat"><strong>{len(GAMES)}</strong><span>games documented</span></div>
+<div class="stat"><strong>{total_links}/{len(GAMES)*7}</strong><span>official links verified</span></div>
+<div class="stat"><strong>{total_checks}/{len(GAMES)*13}</strong><span>documentation checks done</span></div>
+<div class="stat"><strong>{len(ARTICLES)}</strong><span>draft articles flagged</span></div>
+<div class="stat"><strong>{len(FORMATS)}</strong><span>image formats specified</span></div></div>
+<div class="filters"><label>Search <input id="table-search" type="search" placeholder="Game name or keyword…"></label>
+<label>Status <select id="status-filter"><option value="">All statuses</option>
+<option>mostly verified</option><option>in progress</option><option>not started</option></select></label>
+<span class="muted" id="row-count"></span></div>
+<div class="table-wrap"><table id="games-table"><thead><tr><th>Game</th><th>Status</th><th>Links verified</th>
+<th>Last checked</th><th>Completeness (checks done)</th><th>Primary keyword</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>
+<p class="muted">Completeness counts documentation checks done — it is not a score or rating. Numbers are computed from the records.</p>"""
+    return page("Overview", "", body)
+
+def verification_log():
+    rows = []
+    for g in GAMES:
+        done, pct = completeness(g); label, color = status_of(g)
+        pending = [n for n, ok in checks(g) if not ok]
+        rows.append(f"<tr><td><a href='games/{g['slug']}.html'><strong>{esc(g['title'])}</strong></a></td>"
+                    f"<td>{pill(label, color)}</td><td>{verified_links(g)}/7</td><td>{esc(last_checked(g) or '—')}</td>"
+                    f"<td>{done}/13 · {pct}%</td><td class='muted'>{esc('; '.join(pending) if pending else '—')}</td></tr>")
+    body = f"""<p class="kicker">Library</p><h1>Verification log</h1>
+<p class="lede">One line per game: what is verified, what is still pending. A link is verified only after the page was
+actually opened and checked; unverified rows never show a URL.</p>
+<div class="table-wrap"><table><thead><tr><th>Game</th><th>Status</th><th>Links</th><th>Last checked</th>
+<th>Checks</th><th>Still pending</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>"""
+    return page("Verification log", "", body)
+
+def image_formats_page():
+    body = f"""<p class="kicker">Library</p><h1>Image formats</h1>
+<p class="lede">The complete {len(FORMATS)}-format specification, also shown on every game page so it is never hidden.</p>
+{formats_table()}"""
+    return page("Image formats", "", body)
+
+def seo_templates():
+    rows = "".join(f"<tr><td><a href='games/{g['slug']}.html#seo'><strong>{esc(g['title'])}</strong></a></td>"
+                   f"<td><code>{esc(g['seo']['primary_keyword'])}</code></td><td>{esc(g['seo']['title_tag'])}</td>"
+                   f"<td>{len(g['seo']['secondary_keywords'])}</td><td class='muted'>to check in a keyword tool</td></tr>"
+                   for g in GAMES)
+    body = f"""<p class="kicker">Library</p><h1>SEO templates</h1>
+<p class="lede">Every game page carries its full SEO section. This index is the quick view: primary keyword and title tag
+per game. Search volumes are never invented — they stay “to check in a keyword tool” until measured.</p>
+<h2>How the template works</h2><ul>
+<li>Primary keyword → the game hub page.</li>
+<li>Beginner / tips keywords → the beginner guide, labelled by method.</li>
+<li>News keywords → dated news entries with official sources.</li>
+<li>Release date / official site / download → verified identity + official-links sections.</li>
+<li>Preview before review: a hands-on review only after actually playing.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Game</th><th>Primary keyword</th><th>Title tag</th>
+<th>Secondary keywords</th><th>Volume</th></tr></thead><tbody>{rows}</tbody></table></div>"""
+    return page("SEO templates", "", body)
+
+def changelog():
+    entries = [
+        ("2027-01-01", "Endfield deep SEO research integrated + Arabic translation", "At Khalil's request, the full SEMrush/Ahrefs/SimilarWeb-style SEO research for Arknights: Endfield now lives in Section 6 of its documentation page: verdict, public metrics with sources/dates (SEMrush volume 9,900 and Japanese volumes, SimilarWeb 11.1M visits Nov 2026, parent-domain scope kept separate), all 16 keyword clusters with 77 long-tail keywords, intent and labelled difficulty inference, competitors, official-site can/cannot, audience, opportunities, hub structure, the 22-article 30-day plan, honest affiliate intent and unverified/conflicts. No volumes invented. A Moroccan Darija translation in Arabic script (RTL block, keywords kept in English) is on the same page. Other 31 games unchanged; completeness stays 12/13."),
+        ("2027-01-01", "Endfield logo + cover in page header", "At Khalil's request, the Arknights: Endfield page now shows the game logo in the header slot and the game key visual as its cover strip, with the same logo+cover slots ready in the template for every game. Both files are local documentation identification assets only (logo: IGDB press-kit image; cover: PlayStation official image CDN, cropped to 1920x720 WebP), sources/dates recorded on the page. Neither is an authorized press-kit asset, so the authorized-logo check stays pending (12/13) and both must be replaced/authorized before any public/commercial launch."),
+        ("2027-01-01", "Endfield audit checklist applied", "Date/version conflicts resolved from official sources (global debut 22 Jan 2026; Steam 14 Oct 2026 Steam-only; Version 2.0 [The Pallid's End] 7 Jan 2027, approaching 1st anniversary, exact date not asserted; current/upcoming banner windows verified). Discord closed: official invite verified, 7/7 links, 12/13 checks. Logo still pending authorized asset (no press/media kit found). Drafts now separate verified claims (exact source + date) from still-unverified claims; rewards/redeem code/pity/lore remain flagged. Record hash and Last checked regenerated; spevil-v3 preview editorial note synced."),
+        ("2027-01-01", "Documentation V4", "Ergonomic clear redesign approved from mockup: light documentation style (not the main-site gaming style), Pixeymode logo added, sidebar search, one full page per game with identity, official links, news, beginner guide, image formats, SEO and verification all visible by scrolling."),
+        ("2027-01-01", "Docs Hub V3", "Khalil's local files integrated as flagged drafts; 18-format image specification and per-game SEO for all 32 games added. Judged mixed-up with poor ergonomics, SEO not visible enough."),
+        ("2027-01-01", "Docs Hub V2", "Premium dark dashboard, working search/filters/compare. Judged too basic on design, content and features before the rebuild, then superseded on ergonomics."),
+        ("2027-01-01", "Arknights: Endfield verified", "First verified record from official sources: Hypergryph / GRYPHLINE, platforms, 6/7 official links verified, Discord kept unverified with URL withheld, distinct Chinese client verified, geo/account separation unverified, no official press kit found."),
+        ("2027-01-01", "Docs Hub V1", "39 internal offers deduplicated to 32 unique games; data-driven build, SHA-256 record fingerprints, ingestion rejecting unsourced entries."),
+    ]
+    items = "".join(f"<li><strong>{d}</strong> — <strong>{esc(t)}</strong><div class='muted'>{esc(x)}</div></li>"
+                    for d, t, x in entries)
+    body = f"""<p class="kicker">Library</p><h1>Changelog</h1>
+<p class="lede">What changed in this documentation, newest first.</p><ul class="plain changelog">{items}</ul>"""
+    return page("Changelog", "", body)
+
+CSS = """
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 -apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#24272b;background:#f7f7f5}
+a{color:#b3121f;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#f1f1ee;border:1px solid #e3e3de;border-radius:5px;padding:1px 6px;font-size:.88em;word-break:break-word}
+.layout{display:flex;max-width:1500px;margin:0 auto;min-height:100vh}
+.sidebar{width:280px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid #e6e6e1;padding:20px 16px}
+.brand{display:flex;gap:11px;align-items:center;color:#24272b;margin-bottom:16px}
+.brand img{border-radius:10px;width:40px;height:40px;object-fit:cover;flex:none}.brand strong{font-size:19px;display:block;line-height:1.15}
+.brand small{color:#6b7078;display:block}
+.searchbox{display:flex;gap:7px;align-items:center;border:1px solid #d9d9d2;border-radius:9px;padding:8px 11px;background:#fbfbfa}
+.searchbox input{border:0;outline:0;background:none;width:100%;font:inherit;font-size:14px}
+.side-note{color:#6b7078;font-size:13px;margin:12px 2px}
+.side-h{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#8a8f97;margin:20px 2px 8px}
+.game-link,.lib-link{display:flex;gap:9px;align-items:center;padding:6px 9px;border-radius:8px;color:#33373d;font-size:14.5px}
+.game-link:hover,.lib-link:hover{background:#f3f3f0;text-decoration:none}
+.game-link.active{background:#fdecec;color:#8f0f1a;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.dot.green{background:#1e9e57}.dot.amber{background:#e8a13a}.dot.grey{background:#c4c8cd}
+.side-foot{margin-top:22px;color:#6b7078;font-size:12.5px;border-top:1px solid #ecece7;padding-top:12px}
+.main{flex:1 1 auto;padding:34px 42px 80px;min-width:0;background:#fff}
+.toc{width:220px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:38px 18px;font-size:14px}
+.toc h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#8a8f97}
+.toc a{display:block;padding:5px 9px;border-left:2px solid #e6e6e1;color:#4a4f57}
+.toc a:hover{border-color:#d21f2c;color:#8f0f1a;text-decoration:none}
+h1{font-size:38px;line-height:1.15;margin:6px 0 10px}
+h2{font-size:25px;margin:46px 0 14px;padding-top:20px;border-top:1px solid #ecece7}
+h2 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fdecec;color:#b3121f;font-size:16px;vertical-align:3px;margin-right:8px}
+h3{font-size:19px;margin:26px 0 8px}h4{margin:20px 0 6px}h5{margin:14px 0 4px}
+.kicker{color:#b3121f;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px;margin:0}
+.lede{font-size:17.5px;color:#3c4148;max-width:72ch}
+.muted{color:#6b7078}.small{font-size:13px}
+.cover{position:relative;border-radius:16px;overflow:hidden;background:#171215}
+.cover>img{width:100%;height:300px;object-fit:cover;object-position:center 38%;display:block}
+.cover-text{position:absolute;inset:auto 0 0 0;padding:26px 30px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.cover-text h1{color:#fff;margin:2px 0;font-size:34px;line-height:1.12;text-shadow:0 2px 14px rgba(0,0,0,.55)}.cover-text .kicker{color:#ffb3ba}
+.wordmark{margin:0;color:#e8e2e4}
+.cover-text{display:flex;gap:22px;align-items:center}
+.logo-slot{flex:none;width:230px;min-height:104px;border-radius:13px;display:grid;place-items:center;text-align:center;padding:12px}
+.logo-slot.empty{border:2px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.10)}
+.logo-slot.filled{background:rgba(255,255,255,.94);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.logo-slot img{width:206px;height:auto;max-width:100%;max-height:96px;object-fit:contain;display:block}
+.logo-word{font-weight:800;font-size:21px;line-height:1.2;color:#fff}
+.logo-note{font-size:11.5px;color:#f0d9dc;margin-top:6px}.logo-note code{background:rgba(0,0,0,.35);color:#fff;border:0}
+@media(max-width:820px){.cover-text{flex-direction:column;align-items:flex-start;gap:12px}.logo-slot{width:200px;min-height:84px}}.cover-note{color:#8a8f97;font-size:13px;margin:7px 2px}
+.page-head{display:flex;gap:18px;align-items:flex-start}.head-logo{border-radius:14px;margin-top:6px;width:56px;height:56px;object-fit:cover;flex:none}
+.status-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+.pill{display:inline-block;padding:2px 11px;border-radius:999px;font-size:13px;font-weight:600;background:#f1f1ee;color:#4a4f57;white-space:nowrap}
+.pill.green{background:#e2f4e9;color:#146c3c}.pill.amber{background:#fdf0dc;color:#8a5a12}.pill.grey{background:#f1f1ee;color:#5b6068}
+.bar{height:9px;background:#eeeeea;border-radius:99px;overflow:hidden;min-width:110px}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#931319,#ff1e2d);border-radius:99px}
+.stat-row{display:flex;flex-wrap:wrap;gap:13px;margin:24px 0}
+.stat{flex:1 1 150px;background:#fbfbfa;border:1px solid #e6e6e1;border-radius:13px;padding:16px}
+.stat strong{font-size:30px;display:block;color:#8f0f1a}.stat span{color:#6b7078;font-size:13.5px}
+.filters{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:18px 0}
+.filters input,.filters select{font:inherit;padding:8px 11px;border:1px solid #d9d9d2;border-radius:9px;margin-left:7px;background:#fff}
+.table-wrap{overflow-x:auto;border:1px solid #e6e6e1;border-radius:13px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid #efefeb;vertical-align:top}
+thead th{background:#f7f7f4;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#6b7078}
+tbody tr:hover{background:#fcfcfa}td.url{word-break:break-all;min-width:230px}
+table.kv th{width:230px;background:#f7f7f4;color:#4a4f57}
+td.comp{display:flex;gap:10px;align-items:center}
+ul.plain{list-style:none;padding:0}ul.plain li{padding:10px 0;border-bottom:1px solid #efefeb}
+.empty{background:#fbfbfa;border:1px dashed #d9d9d2;border-radius:11px;padding:14px 17px;color:#6b7078}
+.draft{border:1px solid #e6e6e1;border-radius:15px;padding:20px 23px;margin:16px 0;background:#fffdf8}
+.draft-head{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.draft-head h3{margin:0}
+.claims{background:#fdf0dc;border:1px solid #f0d9ae;border-radius:11px;padding:13px 18px;margin:14px 0}
+.verified-claims{background:#e9f6ee;border:1px solid #bfe3cd;border-radius:11px;padding:13px 18px;margin:14px 0}
+details{border:1px solid #e6e6e1;border-radius:11px;padding:12px 18px;background:#fff}
+summary{cursor:pointer;font-weight:700;color:#8f0f1a}
+.copy{font:inherit;font-size:13px;border:1px solid #d9d9d2;background:#fff;border-radius:8px;padding:3px 11px;cursor:pointer}
+.hash{font-size:12px}
+.menu-btn{display:none}
+.changelog li{padding:14px 0}
+@media(max-width:1180px){.sidebar{width:260px}.toc{display:none}}
+@media(max-width:820px){.layout{display:block}
+.sidebar{position:fixed;inset:0 auto 0 0;width:292px;z-index:40;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.18)}
+.sidebar.open{transform:none}.main{padding:64px 19px 60px}
+.menu-btn{display:block;position:fixed;top:12px;left:12px;z-index:50;font:inherit;font-weight:700;
+border:1px solid #d9d9d2;background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+h1{font-size:31px}.cover>img{height:220px}table.kv th{width:150px}}
+
+.seo-research{margin-top:30px;border-top:2px solid #f3d7da;padding-top:8px}
+.seo-research details{margin:14px 0}
+.seo-research summary{font-size:17px}
+.arabic-block{direction:rtl;text-align:right;background:#fbfaf7;border:1px solid #e8e0cf;border-radius:15px;
+padding:22px 26px;margin:28px 0;font-size:17px;line-height:1.9}
+.arabic-block h3{color:#8f0f1a}.arabic-block table{font-size:15px}
+.arabic-block th,.arabic-block td{text-align:right}
+.arabic-block code{direction:ltr;unicode-bidi:embed}
+@media print{.sidebar,.toc,.menu-btn,.filters,.copy{display:none!important}
+.layout{grid-template-columns:1fr}.main{padding:0}details{border:0}details>*{display:block}
+a{color:#24272b}section{break-inside:avoid}}
+"""
+
+JS = """
+(function(){
+var search=document.getElementById('game-search');
+var links=[].slice.call(document.querySelectorAll('.game-link'));
+var none=document.getElementById('no-results');
+function filterGames(q){q=(q||'').trim().toLowerCase();var shown=0;
+ links.forEach(function(a){var hit=!q||a.dataset.search.indexOf(q)>-1;
+  a.style.display=hit?'':'none';if(hit)shown++;});
+ if(none)none.hidden=shown>0;}
+if(search)search.addEventListener('input',function(){filterGames(search.value);});
+document.addEventListener('keydown',function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
+  var sb=document.getElementById('sidebar');if(sb)sb.classList.add('open');
+  if(search){search.focus();search.select();}}});
+var btn=document.getElementById('menu-btn'),sb=document.getElementById('sidebar');
+if(btn&&sb)btn.addEventListener('click',function(){
+ var open=sb.classList.toggle('open');btn.setAttribute('aria-expanded',open);});
+document.querySelectorAll('[data-copy]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var done=function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy';},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(b.dataset.copy).then(done,done);else done();});});
+var ts=document.getElementById('table-search'),sf=document.getElementById('status-filter');
+var rows=[].slice.call(document.querySelectorAll('#games-table tbody tr'));
+var count=document.getElementById('row-count');
+function filterTable(){var q=ts?ts.value.trim().toLowerCase():'',s=sf?sf.value:'',shown=0;
+ rows.forEach(function(r){var hit=(!q||r.textContent.toLowerCase().indexOf(q)>-1)&&(!s||r.dataset.status===s);
+  r.style.display=hit?'':'none';if(hit)shown++;});
+ if(count)count.textContent=shown+' of '+rows.length+' games shown';}
+if(ts)ts.addEventListener('input',filterTable);
+if(sf)sf.addEventListener('change',filterTable);
+filterTable();
+})();
+"""
+
+def main():
+    validate()
+    (ROOT / "data").mkdir(parents=True, exist_ok=True)
+    (ROOT / "games").mkdir(exist_ok=True)
+    (ROOT / "assets/images").mkdir(parents=True, exist_ok=True)
+    (ROOT / "assets/logos").mkdir(parents=True, exist_ok=True)
+    (ROOT / "assets/covers").mkdir(parents=True, exist_ok=True)
+    for name in ["articles.json", "image-formats.json"]:
+        if not (ROOT / "data" / name).exists():
+            shutil.copyfile(V3 / "data" / name, ROOT / "data" / name)
+    for img in ["logo.webp", "favicon.webp", "hero.webp", "controller.webp", "headset.webp", "keyboard.webp"]:
+        shutil.copyfile(V3 / "assets/images" / img, ROOT / "assets/images" / img)
+    shutil.copyfile(V3 / "docs/image-format-spec.md", ROOT / "docs/image-format-spec.md")
+    (ROOT / "assets/style.css").write_text(" ".join(CSS.split()) + "\n", encoding="utf-8")  # one line
+    (ROOT / "assets/app.js").write_text(JS, encoding="utf-8")
+    (ROOT / "index.html").write_text(overview(), encoding="utf-8")
+    (ROOT / "verification-log.html").write_text(verification_log(), encoding="utf-8")
+    (ROOT / "image-formats.html").write_text(image_formats_page(), encoding="utf-8")
+    (ROOT / "seo-templates.html").write_text(seo_templates(), encoding="utf-8")
+    (ROOT / "changelog.html").write_text(changelog(), encoding="utf-8")
+    for g in GAMES:
+        (ROOT / "games" / f"{g['slug']}.html").write_text(game_page(g), encoding="utf-8")
+    manifest = {
+        "generated_on": GEN_DATE, "docs_version": 4, "game_count": len(GAMES),
+        "article_count": len(ARTICLES),
+        "hash_algorithm": "SHA-256 of canonical JSON record (sorted keys, UTF-8)",
+        "completeness": "13 checks: studio, publisher, platforms, authorized logo, 7 official links, sources, published editorial",
+        "records": [{"slug": g["slug"], "title": g["title"], "sha256": record_hash(g),
+                     "page": f"games/{g['slug']}.html",
+                     "completeness_percent": completeness(g)[1],
+                     "verified_links": verified_links(g), "last_checked": last_checked(g)} for g in GAMES],
+    }
+    (ROOT / "data/manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Built docs-v4: {len(GAMES)} game pages + overview + 4 library pages; "
+          f"{sum(verified_links(g) for g in GAMES)}/{len(GAMES)*7} links verified")
+
+if __name__ == "__main__":
+    main()
