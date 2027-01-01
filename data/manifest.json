@@ -207,7 +207,7 @@
     {
       "slug": "star-trek-fleet-command",
       "title": "Star Trek Fleet Command",
-      "sha256": "cc134800044b625f0bf12ea9e7d029783a4036599bf8a396fb071d812fb03111",
+      "sha256": "ff5288f495d012fed851877c4f72a5ce28e58e1c1d59bb54588719229785b29b",
       "page": "games/star-trek-fleet-command.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -216,7 +216,7 @@
     {
       "slug": "taonga-farms",
       "title": "Taonga Farms",
-      "sha256": "f6f9ece991687441733c01732a58ae39d4cddcd5031a56963e917790e76e49a1",
+      "sha256": "be93e06a1d4bf5ab57a7a44cbc7b360449f7f24d2cfeadb73a6d1f7ec9864bab",
       "page": "games/taonga-farms.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -225,7 +225,7 @@
     {
       "slug": "three-kingdoms-strategy-for-the-world",
       "title": "Three Kingdoms: Strategy for the World",
-      "sha256": "00a313055e654f1d9d6a2de7836110ebb1907428ae316917f11fd996cad66764",
+      "sha256": "84d0423e8ea9b2c521841e06d703096ead638fc4fe05801eb5ec893b8b2af412",
       "page": "games/three-kingdoms-strategy-for-the-world.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -234,7 +234,7 @@
     {
       "slug": "war-thunder",
       "title": "War Thunder",
-      "sha256": "ec79ffcb65a06818801ed662ff399e4c1d6b5a5530402f95f2bdd5fad0833bfa",
+      "sha256": "69c05513f5232f436f4460c96c70ba531776c327c6d2129ee7004550676b3edd",
       "page": "games/war-thunder.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -243,7 +243,7 @@
     {
       "slug": "where-winds-meet",
       "title": "Where Winds Meet",
-      "sha256": "a3e64146d22bcd258ac95237fd5704e99d6817329d57acc52fffc7b12b899469",
+      "sha256": "94c28be9478e3c4d5b3b4d42bea6a8aa2878afa8a7799d4efea8998cc5de9924",
       "page": "games/where-winds-meet.html",
       "completeness_percent": 69,
       "verified_links": 5,
