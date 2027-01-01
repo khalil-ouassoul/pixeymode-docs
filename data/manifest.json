@@ -70,15 +70,6 @@
       "last_checked": null
     },
     {
-      "slug": "entropy",
-      "title": "Entropy",
-      "sha256": "49766ad843fc30e1449835c51971e248004ebc43e63cb5a33f45fe51b9dcfe25",
-      "page": "games/entropy.html",
-      "completeness_percent": 0,
-      "verified_links": 0,
-      "last_checked": null
-    },
-    {
       "slug": "foundation-galactic-frontier",
       "title": "Foundation: Galactic Frontier",
       "sha256": "5bbd51a5e026ca0f5e85564054afe5c891b0319de8604ddd7c7d1230adc33686",
@@ -158,6 +149,15 @@
       "completeness_percent": 0,
       "verified_links": 0,
       "last_checked": null
+    },
+    {
+      "slug": "entropy",
+      "title": "Project Entropy",
+      "sha256": "f7fcb04ec3cded4be3f7efe5a90a21a39262881313c3f49416cb6c5a2fe0c0f4",
+      "page": "games/entropy.html",
+      "completeness_percent": 62,
+      "verified_links": 4,
+      "last_checked": "2027-01-01"
     },
     {
       "slug": "raid-shadow-legends",

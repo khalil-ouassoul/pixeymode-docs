@@ -78,6 +78,15 @@ class TestDocsV4(unittest.TestCase):
                 self.assertIn("publisher since 15 Apr 2026", page)
                 self.assertNotIn("published by Kingsglory", page)
                 self.assertTrue((ROOT / "assets/logos/aniimo.svg").exists())
+            elif g["slug"] == "entropy":
+                # Project Entropy: local identification logo wired in; authorized check pending
+                self.assertIn("assets/logos/entropy.svg", page)
+                self.assertIn("logo-slot filled", page)
+                self.assertIn("local documentation identification", page)
+                self.assertIn("Project Entropy official website", page)
+                self.assertIn("FunPlus International AG", page)
+                self.assertIn("8/13 checks", page)
+                self.assertTrue((ROOT / "assets/logos/entropy.svg").exists())
             else:
                 # no local asset yet: marked empty wordmark slot + cover slot ready
                 self.assertIn(f"assets/logos/{g['slug']}.png", page, g["slug"])
@@ -248,7 +257,7 @@ class TestDocsV4(unittest.TestCase):
 
     def test_country_demand_stage3(self):
         for slug, needles in (
-            ("entropy", ["Identity ambiguity, explicit", "Project Entropy", "Kazakhstan", "Publicly unavailable"]),
+            ("entropy", ["Identity confirmed 2027-01-01", "Project Entropy", "Kazakhstan", "Publicly unavailable"]),
             ("foundation-galactic-frontier", ["United States 22.44%", "Japan 12.12%", "Publicly unavailable"]),
             ("game-of-thrones-winter-is-coming", ["weakest public country evidence", "3.3M+", "Publicly unavailable"]),
             ("genshin-impact", ["China 33.8%", "Russia 100", "3,350,000/month", "Publicly unavailable"]),

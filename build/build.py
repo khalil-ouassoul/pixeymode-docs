@@ -643,6 +643,10 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Project Entropy original covers integrated",
+         "Project Entropy now has its own original Pixeymode image pack: 3 generated sci-fi strategy masters (hub, beginner guide, news) declined in 17 formats each (51 images), with the hub game-hero as the page cover and selected beginner-guide/news covers under assets/images/entropy/. These are original Pixeymode editorial illustrations — not official artwork, logos or screenshots — so no authorization is pending for the cover; the header logo is a separate local-identification asset and its authorized check stays pending. Alt-text guidance and honest labelling are recorded in the pack README and Section 8 visual briefs."),
+        ("2027-01-01", "Project Entropy documentation prepared for Audit",
+         "Project Entropy (FunPlus) verified from official sources and prepared locally for Audit checking before any final publishing (new pipeline; GitHub Worker deploys last after Audit OK): FunPlus International AG developer+publisher, live free-to-play on Windows PC (official launcher + Steam app 2806410, 16 Apr 2024), iOS and Android (version 1.54.0, 24 Dec 2026). Official links 4/7 verified (website, YouTube, Discord, Steam); Facebook URL official-linked but load login-walled, no official X or Instagram found. Logo visible in the page header for local documentation identification from the official website; authorized-logo check stays pending (no press-kit/logo pack found). Separate Chinese client not found/unverified. Completeness 8/13."),
         ("2027-01-01", "Country demand SEO: final stage 7 (5 games)",
          "Final stage 7 country demand added to Section 6 of World of Sea Battle, World of Tanks, World of Tanks HEAT, Wuthering Waves and Zenless Zone Zero with open worldwide ranking, metric types kept separate, every number sourced and dated, unavailable stated. All 32 games now carry country demand. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: stage 6 (5 games)",

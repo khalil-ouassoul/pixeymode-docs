@@ -3793,41 +3793,62 @@
     },
     {
       "slug": "entropy",
-      "title": "Entropy",
+      "title": "Project Entropy",
       "identity": {
-        "studio": "To verify",
-        "publisher": "To verify",
-        "platforms": "To verify",
+        "studio": "FunPlus International AG",
+        "publisher": "FunPlus International AG (developer and publisher on Steam and the app stores; © FunPlus International AG on the official site)",
+        "platforms": "Windows PC (official PC launcher and Steam), iOS, Android — live, free-to-play with in-app purchases; Steam release 16 Apr 2024; mobile version 1.54.0 updated 24 Dec 2026",
         "official_logo": {
           "status": "pending_authorized_asset",
           "asset": null,
-          "note": "No authorized official vector logo on file. Typographic wordmark is used until an authorized asset is supplied; no placeholder or copied logo is published."
+          "note": "Local documentation identification logo shown in the page header (official Project Entropy website logo image, recorded 2027-01-01). This is NOT an authorized press-kit asset: no downloadable press-kit/logo pack for Project Entropy was found 2027-01-01 (FunPlus Newsroom offers press contact only). The authorized-logo check therefore stays pending — replace this file with an authorized asset or obtain authorization before any public/commercial launch.",
+          "local_identification_asset": {
+            "path": "assets/logos/entropy.svg",
+            "source_url": "https://kg-web-cdn.akamaized.net/prod/user-platform-web/entropy-website/dist/img/logo.c287e67.png",
+            "source_page": "https://projectentropygame.com/",
+            "source_name": "Project Entropy official website",
+            "recorded_on": "2027-01-01",
+            "dimensions": "278x61",
+            "usage": "Local documentation identification only. Not an authorized press-kit asset; replace with an authorized file or obtain authorization before any public/commercial launch."
+          }
+        },
+        "cover_image": {
+          "status": "original_pixeymode_artwork",
+          "path": "assets/covers/entropy.webp",
+          "source_url": null,
+          "source_name": "Original artwork generated for Pixeymode (image pack: images-entropy, hub master)",
+          "recorded_on": "2027-01-01",
+          "dimensions": "1920x720",
+          "note": "Original Pixeymode editorial sci-fi strategy illustration, not official artwork, not a game screenshot and not a logo. No authorization pending for this cover; the header logo is a separate local-identification asset and its authorized check stays pending."
         }
       },
       "official_links": [
         {
           "type": "Official Website",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://projectentropygame.com/",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Official site loaded 2027-01-01; linked from Steam. PC landing page: https://entropy-pc.funplus.com/ also loaded."
         },
         {
           "type": "Facebook",
           "region": "Global",
-          "url": null,
+          "url": "https://www.facebook.com/Project-Entropy-108310878662411/",
           "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "checked_on": "2027-01-01",
+          "status": "url_verified_load_unverified",
+          "note": "URL linked from the official website. Load checked 2027-01-01 redirected to a Facebook login wall, so profile load is not verified and not counted verified."
         },
         {
           "type": "YouTube",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://www.youtube.com/@ProjectEntropyOfficial",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Official channel 'Project Entropy' loaded 2027-01-01; channel confirmed from official trailer videos."
         },
         {
           "type": "X",
@@ -3835,7 +3856,8 @@
           "url": null,
           "http_status": null,
           "checked_on": null,
-          "status": "not_verified_yet"
+          "status": "not_verified_yet",
+          "note": "No official X account found linked from the official website, Steam or stores, checked 2027-01-01. Unverified — no URL recorded."
         },
         {
           "type": "Instagram",
@@ -3843,83 +3865,154 @@
           "url": null,
           "http_status": null,
           "checked_on": null,
-          "status": "not_verified_yet"
+          "status": "not_verified_yet",
+          "note": "No official Instagram account found linked from the official website, Steam or stores, checked 2027-01-01. Unverified — no URL recorded."
         },
         {
           "type": "Discord",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://discord.gg/ythr8EMKz4",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Invite linked from the official website; preview loaded 2027-01-01 with server title 'Project Entropy'; not joined. Stores also list https://discord.gg/mRVQcXJP."
         },
         {
           "type": "Steam",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://store.steampowered.com/app/2806410/",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Steam app 2806410, FunPlus International AG developer+publisher, released 16 Apr 2024, free-to-play, live. Checked 2027-01-01."
         }
       ],
       "editorial": {
         "beginner_guides": [],
-        "news_updates": [],
-        "visual_design_briefs": []
-      },
-      "verification_notes": {
-        "regional_restrictions": "To verify per region before publishing any availability claim.",
-        "separate_chinese_client": "To verify whether a separate Chinese client/operator exists.",
-        "third_party_verification": "To verify against official sources; no third-party claim is published yet."
-      },
-      "sources": [],
-      "seo": {
-        "primary_keyword": "Entropy guide",
-        "secondary_keywords": [
+        "news_updates": [
           {
-            "keyword": "Entropy beginner guide",
-            "intent": "guide",
-            "content": "Beginner guide article for Entropy (label method: official-source or hands-on)"
+            "title": "Version 1.54.0 update — 24 Dec 2026 (App Store / Google Play)",
+            "status": "draft_unverified",
+            "url": "https://apps.apple.com/us/app/project-entropy/id6443792064",
+            "note": "Latest store version recorded 2027-01-01; update details to verify from official sources before publishing claims."
           },
           {
-            "keyword": "Entropy news and updates",
-            "intent": "news",
-            "content": "News/update entries for Entropy with dated official sources"
-          },
-          {
-            "keyword": "Entropy release date",
-            "intent": "informational",
-            "content": "Verified identity section on the Entropy hub page (only publish a date from an official source)"
-          },
-          {
-            "keyword": "Entropy official site",
-            "intent": "navigational",
-            "content": "Verified official-links table on the Entropy hub page"
-          },
-          {
-            "keyword": "Entropy download",
-            "intent": "transactional",
-            "content": "Platforms + official download links on the Entropy hub page (official stores only, no affiliate link until verified)"
-          },
-          {
-            "keyword": "Entropy preview",
-            "intent": "review",
-            "content": "Official-source preview labelled as preview, never as hands-on review"
-          },
-          {
-            "keyword": "Entropy review",
-            "intent": "review",
-            "content": "Hands-on review only after actually playing; until then keep preview labelling"
-          },
-          {
-            "keyword": "best Entropy beginner tips",
-            "intent": "guide",
-            "content": "Tips section inside the Entropy beginner guide"
+            "title": "Official site news archive — latest item 16 Dec 2022, Update Notice for v0.9.6",
+            "status": "draft_unverified",
+            "url": "https://projectentropygame.com/news",
+            "note": "Official website news has not been updated since Dec 2022 as checked 2027-01-01; store updates are the current version signal."
           }
         ],
-        "search_volume": "To check in a keyword tool — no volume or difficulty data recorded yet.",
-        "title_tag": "Entropy Guide, News & Official Links | Pixeymode",
-        "meta_description": "Entropy on Pixeymode: verified official links, beginner guides, news and updates with honest labels. Studio, platforms and channels checked against official sources.",
+        "visual_design_briefs": [
+          {
+            "title": "Project Entropy Guide — original Pixeymode cover pack",
+            "status": "ready_local",
+            "url": null,
+            "note": "Original Pixeymode sci-fi strategy artwork generated 2027-01-01, declined in 17 formats (hero-home 1920x1080, featured/article-hero 1600x900, card/article-body 1200x675, game-hub 1200x800, game-hero 1920x720 used as this page cover, article-thumb 800x450, og/fb 1200x630, ig-post 1080x1350, ig-story/tiktok-cover 1080x1920, x 1600x900, yt-thumb 1280x720, yt-community 1080x1080, discord-banner 960x540). Editorial illustration only — not official artwork or a screenshot. Alt: describe the scene + Project Entropy guide subject, never 'official screenshot'."
+          },
+          {
+            "title": "Project Entropy Beginner Guide — original Pixeymode cover pack",
+            "status": "ready_local",
+            "url": null,
+            "note": "Original Pixeymode sci-fi strategy artwork generated 2027-01-01, 17 formats as above. Selected files in assets/images/entropy/ (article-hero 1600x900, card 1200x675, og 1200x630). Editorial illustration only — not official artwork or a screenshot."
+          },
+          {
+            "title": "Project Entropy News & Updates — original Pixeymode cover pack",
+            "status": "ready_local",
+            "url": null,
+            "note": "Original Pixeymode sci-fi strategy artwork generated 2027-01-01, 17 formats as above. Selected files in assets/images/entropy/ (article-hero 1600x900, card 1200x675, og 1200x630). Editorial illustration only — not official artwork or a screenshot."
+          }
+        ]
+      },
+      "verification_notes": {
+        "regional_restrictions": "Live globally on the checked stores (Steam, Google Play com.entropy.global, App Store id6443792064) as of 2027-01-01. Official site languages include English, French, German, Russian, Vietnamese, Thai, Indonesian, Malay and Simplified Chinese. Per-region availability beyond this unverified.",
+        "separate_chinese_client": "Not found / unverified: no separate Chinese client or operator confirmed 2027-01-01; the official site offers Simplified Chinese and an Android APK, which does not by itself prove a separate Chinese client.",
+        "third_party_verification": "Verified 2027-01-01 from official sources only: projectentropygame.com (© FunPlus International AG, Strategy RTS with Mechs, PC launcher + Android APK + Facebook/Discord links), Steam app 2806410 (FunPlus International AG developer+publisher, 16 Apr 2024, free-to-play), Google Play and App Store (FunPlus International AG, version 1.54.0, 24 Dec 2026), official YouTube channel. Identity confirmed as Project Entropy (FunPlus sci-fi strategy MMO), not the distinct Steam game titled Entropy. No official X or Instagram found; Facebook URL official-linked but load login-walled. Press-kit/logo pack not found; logo shown for local documentation identification only."
+      },
+      "sources": [
+        {
+          "name": "Project Entropy official website",
+          "url": "https://projectentropygame.com/",
+          "note": "Identity, PC launcher, APK, Facebook/Discord links, news archive; © FunPlus International AG. Checked 2027-01-01."
+        },
+        {
+          "name": "Project Entropy PC landing page (FunPlus)",
+          "url": "https://entropy-pc.funplus.com/",
+          "note": "Official PC page loaded 2027-01-01."
+        },
+        {
+          "name": "Project Entropy on Steam (app 2806410)",
+          "url": "https://store.steampowered.com/app/2806410/",
+          "note": "Developer+publisher FunPlus International AG; released 16 Apr 2024; free-to-play. Checked 2027-01-01."
+        },
+        {
+          "name": "Project Entropy on Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.entropy.global",
+          "note": "FunPlus International AG; updated 24 Dec 2026; Discord invite listed. Checked 2027-01-01."
+        },
+        {
+          "name": "Project Entropy on the App Store",
+          "url": "https://apps.apple.com/us/app/project-entropy/id6443792064",
+          "note": "Provider FunPlus International AG; version 1.54.0, 24 Dec 2026. Checked 2027-01-01."
+        },
+        {
+          "name": "Project Entropy official YouTube channel",
+          "url": "https://www.youtube.com/@ProjectEntropyOfficial",
+          "note": "Channel loaded 2027-01-01; confirmed from official trailer videos."
+        },
+        {
+          "name": "FunPlus Newsroom",
+          "url": "https://funplus.com/newsroom/",
+          "note": "Press releases and press contact; no downloadable Project Entropy press-kit/logo pack found 2027-01-01."
+        }
+      ],
+      "seo": {
+        "primary_keyword": "project entropy",
+        "secondary_keywords": [
+          {
+            "keyword": "project entropy codes",
+            "intent": "codes",
+            "content": "Dated codes page with active and expired tables and redemption steps; verify in-game before publishing"
+          },
+          {
+            "keyword": "project entropy beginner guide",
+            "intent": "guide",
+            "content": "Beginner pillar guide with first-week checklist, labelled official-source or hands-on"
+          },
+          {
+            "keyword": "project entropy season reset",
+            "intent": "informational",
+            "content": "Season reset and carry-over explainer separating official facts from player-reported details"
+          },
+          {
+            "keyword": "project entropy pc download",
+            "intent": "transactional",
+            "content": "Steam versus official launcher versus official APK, official routes only, no affiliate link until verified"
+          },
+          {
+            "keyword": "project entropy tier list",
+            "intent": "guide",
+            "content": "Dated tier aggregation with sources, or play-tested ranking with method stated"
+          },
+          {
+            "keyword": "project entropy review",
+            "intent": "review",
+            "content": "Honest review with dated store data; preview labelling until actually played"
+          },
+          {
+            "keyword": "is project entropy pay to win",
+            "intent": "review",
+            "content": "Free-to-play reality by goal, with dated monetisation evidence"
+          },
+          {
+            "keyword": "project entropy update",
+            "intent": "news",
+            "content": "Dated update tracker entries from store and official sources"
+          }
+        ],
+        "search_volume": "Not publicly verified: no public SEMrush, Ahrefs or SimilarWeb volume for Project Entropy terms was found without sign-in on 2027-01-01; difficulty is SERP inference only in the deep research below.",
+        "title_tag": "Project Entropy Guide, Codes, News & Official Links | Pixeymode",
+        "meta_description": "Project Entropy (FunPlus) on Pixeymode: beginner guide, codes, season reset, PC download, news and verified official links with honest labels.",
         "url_slug": "games/entropy.html",
         "internal_links": [
           "games/entropy.html (hub)",
@@ -3928,7 +4021,7 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "keyword_content_map": "Primary keyword project entropy -> hub pillar with disambiguation; codes -> dated codes page; beginner and tips -> beginner guide; season reset and servers -> pain-point guides; PC download and system requirements -> official-routes pages; review and pay-to-win -> honest evaluation; news and update -> dated update tracker. Entropy 2099 stays an alias, never a separate page.",
         "country_demand": {
           "researched_on": "2027-01-01",
           "how_to_read": [
@@ -3939,10 +4032,11 @@
             "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
           ],
           "verdict": [
-            "Identity ambiguity, explicit: this documentation record is unverified (studio, publisher and platforms still To verify), so it does not confirm which Entropy this is. The country data below is for Project Entropy (FunPlus sci-fi strategy MMO, Steam 16 Apr 2024) because the strategy-mobile cohort points to it; a distinct Steam game literally titled Entropy (Lovely Hellplace tactical RPG, Early Access 18 Aug 2026) exists and its data is not merged here. If Pixeymode meant that title, this section must be redone.",
+            "Identity confirmed 2027-01-01: this record is Project Entropy (FunPlus International AG sci-fi strategy MMO, Steam app 2806410, 16 Apr 2024), verified from official sources. A distinct Steam game literally titled Entropy exists and its data is not merged here.",
             "Open worldwide ranking (Project Entropy, app-chart proxies, not search): grossing-chart peaks Kazakhstan #17 and Iran #65, usage-rank peak Australia #98. Small-market chart ranks are not English search volume.",
             "English-blog targeting: United States, United Kingdom, Australia and Canada in English, always as Project Entropy; the bare term entropy is polluted by physics and other games.",
-            "Secondary example check: Thailand and UAE data are publicly unavailable for Project Entropy."
+            "Secondary example check: Thailand and UAE data are publicly unavailable for Project Entropy.",
+            "Country update note 2027-01-01: newer app-chart proxies do not change the verdict. Google Play Strategy Top Grossing Kazakhstan #17 on 18 Dec 2026 and Australia #75, United States #141, United Kingdom #110 on 30 Dec 2026; Kazakhstan iPhone RPG Top Grossing #51 on 28 Dec 2026. Daily chart ranks are volatile proxies, not search demand."
           ],
           "tables": [
             {
@@ -4080,12 +4174,40 @@
                   "All FunPlus games"
                 ]
               ]
+            },
+            {
+              "title": "Country update note: app chart ranks",
+              "metric": "App chart rank proxy by country (lower is higher; not downloads, spend or search)",
+              "source_name": "AppWinners, AppMetis and SimilarWeb app charts (index)",
+              "source_url": "https://appmetis.com/apps/google-play/project-entropy--com.entropy.global",
+              "date": "18-30 Dec 2026, read 2027-01-01",
+              "rows": [
+                [
+                  "Kazakhstan",
+                  "#17",
+                  "Google Play Strategy Top Grossing, 18 Dec 2026; iPhone RPG Top Grossing #51, 28 Dec 2026"
+                ],
+                [
+                  "Australia",
+                  "#75",
+                  "Google Play Strategy Top Grossing, 30 Dec 2026"
+                ],
+                [
+                  "United Kingdom",
+                  "#110",
+                  "Google Play Strategy Top Grossing, 30 Dec 2026"
+                ],
+                [
+                  "United States",
+                  "#141",
+                  "Google Play Strategy Top Grossing, 30 Dec 2026"
+                ]
+              ]
             }
           ],
           "unavailable": [
             "Official-site traffic share, Google Trends index, keyword volume by country and spend by country for Project Entropy: publicly unavailable; no indexed country table for entropy.funplus.com was found, checked 2027-01-01.",
-            "Steam players by country: publicly unavailable; Steam does not publish it (global Dec 2026 average 146 concurrent, peak 241-242).",
-            "Which Entropy this record means: unverified in this documentation; identity must be confirmed before publishing any country claim as fact."
+            "Steam players by country: publicly unavailable; Steam does not publish it (global Dec 2026 average 146 concurrent, peak 241-242)."
           ],
           "sources": [
             {
@@ -4105,6 +4227,537 @@
               "url": "https://www.semrush.com/website/funplus.com/overview/"
             }
           ]
+        },
+        "deep_research": {
+          "researched_on": "2027-01-01",
+          "method": "Public web only, no sign-in, in the style of SEMrush / Ahrefs / SimilarWeb, researched 2027-01-01. Identity confirmed: FunPlus sci-fi strategy MMO Project Entropy, also marketed as Entropy 2099 in some regions, not the distinct Steam game titled Entropy. No keyword volumes are quoted because no public SEMrush, Ahrefs or SimilarWeb volume for these terms was found; difficulty is labelled SERP inference only.",
+          "verdict": "The game is alive but quiet, and that vacuum is the opportunity: mobile version 1.54.0 shipped 24-25 Dec 2026 while official website news stops at 16 Dec 2022, so there is no maintained official guide or news hub to compete with. Write for mobile searchers first and PC second. Do not chase the bare head term against stores and Steam; win the long-tail informational intent, above all the season reset and server pain-point cluster, verified codes with expiry discipline, and PC and account troubleshooting. Trust is the differentiator: date every fact, separate official from player-reported, and never invent tier, code or season details.",
+          "metrics": [
+            {
+              "label": "Keyword volume / difficulty (SEMrush, Ahrefs, SimilarWeb)",
+              "value": "Not publicly verified: no public volume, difficulty or CPC for Project Entropy terms was found without sign-in on 2027-01-01. No number is recorded until measured in a real keyword tool.",
+              "source_name": "SEMrush / Ahrefs / SimilarWeb public pages (none found)",
+              "source_url": "https://www.semrush.com/"
+            },
+            {
+              "label": "Current version and update cadence",
+              "value": "Mobile version 1.54.0 on 25 Dec 2026 iOS and 24 Dec 2026 Google Play, Christmas event at year-end, roughly every two weeks in late 2026. Official website news stops at 16 Dec 2022 version 0.9.6. Checked live 2027-01-01.",
+              "source_name": "App Store and Google Play listings, official website",
+              "source_url": "https://apps.apple.com/us/app/project-entropy/id6443792064"
+            },
+            {
+              "label": "Mobile audience (Google Play)",
+              "value": "1M+ downloads, 3.8 stars, about 80.5K phone reviews, updated 24 Dec 2026, checked live 2027-01-01. A third-party 3.4M install estimate conflicts with the store badge; quote the badge.",
+              "source_name": "Google Play",
+              "source_url": "https://play.google.com/store/apps/details?id=com.entropy.global"
+            },
+            {
+              "label": "Mobile audience (US App Store)",
+              "value": "4.4 stars from 1.4K ratings on the US storefront, checked live 2027-01-01. Mobile sentiment is stronger than PC sentiment.",
+              "source_name": "App Store (US)",
+              "source_url": "https://apps.apple.com/us/app/project-entropy/id6443792064"
+            },
+            {
+              "label": "PC audience (Steam)",
+              "value": "Steam Mixed with 286 reviews; SteamCharts December 2026 average 145.8 concurrent players, peak 241, down from 206.3 average in March 2026. Read 2027-01-01.",
+              "source_name": "Steam and SteamCharts",
+              "source_url": "https://steamcharts.com/app/2806410"
+            },
+            {
+              "label": "Release and platforms",
+              "value": "Steam 16 Apr 2024; mobile late 2023 by region (iOS 6 Dec 2023 reported). iOS, Android, Windows PC via Steam and official launcher plus official APK. No native Mac, Linux or console version found. Checked live 2027-01-01.",
+              "source_name": "Steam, stores and official website",
+              "source_url": "https://store.steampowered.com/app/2806410/Project_Entropy/"
+            }
+          ],
+          "clusters": [
+            {
+              "cluster": "Navigational / entity",
+              "cluster_ar": "التنقل والهوية",
+              "intent": "Navigational",
+              "intent_ar": "تنقلي",
+              "long_tail_keywords": [
+                "project entropy",
+                "project entropy funplus",
+                "entropy 2099 game",
+                "project entropy official site",
+                "project entropy discord",
+                "project entropy vs entropy steam game"
+              ],
+              "difficulty_inference": "High for the head term (stores, official site, Steam); Medium for FunPlus and Entropy 2099 variants; Low for the disambiguation query",
+              "content_to_create": "Hub pillar page with the disambiguation line: FunPlus sci-fi strategy MMO, also marketed as Entropy 2099, not the distinct Steam game titled Entropy",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Download / platforms",
+              "cluster_ar": "التحميل والمنصات",
+              "intent": "Transactional",
+              "intent_ar": "معاملاتي",
+              "long_tail_keywords": [
+                "project entropy download",
+                "project entropy pc download",
+                "project entropy play on pc",
+                "project entropy apk download",
+                "project entropy on steam",
+                "project entropy mac",
+                "project entropy system requirements",
+                "project entropy bluestacks",
+                "project entropy ldplayer"
+              ],
+              "difficulty_inference": "High for download head term (stores); Medium for PC, APK and emulator; Low-Medium for Steam, Mac and system requirements",
+              "content_to_create": "Download guide using official routes only: Steam versus official Windows launcher versus official APK, honest Mac options, specs with the Windows 10 Steam caveat",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Codes",
+              "cluster_ar": "الأكواد",
+              "intent": "Transactional / informational",
+              "intent_ar": "معاملاتي / معلوماتي",
+              "long_tail_keywords": [
+                "project entropy codes january 2027",
+                "project entropy working codes",
+                "project entropy code not working",
+                "how to redeem codes in project entropy",
+                "project entropy expired codes",
+                "entropy 2099 codes"
+              ],
+              "difficulty_inference": "High for the codes head term (Pocket Gamer and code farms); Low-Medium for not-working, how-to-redeem and mailbox long-tails",
+              "content_to_create": "Dated codes page with active and expired tables, redemption steps and weekly checks; never copy rival active lists without in-game verification",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Beginner / how-to",
+              "cluster_ar": "المبتدئين وكيفاش تلعب",
+              "intent": "Informational",
+              "intent_ar": "معلوماتي",
+              "long_tail_keywords": [
+                "project entropy beginner guide",
+                "project entropy tips for beginners",
+                "how to play project entropy",
+                "project entropy first week",
+                "project entropy command center upgrade order",
+                "project entropy alliance guide",
+                "project entropy resources food energy metal",
+                "project entropy chapter 3 mailbox unlock"
+              ],
+              "difficulty_inference": "Medium for beginner guide and how to play; Low-Medium for first-week tips; Low for upgrade order, alliance, resources and mailbox unlock",
+              "content_to_create": "Beginner pillar guide with a first-week checklist, progression order, alliance and economy sections, linked to codes and season reset",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Heroes / vehicles / meta",
+              "cluster_ar": "الأبطال والمركبات والميتا",
+              "intent": "Informational",
+              "intent_ar": "معلوماتي",
+              "long_tail_keywords": [
+                "project entropy tier list",
+                "project entropy best heroes",
+                "project entropy hero tier list 2027",
+                "project entropy best vehicles",
+                "project entropy best formation",
+                "project entropy cyphers",
+                "project entropy drop pods odds"
+              ],
+              "difficulty_inference": "Medium for tier list head term; Low for named heroes, vehicles, formations, cyphers and drop pods",
+              "content_to_create": "Dated tier aggregation labelled with its sources and changes since 2024, plus best heroes, vehicles and formation pages; play-test or label, never fake-fresh",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Seasons / servers",
+              "cluster_ar": "المواسم والسيرفرات",
+              "intent": "Informational",
+              "intent_ar": "معلوماتي",
+              "long_tail_keywords": [
+                "project entropy season reset",
+                "project entropy what carries over",
+                "project entropy season end rewards",
+                "project entropy new server",
+                "project entropy server merge",
+                "project entropy best server to start",
+                "how long is a season in project entropy",
+                "project entropy pre-season"
+              ],
+              "difficulty_inference": "Low: almost no dedicated English pages; answers are buried in reviews and Discord summaries",
+              "content_to_create": "Season reset and carry-over explainer separating official facts from player-reported details, plus new-server and merge guidance; the number one content gap",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Review / evaluation",
+              "cluster_ar": "المراجعة والتقييم",
+              "intent": "Evaluative",
+              "intent_ar": "تقييمي",
+              "long_tail_keywords": [
+                "project entropy review",
+                "is project entropy worth playing",
+                "is project entropy pay to win",
+                "is project entropy free",
+                "is project entropy legit",
+                "project entropy fake ads",
+                "project entropy vs rise of kingdoms",
+                "project entropy vs state of survival",
+                "games like project entropy",
+                "best sci-fi strategy mmo mobile"
+              ],
+              "difficulty_inference": "Medium for review head term; Low-Medium for pay-to-win, comparisons and alternatives",
+              "content_to_create": "Honest review with dated store data, monetisation table and who should skip, plus pay-to-win and games-like comparison pages",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Troubleshooting / account",
+              "cluster_ar": "حل المشاكل والحساب",
+              "intent": "Informational, urgent",
+              "intent_ar": "معلوماتي ومستعجل",
+              "long_tail_keywords": [
+                "project entropy not working",
+                "project entropy login problem",
+                "project entropy account recovery",
+                "project entropy bind account",
+                "project entropy pc login google facebook",
+                "project entropy progress lost",
+                "project entropy wrong server",
+                "project entropy support contact"
+              ],
+              "difficulty_inference": "Low: no official status page found and support knowledge is scattered",
+              "content_to_create": "Maintained troubleshooting page: login, account binding and recovery, wrong-server and progress checks, update bugs and official support contacts",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "News / updates",
+              "cluster_ar": "الأخبار والتحديثات",
+              "intent": "News / informational",
+              "intent_ar": "أخباري / معلوماتي",
+              "long_tail_keywords": [
+                "project entropy update january 2027",
+                "project entropy version 1.54",
+                "project entropy new season 2027",
+                "project entropy patch notes"
+              ],
+              "difficulty_inference": "Low-Medium, recurring with each roughly two-week update cadence",
+              "content_to_create": "Dated update tracker recording every version even when official notes only say known issues were fixed, because nobody else tracks it",
+              "search_volume": "not publicly verified"
+            }
+          ],
+          "paa_questions": [
+            "Is Project Entropy free?",
+            "Is Project Entropy pay to win?",
+            "Is Project Entropy on PC, Steam or Mac?",
+            "Can I play the same account on PC and mobile?",
+            "Does progress reset every season in Project Entropy?",
+            "How long is a season in Project Entropy?",
+            "Which server should a new player join?",
+            "How do I redeem codes, and why is my code not working?",
+            "Who is the best hero in Project Entropy?",
+            "Is Project Entropy legit, and why do the ads look different?",
+            "What are the Project Entropy system requirements?",
+            "Is Project Entropy still updated in 2027?",
+            "How do I contact Project Entropy support or recover my account?"
+          ],
+          "competitors": [
+            "Authority incumbents: Pocket Gamer for codes, BlueStacks 2023-24 guides, tier lists and emulator pages, the stores, Steam and the stale but entity-strong official site.",
+            "A September-December 2026 wave of small SEO sites published dated fact-sheet, review and guide pages; they inter-cite each other and quality varies from careful to demonstrably erroneous.",
+            "Code farms publish month-stamped titles with conflicting active lists; emulator and top-up stores rank for PC and Star Chips intent.",
+            "Winning formats: answer-first intro, key-facts table, dated last-checked line, step lists, tier tables, active versus expired code tables, FAQ blocks, comparison tables and explicit not-verified notes. Adopt the format and beat it on verification."
+          ],
+          "official_site": {
+            "structure": "Single-domain hub with Home, Star Chip Shop, Package, Speedrun Formations, News, Well-known Alliances and FAQ, store badges, Facebook and Discord, login-gated panels and a 9-language switcher. News archive is five posts from November-December 2022. No guides, codes, patch notes, hero database or server information is publicly indexable. Checked live 2027-01-01.",
+            "cannot_outrank": "The official site, stores and Steam for the bare project entropy and download head terms: entity and store intent. Target the modifiers instead.",
+            "can_outrank": "Everything informational: beginner, tier, season reset, codes long-tail, PC and account help, troubleshooting, update tracker and comparisons. The official site does not compete there and its 2022 staleness is a freshness disadvantage."
+          },
+          "audience": [
+            "Mobile-first audience: Google Play 1M+ downloads and 3.8 stars, US App Store 4.4 stars, while Steam is Mixed with a small stable PC base. Checked 2027-01-01.",
+            "Recurring player themes in December 2026 reviews: pay-to-win at the competitive top, season-reset frustration, server merges and waiting, bugs after updates, misleading ads and support responsiveness; positives are alliance play, the real-time map and translation chat.",
+            "Discord is the official community and codes source per store listings and Pocket Gamer; member count and activity were not verified without sign-in. No subreddit or official wiki surfaced, so searchable English documentation is scarce.",
+            "Languages: mobile supports 21 languages including Arabic and Thai, Steam supports 6, and the official website supports 9 without Arabic. English-first is the Pixeymode mission; demand for other languages is unquantified."
+          ],
+          "opportunities": [
+            "Season reset and carry-over explainer: the biggest gap, high frustration and high engagement, with official versus player-reported labelling.",
+            "Server and new-player start guide: how numbered servers, seasons and merges actually work for a first account.",
+            "Verified codes with expiry discipline: checked date, active table, expired table moved down, redemption steps.",
+            "Update and patch tracker: record every version even when official notes are minimal, because nobody else tracks it.",
+            "PC versus launcher versus emulator plus account binding, with the cross-progression warning stated plainly.",
+            "Current hero and vehicle meta with dates, labelled aggregation or play-tested, never fake-fresh.",
+            "Currency explainer for Coins, R.C coins, Star Chips and Credits, verified in-game before publishing names or prices.",
+            "Troubleshooting and support page that can own urgent login, recovery and wrong-server searches.",
+            "Honest review and pay-to-win analysis with dated store data and a who-should-skip section.",
+            "Comparisons and alternatives against Rise of Kingdoms, State of Survival and Foundation: Galactic Frontier."
+          ],
+          "hub_structure": "/project-entropy/ pillar (what it is, status, platforms, links) -> /codes/, /beginner-guide/, /tier-list/, /best-heroes/, /best-vehicles/, /formations/, /season-reset/, /servers/, /download-pc/, /system-requirements/, /mac-emulator/, /review/, /pay-to-win/, /update-tracker/, /troubleshooting/, /games-like/. Every spoke links up to the pillar and laterally to codes and beginner; Entropy 2099 is an alias in codes and download titles only, never a separate page.",
+          "affiliate_intent": [
+            "No official affiliate programme was found in public sources on 2027-01-01. Do not build this hub around affiliate income.",
+            "Emulator referral is the only clean fit, only on emulator, PC and Mac pages, with disclosure and a native-client-first recommendation.",
+            "Top-up referral is not recommended until seller authorisation is verified with FunPlus; unauthorised top-ups are an account-risk category. A safety explainer ranks for the same intent without the risk.",
+            "Hardware and VPN angles are weak for a 4 GB RAM game; skip them. Expect display and returning codes traffic, not affiliate revenue."
+          ],
+          "content_plan_30_days": [
+            {
+              "order": 1,
+              "publish": "Days 1-10",
+              "article": "Project Entropy hub: what it is, status, platforms",
+              "intent": "Navigational",
+              "format": "Hub pillar",
+              "internal_links": "All spokes"
+            },
+            {
+              "order": 2,
+              "publish": "Days 1-10",
+              "article": "Project Entropy codes January 2027",
+              "intent": "Transactional",
+              "format": "Dated active/expired table",
+              "internal_links": "Beginner guide, hub"
+            },
+            {
+              "order": 3,
+              "publish": "Days 1-10",
+              "article": "Project Entropy beginner guide",
+              "intent": "Informational",
+              "format": "First-week checklist",
+              "internal_links": "Codes, tier list, season reset"
+            },
+            {
+              "order": 4,
+              "publish": "Days 1-10",
+              "article": "Project Entropy season reset: what carries over",
+              "intent": "Informational",
+              "format": "Official vs player-reported table",
+              "internal_links": "Beginner guide, servers, review"
+            },
+            {
+              "order": 5,
+              "publish": "Days 1-10",
+              "article": "Project Entropy PC download: Steam vs launcher",
+              "intent": "Transactional",
+              "format": "Comparison + account warning",
+              "internal_links": "System requirements, troubleshooting"
+            },
+            {
+              "order": 6,
+              "publish": "Days 1-10",
+              "article": "Project Entropy review: worth playing in 2027",
+              "intent": "Evaluative",
+              "format": "Dated store data + monetisation",
+              "internal_links": "Pay-to-win, games like, download"
+            },
+            {
+              "order": 7,
+              "publish": "Days 11-20",
+              "article": "Is Project Entropy pay to win",
+              "intent": "Evaluative",
+              "format": "Free-to-play reality by goal",
+              "internal_links": "Review, codes"
+            },
+            {
+              "order": 8,
+              "publish": "Days 11-20",
+              "article": "Project Entropy tier list",
+              "intent": "Informational",
+              "format": "Dated aggregation, changes since 2024",
+              "internal_links": "Best heroes, formations"
+            },
+            {
+              "order": 9,
+              "publish": "Days 11-20",
+              "article": "Project Entropy best server for new players",
+              "intent": "Informational",
+              "format": "Servers, seasons and merges explained",
+              "internal_links": "Season reset, beginner guide"
+            },
+            {
+              "order": 10,
+              "publish": "Days 11-20",
+              "article": "Project Entropy not working / login fix",
+              "intent": "Informational, urgent",
+              "format": "Fix checklist + support contacts",
+              "internal_links": "PC download"
+            },
+            {
+              "order": 11,
+              "publish": "Days 11-20",
+              "article": "Project Entropy update tracker: version 1.54",
+              "intent": "News",
+              "format": "Version log, updated per patch",
+              "internal_links": "Hub, codes"
+            },
+            {
+              "order": 12,
+              "publish": "Days 11-20",
+              "article": "Project Entropy system requirements",
+              "intent": "Informational",
+              "format": "Spec table + Windows 10 caveat",
+              "internal_links": "PC download, Mac"
+            },
+            {
+              "order": 13,
+              "publish": "Days 11-20",
+              "article": "Project Entropy on Mac: honest options",
+              "intent": "Transactional",
+              "format": "Emulator and iOS options, disclosed",
+              "internal_links": "PC download"
+            },
+            {
+              "order": 14,
+              "publish": "Days 21-30",
+              "article": "Project Entropy best heroes",
+              "intent": "Informational",
+              "format": "Named-hero notes with dates",
+              "internal_links": "Tier list, formations"
+            },
+            {
+              "order": 15,
+              "publish": "Days 21-30",
+              "article": "Project Entropy best formation",
+              "intent": "Informational",
+              "format": "Hero, vehicle and weapon synergy",
+              "internal_links": "Tier list, beginner guide"
+            },
+            {
+              "order": 16,
+              "publish": "Days 21-30",
+              "article": "Project Entropy best vehicles",
+              "intent": "Informational",
+              "format": "Dated vehicle table",
+              "internal_links": "Tier list"
+            },
+            {
+              "order": 17,
+              "publish": "Days 21-30",
+              "article": "Games like Project Entropy",
+              "intent": "Evaluative",
+              "format": "Comparison table",
+              "internal_links": "Review"
+            },
+            {
+              "order": 18,
+              "publish": "Days 21-30",
+              "article": "Project Entropy Star Chips top up: safety explainer",
+              "intent": "Transactional",
+              "format": "Safety-first explainer, no unverified sellers",
+              "internal_links": "Pay-to-win, codes"
+            },
+            {
+              "order": 19,
+              "publish": "Days 21-30",
+              "article": "Project Entropy alliance guide",
+              "intent": "Informational",
+              "format": "Join, choose and coordinate",
+              "internal_links": "Beginner guide, servers"
+            },
+            {
+              "order": 20,
+              "publish": "Days 21-30",
+              "article": "Project Entropy FAQ: seasons, codes, PC and account",
+              "intent": "Informational",
+              "format": "Question-and-answer roundup",
+              "internal_links": "All spokes"
+            }
+          ],
+          "unverified_conflicts": [
+            "No keyword volume, difficulty or CPC from SEMrush, Ahrefs or SimilarWeb was publicly available; every difficulty label is SERP inference.",
+            "Season length, current season number and dates, exact carry-over list, server list, regions and new-server schedule: no official public source found.",
+            "Cross-progression between PC and mobile has conflicting secondary claims; publish as reported and verify before spending, never as a guarantee.",
+            "Active code lists conflict across Pocket Gamer and code farms and none was verified in-game in this research; do not copy them.",
+            "Tier meta: latest cited list is July 2026 via aggregators, one S-tier name is unverified, and there was no first-hand testing.",
+            "Competitor errors to avoid copying: a late-2025 launch claim, a pre-1.0 claim and native Mac support are false against the 2023-24 launch, version 1.54 and store listings.",
+            "Download totals conflict: Google Play badge 1M+ versus a third-party 3.4M estimate; use the badge. Discord, YouTube and Facebook size and activity are unverified.",
+            "In-app purchase prices are US-store December 2026 secondary reports; recheck live before publishing any price. Star Chip seller authorisation and any KingsGroup studio credit are unverified."
+          ],
+          "sources": [
+            {
+              "name": "Project Entropy on Steam (verified live 2027-01-01)",
+              "url": "https://store.steampowered.com/app/2806410/Project_Entropy/"
+            },
+            {
+              "name": "Project Entropy official website (verified live 2027-01-01)",
+              "url": "https://projectentropygame.com/"
+            },
+            {
+              "name": "Project Entropy on the App Store (verified live 2027-01-01)",
+              "url": "https://apps.apple.com/us/app/project-entropy/id6443792064"
+            },
+            {
+              "name": "Project Entropy on Google Play (verified live 2027-01-01)",
+              "url": "https://play.google.com/store/apps/details?id=com.entropy.global"
+            },
+            {
+              "name": "Pocket Gamer Project Entropy codes (index, updated 20 Dec 2026)",
+              "url": "https://www.pocketgamer.com/project-entropy/codes/"
+            },
+            {
+              "name": "SteamCharts Project Entropy",
+              "url": "https://steamcharts.com/app/2806410"
+            },
+            {
+              "name": "Project Entropy PC landing page (index)",
+              "url": "https://entropy-pc.funplus.com/"
+            },
+            {
+              "name": "BlueStacks hero tier list (index, 2023-24)",
+              "url": "https://www.bluestacks.com/blog/game-guides/entropy-2099/pe-heroes-tier-list-en.html"
+            },
+            {
+              "name": "BlueStacks vehicle tier list (index, 2023-24)",
+              "url": "https://www.bluestacks.com/blog/game-guides/entropy-2099/pe-vehicles-tier-list-en.html"
+            },
+            {
+              "name": "GamersAnvil beginner guide and review (index, Dec 2026 wave)",
+              "url": "https://gamersanvil.com/guides/project-entropy-beginners-guide/"
+            },
+            {
+              "name": "CardPixa guide (index, Dec 2026 wave)",
+              "url": "https://cardpixa.com/en/project-entropy-guide/"
+            },
+            {
+              "name": "GameVetted Entropy page (index, Dec 2026 wave)",
+              "url": "https://gamevetted.com/games/entropy/"
+            },
+            {
+              "name": "AppBrain Project Entropy (index, stale Nov 2026 estimate)",
+              "url": "https://www.appbrain.com/app/project-entropy/com.entropy.global"
+            },
+            {
+              "name": "SimilarWeb app page (index)",
+              "url": "https://www.similarweb.com/app/apple/6443792064/"
+            }
+          ],
+          "arabic_translation": {
+            "title": "الترجمة بالدارجة المغربية — بحث SEO ديال Project Entropy",
+            "intro": "بحث SEO كامل على Project Entropy من FunPlus، تدار في 2027-01-01 من مصادر عمومية بلا دخول. حتى حجم كلمات ما مذكور حيت ما تلقى حتى رقم عمومي، والصعوبة استنتاج موسوم. الكلمات كتبقى بالإنجليزية والشرح بالدارجة.",
+            "verdict_title": "الحكم",
+            "verdict": "اللعبة حية ولكن هادئة والفراغ هو الفرصة: النسخة 1.54.0 في ديسمبر 2026 والموقع الرسمي واقف في 2022. نربحو إعادة الموسم والسيرفرات والأكواد المؤكدة وحل مشاكل PC والحساب، بالثقة والتأريخ وفصل الرسمي على ما قالوه اللاعبون.",
+            "metrics_title": "الأرقام العمومية بالمصادر والتواريخ",
+            "metrics": [
+              "الحجم والصعوبة غير مؤكدين عموميا بلا أداة حقيقية.",
+              "الموبايل أكثر من مليون تحميل و3.8 نجوم، والمتجر الأمريكي 4.4 نجوم.",
+              "Steam مختلط ومتوسط ديسمبر 2026 هو 145.8 لاعب متزامن."
+            ],
+            "clusters_title": "كل مجموعات الكلمات اللي تلقات",
+            "clusters_note": "9 مجموعات و65 كلمة طويلة كاملة، ماشي غير الكلمة الرئيسية.",
+            "competitors_title": "المنافسون والصيغ الرابحة",
+            "competitors": [
+              "Pocket Gamer وBlueStacks والمتاجر وSteam هم السلطات.",
+              "موجة مواقع صغيرة في ديسمبر 2026 بجودة مختلفة وأخطاء.",
+              "الصيغ الرابحة مؤرخة وبجداول وأسئلة شائعة وملاحظات غير مؤكد."
+            ],
+            "official_title": "الموقع الرسمي: شنو نقدرو وشنو لا",
+            "official": "ما نتفوقوش على الرسمي والمتاجر في الكلمة العارية والتحميل، ونقدرو نربحو كلشي معلوماتي حيت الموقع واقف في 2022.",
+            "opportunities_title": "الفرص",
+            "opportunities": [
+              "إعادة الموسم والسيرفرات أولا.",
+              "أكواد مؤكدة ومتتبع تحديثات.",
+              "PC والحساب وحل المشاكل والمراجعة الصادقة."
+            ],
+            "plan_title": "خطة 30 يوم",
+            "plan_note": "20 مقال مرتب، الأيام 1-10 للأساس والأكواد والمبتدئين والموسم وPC والمراجعة.",
+            "affiliate_title": "الشراكة بصدق",
+            "affiliate": [
+              "ما كاين حتى برنامج شراكة رسمي معروف.",
+              "المحاكي فقط مع الإفصاح، والشحن حتى يتأكد الترخيص."
+            ],
+            "unverified_title": "غير المؤكد والتعارضات",
+            "unverified": [
+              "مدة الموسم والسيرفرات وقائمة ما يبقى بلا مصدر رسمي عمومي.",
+              "تقدم الحساب والأكواد والتصنيف والأسعار خاصها تحقق قبل النشر."
+            ]
+          }
         }
       }
     },
