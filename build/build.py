@@ -231,6 +231,38 @@ cards: {', '.join(map(str, src['cards']))} px · article: {', '.join(map(str, sr
 Example: <code>{esc(src['sizes_example'])}</code>. Lazy-load below the fold; hero loads first.</p>"""
 
 
+# ---------- country demand (only games that have it recorded) ----------
+def country_demand_html(seo):
+    cd = seo.get("country_demand")
+    if not cd:
+        return ""
+    how = "".join(f"<li>{esc(x)}</li>" for x in cd["how_to_read"])
+    verdict = "".join(f"<li>{esc(x)}</li>" for x in cd["verdict"])
+    unavail = "".join(f"<li>{esc(x)}</li>" for x in cd["unavailable"])
+    tables = ""
+    for t in cd["tables"]:
+        rows = "".join(
+            f"<tr><td><strong>{esc(r[0])}</strong></td><td>{esc(r[1])}</td><td>{esc(r[2])}</td></tr>"
+            for r in t["rows"])
+        tables += f"""<h4>{esc(t['title'])}</h4>
+<table class="kv"><tbody>
+<tr><th>Metric type</th><td>{esc(t['metric'])}</td></tr>
+<tr><th>Source and date</th><td><a href='{esc(t['source_url'])}' rel='noopener'>{esc(t['source_name'])}</a> · {esc(t['date'])}</td></tr>
+</tbody></table>
+<div class="table-wrap"><table><thead><tr><th>Country</th><th>Value</th><th>Note</th></tr></thead>
+<tbody>{rows}</tbody></table></div>"""
+    sources = "".join(
+        f"<li><a href='{esc(x['url'])}' rel='noopener'>{esc(x['name'])}</a></li>" for x in cd["sources"])
+    return f"""
+<details open id="seo-country-demand"><summary>Country demand — where people search · {esc(cd['researched_on'])}</summary>
+<h4>How to read these numbers</h4><ul>{how}</ul>
+<div class="verified-claims"><strong>Country verdict: USA, Japan, Thailand, UAE</strong><ul>{verdict}</ul></div>
+{tables}
+<h4>Publicly unavailable</h4>
+<div class="claims"><strong>Publicly unavailable</strong><ul>{unavail}</ul></div>
+<h4>Research sources</h4><ul class="plain">{sources}</ul>
+</details>"""
+
 # ---------- deep SEO research (only games that have it recorded) ----------
 def seo_research_html(seo):
     r = seo.get("deep_research")
@@ -271,6 +303,7 @@ def seo_research_html(seo):
 <h4 id="seo-metrics">Public metrics, with sources and dates</h4>
 <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th><th>Source</th></tr></thead>
 <tbody>{metrics}</tbody></table></div>
+{country_demand_html(seo)}
 <details open id="seo-clusters"><summary>All keyword clusters found ({len(r['clusters'])} clusters · {total_kw} long-tail keywords)</summary>
 <p class="muted">Every cluster from the research is listed here, not only the primary keyword. Difficulty is inference from SERP occupants and freshness, never a tool score. Volume for every cluster: not publicly verified unless a sourced metric is shown in the metrics table above.</p>
 <div class="table-wrap"><table><thead><tr><th>Cluster</th><th>Long-tail keywords</th><th>Intent</th>
@@ -567,6 +600,8 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Country demand SEO: Endfield + Aniimo (stage 1)",
+         "Country-level search demand integrated into Section 6 of the Arknights: Endfield and Aniimo pages: traffic-share, Trends-index, keyword-volume and spend/app-proxy tables kept strictly separate, every number with source and date, USA/Japan/Thailand/UAE verdict, unavailable metrics stated explicitly. Scope correction: SEMrush 9,900 is the Japan-database volume for the English spelling searched in Japan, not a US or global volume, fixed everywhere it appeared. English content with full Arabic translation via the EN/Arabic toggle; no separate Darija block."),
         ("2027-01-01", "Aniimo logo in page header + publisher unified", "Audit fix matching Endfield treatment: Aniimo logo now visible at the top of its page for local documentation identification (FunPlus official Aniimo reveal page image, 1024x442 PNG, recorded 2027-01-01; original Pixeymode cover kept and distinguished). Authorized-logo check stays pending (no press-kit/logo pack found). Publisher unified from official sources: Kingsglory (publishing label established by FunPlus) was publisher until 15 Apr 2026, Pawprint Interactive Entertainment Pte. Ltd. (Pawprint Studio) since 15 Apr 2026; guide drafts EN+AR corrected. X rechecked 2027-01-01: URL official-linked, profile load still unverified (403/blocked), so links stay 6/7 and completeness stays 10/13 with authorized logo, X load and published editorial pending."),
         ("2027-01-01", "Aniimo guides restored + verification completed", "Repair: beginner/platform guides (EN + Arabic drafts, de4c33f) restored after covers overwrite (653088e) and merged with original Pixeymode covers. Aniimo verified from official sources: Pawprint Studio developer+publisher, live free-to-play (16 Sep 2026 PC/PS5/Xbox/Steam/Epic, 23 Sep 2026 mobile), 6/7 official links HTTP 200 verified, X URL official-linked but load 403 (not counted verified), Discord preview loaded. Separate Chinese client and press-kit/logo pack not found/unverified; original cover kept, logo slot pending authorized asset."),
         ("2027-01-01", "Aniimo deep SEO research integrated + Arabic translation",
@@ -575,7 +610,7 @@ def changelog():
          "Aniimo now has its own original Pixeymode image pack: 3 generated masters (hub, beginner guide, news) declined in 17 formats each (51 images), with the hub game-hero as the page cover and selected beginner-guide/news covers under assets/images/aniimo/. These are original Pixeymode editorial illustrations — not official artwork, logos or screenshots — so no authorization is pending for the cover; the official Aniimo logo slot stays pending an authorized asset. Alt-text guidance and honest labelling are recorded in the pack README and Section 8 visual briefs."),
         ("2027-01-01", "Full bilingual English + Arabic documentation",
          "At Khalil's request the whole documentation is now bilingual: an EN / Arabic toggle on every page, full Arabic translation (not a summary) with right-to-left layout, choice remembered between visits. SEO keywords, title tags and meta descriptions stay in English because that is how people search them; their explanations are translated. Numbers, dates, links, sources and verification statuses are unchanged."),
-        ("2027-01-01", "Endfield deep SEO research integrated + Arabic translation", "At Khalil's request, the full SEMrush/Ahrefs/SimilarWeb-style SEO research for Arknights: Endfield now lives in Section 6 of its documentation page: verdict, public metrics with sources/dates (SEMrush volume 9,900 and Japanese volumes, SimilarWeb 11.1M visits Nov 2026, parent-domain scope kept separate), all 16 keyword clusters with 77 long-tail keywords, intent and labelled difficulty inference, competitors, official-site can/cannot, audience, opportunities, hub structure, the 22-article 30-day plan, honest affiliate intent and unverified/conflicts. No volumes invented. A Moroccan Darija translation in Arabic script (RTL block, keywords kept in English) is on the same page. Other 31 games unchanged; completeness stays 12/13."),
+        ("2027-01-01", "Endfield deep SEO research integrated + Arabic translation", "At Khalil's request, the full SEMrush/Ahrefs/SimilarWeb-style SEO research for Arknights: Endfield now lives in Section 6 of its documentation page: verdict, public metrics with sources/dates (SEMrush Japan-database volume 9,900 for the English spelling searched in Japan, not US/global, and Japanese volumes, SimilarWeb 11.1M visits Nov 2026, parent-domain scope kept separate), all 16 keyword clusters with 77 long-tail keywords, intent and labelled difficulty inference, competitors, official-site can/cannot, audience, opportunities, hub structure, the 22-article 30-day plan, honest affiliate intent and unverified/conflicts. No volumes invented. A Moroccan Darija translation in Arabic script (RTL block, keywords kept in English) is on the same page. Other 31 games unchanged; completeness stays 12/13."),
         ("2027-01-01", "Endfield logo + cover in page header", "At Khalil's request, the Arknights: Endfield page now shows the game logo in the header slot and the game key visual as its cover strip, with the same logo+cover slots ready in the template for every game. Both files are local documentation identification assets only (logo: IGDB press-kit image; cover: PlayStation official image CDN, cropped to 1920x720 WebP), sources/dates recorded on the page. Neither is an authorized press-kit asset, so the authorized-logo check stays pending (12/13) and both must be replaced/authorized before any public/commercial launch."),
         ("2027-01-01", "Endfield audit checklist applied", "Date/version conflicts resolved from official sources (global debut 22 Jan 2026; Steam 14 Oct 2026 Steam-only; Version 2.0 [The Pallid's End] 7 Jan 2027, approaching 1st anniversary, exact date not asserted; current/upcoming banner windows verified). Discord closed: official invite verified, 7/7 links, 12/13 checks. Logo still pending authorized asset (no press/media kit found). Drafts now separate verified claims (exact source + date) from still-unverified claims; rewards/redeem code/pity/lore remain flagged. Record hash and Last checked regenerated; spevil-v3 preview editorial note synced."),
         ("2027-01-01", "Documentation V4", "Ergonomic clear redesign approved from mockup: light documentation style (not the main-site gaming style), Pixeymode logo added, sidebar search, one full page per game with identity, official links, news, beginner guide, image formats, SEO and verification all visible by scrolling."),

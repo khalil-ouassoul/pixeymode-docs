@@ -194,6 +194,32 @@ class TestDocsV4(unittest.TestCase):
         x = next(l for l in a["official_links"] if l["type"] == "X")
         self.assertEqual(x["status"], "url_verified_load_unverified")
 
+    def test_country_demand_endfield_aniimo(self):
+        for slug, needles in (
+            ("arknights-endfield", ["71.95%", "27.82%", "Japan database", "NOT a US or global volume",
+                                    "Trends index 0-100", "Publicly unavailable", "Country verdict"]),
+            ("aniimo", ["17.14%", "6.12%", "27,100", "pre-launch", "Publicly unavailable",
+                        "Country verdict", "Trends index 0-100"]),
+        ):
+            g = next(x for x in GAMES if x["slug"] == slug)
+            cd = g["seo"]["country_demand"]
+            self.assertEqual(cd["researched_on"], "2027-01-01")
+            self.assertGreaterEqual(len(cd["tables"]), 5)
+            for t in cd["tables"]:
+                self.assertTrue(t["source_url"].startswith("https://"))
+                self.assertTrue(t["date"])
+                self.assertTrue(t["rows"])
+            page = read(f"games/{slug}.html")
+            self.assertIn('id="seo-country-demand"', page)
+            for n in needles:
+                self.assertIn(n, page, (slug, n))
+            self.assertNotIn("geography unspecified", page)
+        # 9,900 scope fixed everywhere in data
+        import json as _j
+        blob = _j.dumps(GAMES, ensure_ascii=False)
+        self.assertNotIn("geography unspecified", blob)
+
+
     def test_bilingual_toggle_and_dictionary_coverage(self):
         import collections
         from html.parser import HTMLParser

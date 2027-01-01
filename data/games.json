@@ -240,7 +240,7 @@
             "content": "Tips section inside the Aniimo beginner guide"
           }
         ],
-        "search_volume": "Not publicly verified for Aniimo: no public SEMrush/Ahrefs keyword volume or difficulty found without sign-in on 2027-01-01. Full clusters, metrics and sources are in the deep SEO research below; no volume is invented.",
+        "search_volume": "Scoped public evidence only (2027-01-01): 'aniimo' 27,100 US searches/month, Google Keyword Planner average read 2026-08-30 before launch (dated, not current); 'dreaple aniimo' 800 US monthly searches, Ahrefs Nov 2026. Current head-term volume by country: not publicly verified without sign-in — never invented.",
         "title_tag": "Aniimo Guide, News & Official Links | Pixeymode",
         "meta_description": "Aniimo on Pixeymode: verified official links, beginner guides, news and updates with honest labels. Studio, platforms and channels checked against official sources.",
         "url_slug": "games/aniimo.html",
@@ -906,6 +906,248 @@
               "الهوية والمنصات والروابط الرسمية في هاد الصفحة مازال للتحقق؛ هاد بحث SEO ما كيكملش فحوصات التوثيق."
             ]
           }
+        },
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "USA is #1 for an English blog and absolute demand: 17.14% of site traffic, 33% of estimated Google Play revenue, 24% of estimated Steam players.",
+            "Thailand has the highest search intensity (Trends index 100) and top-5 absolute traffic (6.12%), but under 1% of estimated revenue.",
+            "Japan is mid-tier: traffic share publicly unavailable (inside Others), 6% of estimated Google Play revenue, App Store category grossing #86.",
+            "UAE is publicly unavailable for search: app-chart presence only (#33 App Store category, #126 Google Play grossing), Europe server, no Arabic localisation.",
+            "English blog core: US plus Philippines, Indonesia, Singapore and Malaysia; UK, Canada and Australia secondary. France is large but French-language.",
+            "Publish about 13:00-15:00 UTC for APAC evening, Europe afternoon and US morning overlap, with a second US-evening push about 00:00-02:00 UTC (recommendation, not a measured optimum)."
+          ],
+          "tables": [
+            {
+              "title": "Official site traffic share",
+              "metric": "Website traffic share (not search volume)",
+              "source_name": "SimilarWeb aniimo.com",
+              "source_url": "https://www.similarweb.com/website/aniimo.com/",
+              "date": "November 2026, verified live 2027-01-01",
+              "rows": [
+                [
+                  "United States",
+                  "17.14%",
+                  "Rank 1; +23.02% shown"
+                ],
+                [
+                  "Indonesia",
+                  "8.19%",
+                  "Rank 2; +112.5% shown"
+                ],
+                [
+                  "Philippines",
+                  "8.17%",
+                  "Rank 3; +70.59% shown"
+                ],
+                [
+                  "France",
+                  "7.87%",
+                  "Rank 4; +31.18% shown"
+                ],
+                [
+                  "Thailand",
+                  "6.12%",
+                  "Rank 5; +17.36% shown"
+                ],
+                [
+                  "Others",
+                  "52.5%",
+                  "Japan and UAE are inside Others; their shares are publicly unavailable"
+                ],
+                [
+                  "Total visits",
+                  "3.9M",
+                  "+31.91% month over month; global rank #16,283; Direct 38.36%, Organic Search second channel"
+                ]
+              ]
+            },
+            {
+              "title": "Google Trends regional interest (cached secondary source)",
+              "metric": "Trends index 0-100 (relative, not volume)",
+              "source_name": "ActivePlayer Aniimo",
+              "source_url": "https://activeplayer.io/aniimo/",
+              "date": "Cached update shown 2026-10-06, read 2027-01-01; freshness uncertain",
+              "rows": [
+                [
+                  "Thailand",
+                  "100",
+                  "Highest relative intensity, not the most searches"
+                ],
+                [
+                  "France",
+                  "97",
+                  ""
+                ],
+                [
+                  "Puerto Rico",
+                  "93",
+                  ""
+                ],
+                [
+                  "Singapore",
+                  "87",
+                  ""
+                ],
+                [
+                  "Belgium",
+                  "70",
+                  ""
+                ],
+                [
+                  "Philippines",
+                  "70",
+                  ""
+                ],
+                [
+                  "Germany",
+                  "62",
+                  ""
+                ],
+                [
+                  "Portugal",
+                  "55",
+                  ""
+                ],
+                [
+                  "United States",
+                  "53",
+                  "Lower intensity, largest absolute traffic"
+                ],
+                [
+                  "Malaysia",
+                  "52",
+                  ""
+                ]
+              ]
+            },
+            {
+              "title": "App revenue and charts by country (proxy)",
+              "metric": "Revenue share / chart rank (proxy, not search)",
+              "source_name": "RankingTower / Searvia",
+              "source_url": "https://rankingtower.com/app/com.x.aniimos",
+              "date": "Data checked 2026-12-31 and 2027-01-01; third-party estimates",
+              "rows": [
+                [
+                  "United States Google Play revenue estimate",
+                  "$354K / 33%",
+                  "Of about $1.1M monthly estimate; France $134K/12%, Taiwan $103K/10%, South Korea $86K/8%, Germany $80K/7%, Japan $61K/6%, UK $54K/5%"
+                ],
+                [
+                  "Thailand revenue estimate",
+                  "$2K / <1%",
+                  "High search intensity, weak monetisation in estimates; Philippines $1K/<1%"
+                ],
+                [
+                  "Thailand App Store category grossing",
+                  "#19",
+                  "2027-01-01; UAE #33, France #29, Germany #32, UK #73, US #80, Japan #86 (Searvia)"
+                ],
+                [
+                  "UAE Google Play Top Grossing Games",
+                  "#126",
+                  "About December 2026; Philippines #72, Thailand #112, Malaysia #114, Singapore #126 (AppRankTrends)"
+                ]
+              ]
+            },
+            {
+              "title": "Steam signals (proxy)",
+              "metric": "Player estimate / language share (proxy, not search)",
+              "source_name": "GameSensor Aniimo",
+              "source_url": "https://gamesensor.info/app/4126040",
+              "date": "Updated 2027-01-01; estimate from review language and author country",
+              "rows": [
+                [
+                  "United States players estimate",
+                  "24%",
+                  "Brazil 10%, Germany 8%, France 7.2%, UK 3.9%"
+                ],
+                [
+                  "Review language: English",
+                  "47%",
+                  "Brazilian Portuguese 9%, French 8%, German 8%, Chinese 6%, Japanese 2%, Thai 2%, Korean 2%"
+                ],
+                [
+                  "Supported languages",
+                  "13",
+                  "Includes Thai and Indonesian; no Arabic. UAE is on the Europe server (official post)"
+                ]
+              ]
+            },
+            {
+              "title": "Keyword volume evidence (scoped and dated)",
+              "metric": "Keyword volume (stated scope only)",
+              "source_name": "GamingPickz / Ahrefs / SimilarWeb",
+              "source_url": "https://gamingpickz.com/upcoming/aniimo/",
+              "date": "Read 2027-01-01; dates as shown per row",
+              "rows": [
+                [
+                  "aniimo (US)",
+                  "27,100",
+                  "US searches/month, Google Keyword Planner average read 2026-08-30, before launch. Dated and pre-launch, not current"
+                ],
+                [
+                  "dreaple aniimo (US)",
+                  "800",
+                  "Monthly searches, Ahrefs Top Trending Topics November 2026, growth over 999% in 3 months. Long-tail evidence, not head-term volume"
+                ],
+                [
+                  "SEMrush aniimo.com keyword table",
+                  "Publicly unavailable",
+                  "Public checker redirected to sign-up on 2027-01-01; no public SEMrush page found"
+                ],
+                [
+                  "SimilarWeb top keywords",
+                  "7.6K keywords",
+                  "November 2026, CPC only, no volumes: aniimo $0.74, animo $0.96, aniimo wiki $0.75, Japanese and Korean variants present"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "Current Google search volume by country for the main keyword: publicly unavailable without sign-in, checked 2027-01-01. The US 27,100 figure is pre-launch and dated 2026-08-30.",
+            "Japan, Thailand beyond top-5 detail, and UAE traffic share %: publicly unavailable on the free SimilarWeb page.",
+            "Japanese, Chinese, Thai and Arabic head-term volumes: publicly unavailable; no Arabic localisation.",
+            "December 2026 SimilarWeb month: not yet published on 2027-01-01; November 2026 is the latest public month.",
+            "Direct Google Trends by country: sign-in wall on 2027-01-01; only the cached secondary index above, freshness uncertain."
+          ],
+          "sources": [
+            {
+              "name": "SimilarWeb aniimo.com (Nov 2026)",
+              "url": "https://www.similarweb.com/website/aniimo.com/"
+            },
+            {
+              "name": "ActivePlayer Aniimo (cached Trends)",
+              "url": "https://activeplayer.io/aniimo/"
+            },
+            {
+              "name": "RankingTower Aniimo (checked 2026-12-31)",
+              "url": "https://rankingtower.com/app/com.x.aniimos"
+            },
+            {
+              "name": "Searvia Aniimo App Store charts (2027-01-01)",
+              "url": "https://searvia.com/apps/6759098797-aniimo"
+            },
+            {
+              "name": "GameSensor Aniimo (updated 2027-01-01)",
+              "url": "https://gamesensor.info/app/4126040"
+            },
+            {
+              "name": "GamingPickz Aniimo (Keyword Planner, read 2026-08-30)",
+              "url": "https://gamingpickz.com/upcoming/aniimo/"
+            },
+            {
+              "name": "Ahrefs Top Trending Topics (Nov 2026)",
+              "url": "https://ahrefs.com/blog/trending-topics/"
+            }
+          ]
         }
       }
     },
@@ -1315,7 +1557,7 @@
             "content": "Tips section inside the Arknights: Endfield beginner guide"
           }
         ],
-        "search_volume": "Public metric found 2027-01-01: SEMrush (Nov 2026, gryphline.com) lists 'arknights endfield' volume 9,900, position 1, CPC $2 — a tool estimate, geography unspecified, not global demand. Japanese terms on the same page: 110,000 and 74,000. Every other cluster volume: not publicly verified — never invented.",
+        "search_volume": "Public metric found 2027-01-01: SEMrush Japan database (Nov 2026, gryphline.com) lists 'arknights endfield' volume 9,900, position 1, CPC $2 — the English spelling searched in Japan, NOT a US or global volume. Japanese terms in the same Japan table: 110,000 and 74,000. US/global volume and every other cluster volume: not publicly verified — never invented.",
         "title_tag": "Arknights: Endfield Guide, News & Official Links | Pixeymode",
         "meta_description": "Arknights: Endfield on Pixeymode: verified official links, beginner guides, news and updates with honest labels. Studio, platforms and channels checked against official sources.",
         "url_slug": "games/arknights-endfield.html",
@@ -1333,14 +1575,14 @@
           "verdict": "Win the Version 2.0 / anniversary decision window (now to 28 Jan 2027), not the head terms. Head SERPs are occupied by the official site, Game8, Prydwen, Pocket Tactics, PCGamesN, Destructoid, BlueStacks and a dense layer of fast fan databases publishing dated, table-first pages within hours of announcements. A new English blog cannot outrank those on tier list / codes / wiki head-on in 30 days; it can win specific, dated, decision long-tails: should you pull Warfarin or save for Namtch, which free 6-star to pick on 22 Jan, the do-this-before-6-Jan checklist, returning-player catch-up, Gypsosia / habsite / AIC Live-Run explainers, storage and pre-download by platform, ray-tracing settings. Publish before the date, update on launch.",
           "metrics": [
             {
-              "label": "SEMrush keyword: arknights endfield",
-              "value": "Volume 9,900 · position 1 · CPC $2 · 2.91% of gryphline.com traffic (Nov 2026, updated 11 Dec 2026). Tool estimate, geography unspecified in the public snippet — not global demand.",
+              "label": "SEMrush keyword: arknights endfield (Japan database)",
+              "value": "Volume 9,900 · position 1 · CPC $2 · 2.91% of gryphline.com traffic (Nov 2026, updated 11 Dec 2026). Japan-database scope: English spelling searched in Japan, NOT a US or global volume.",
               "source_name": "SEMrush gryphline.com overview",
               "source_url": "https://www.semrush.com/website/gryphline.com/overview/"
             },
             {
               "label": "SEMrush Japanese keywords",
-              "value": "Japanese Endfield term volume 110,000 and Arknights Endfield term 74,000 on the same page — English demand is a minority slice of total demand.",
+              "value": "Japanese Endfield term volume 110,000 and Arknights Endfield term 74,000 in the same SEMrush Japan table — English demand is a minority slice of total demand.",
               "source_name": "SEMrush gryphline.com overview",
               "source_url": "https://www.semrush.com/website/gryphline.com/overview/"
             },
@@ -1910,7 +2152,7 @@
             "verdict": "خاصنا نربحو فترة نسخة 2.0 والذكرى السنوية، من دابا حتى 28 يناير 2027، ماشي الكلمات الكبار العامة. النتائج الأولى في Google مسيطر عليها الموقع الرسمي وGame8 وPrydwen وPocket Tactics وPCGamesN وDestructoid وBlueStacks، وزيد عليهم بزاف ديال قواعد بيانات المعجبين اللي كينشرو جداول مؤرخة في ساعات بعد أي إعلان. موقع جديد بالإنجليزية ما يقدرش يغلب هادو في tier list ولا codes ولا wiki في 30 يوم، ولكن يقدر يربح أسئلة دقيقة ومؤرخة ديال القرار: واش تسحب Warfarin ولا تخزن لـNamtch، شكون تختار في الشخصية المجانية 6 نجوم نهار 22 يناير، شنو تدير قبل 6 يناير، دليل الرجوع للعبة، شرح Gypsosia وhabsite وAIC Live-Run، المساحة والتحميل المسبق لكل منصة، وإعدادات ray tracing. كننشرو قبل التاريخ وكنحدّثو نهار الإطلاق.",
             "metrics_title": "الأرقام العمومية بالمصادر",
             "metrics": [
-              "SEMrush، نونبر 2026: الكلمة arknights endfield عندها حجم بحث 9,900، في المرتبة 1، وCPC ديال 2 دولار. هادا تقدير ديال الأداة، والبلد ما مذكوروش في الملخص العمومي، يعني ماشي الطلب العالمي كامل.",
+              "SEMrush، نونبر 2026: الكلمة arknights endfield عندها حجم بحث 9,900، في المرتبة 1، وCPC ديال 2 دولار. هادا تقدير ديال الأداة، وهذا في قاعدة بيانات اليابان: التهجئة الإنجليزية كما يُبحث عنها في اليابان، ماشي حجم أمريكي ولا عالمي.",
               "نفس الصفحة: الكلمات اليابانية عندها 110,000 و74,000. يعني الطلب بالإنجليزية غير جزء صغير من الطلب الكلي، واليابان وجنوب شرق آسيا هما الأقوى.",
               "SimilarWeb، نونبر 2026: الموقع الرسمي endfield.gryphline.com دار 11.1 مليون زيارة، بزيادة 93.51% على الشهر اللي قبل، وأول بلد هو اليابان.",
               "SEMrush على النطاق الأب gryphline.com، وهادا نطاق مختلف ما خاصناش نخلطوه مع موقع اللعبة: 12.68 مليون زيارة، اليابان 27.82%، إندونيسيا 14.94%، أمريكا 10.29%.",
@@ -1951,6 +2193,278 @@
               "أرقام الزيارات والبلدان تقديرات ديال SimilarWeb وSEMrush لنونبر 2026، والنطاق الأب ماشي هو موقع اللعبة."
             ]
           }
+        },
+        "country_demand": {
+          "researched_on": "2027-01-01",
+          "how_to_read": [
+            "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
+            "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
+            "Google Trends index 0-100 is relative interest, normalised. It is not volume and not a percentage.",
+            "App chart ranks, revenue share and Steam language share are demand proxies, not search.",
+            "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
+          ],
+          "verdict": [
+            "Japan is #1 overall by a wide margin: 71.95% of subdomain traffic, Japanese keyword volumes 110,000 and 74,000, about a third of mobile spend.",
+            "USA is the largest English market but distant overall: 2.03% subdomain traffic, 10.29% root-domain traffic, 9-11% of mobile spend.",
+            "Thailand is real but secondary: Trends index 22, Thai language supported, not top-5 traffic on either domain, no Thai keyword volume found.",
+            "UAE is publicly unavailable for search: only a Google Play chart rank #36; do not target UAE on search evidence alone.",
+            "English blog target: US first, then Philippines, Singapore, Malaysia and Indonesia English searchers, then UK, Canada and Australia. Japan demand is Japanese-language.",
+            "Publish about 13:00-15:00 UTC for APAC evening, Europe afternoon and US morning overlap (recommendation from the country mix, not a measured optimum)."
+          ],
+          "tables": [
+            {
+              "title": "Official subdomain traffic share",
+              "metric": "Website traffic share (not search volume)",
+              "source_name": "SimilarWeb endfield.gryphline.com",
+              "source_url": "https://www.similarweb.com/website/endfield.gryphline.com/",
+              "date": "November 2026, verified live 2027-01-01",
+              "rows": [
+                [
+                  "Japan",
+                  "71.95%",
+                  "Rank 1; +179.7% month over month shown"
+                ],
+                [
+                  "United States",
+                  "2.03%",
+                  "Tied rank 2; +47.29% shown"
+                ],
+                [
+                  "Germany",
+                  "2.03%",
+                  "Tied rank 2; +64.53% shown"
+                ],
+                [
+                  "Indonesia",
+                  "1.63%",
+                  "Rank 4; +6% shown"
+                ],
+                [
+                  "France",
+                  "1.55%",
+                  "Rank 5; +21.1% shown"
+                ],
+                [
+                  "Others",
+                  "20.81%",
+                  "All remaining countries combined"
+                ],
+                [
+                  "Total visits",
+                  "11.1M",
+                  "+93.51% month over month; bounce 58.64%"
+                ]
+              ]
+            },
+            {
+              "title": "Root domain traffic share (different scope)",
+              "metric": "Website traffic share (not search volume)",
+              "source_name": "SEMrush gryphline.com overview",
+              "source_url": "https://www.semrush.com/website/gryphline.com/overview/",
+              "date": "November 2026, updated 2026-12-11, verified live 2027-01-01",
+              "rows": [
+                [
+                  "Japan",
+                  "27.82% (3.53M)",
+                  "Rank 1 on the root domain"
+                ],
+                [
+                  "Indonesia",
+                  "14.94% (1.89M)",
+                  ""
+                ],
+                [
+                  "United States",
+                  "10.29% (1.3M)",
+                  ""
+                ],
+                [
+                  "France",
+                  "4.05% (513.47K)",
+                  ""
+                ],
+                [
+                  "Germany",
+                  "3.82% (484.08K)",
+                  ""
+                ],
+                [
+                  "Total visits",
+                  "12.68M",
+                  "Sep 4.99M, Oct 10.47M, Nov 12.68M; includes other Gryphline properties, do not average with the subdomain"
+                ]
+              ]
+            },
+            {
+              "title": "Keyword volumes — Japan database only",
+              "metric": "Keyword volume (Japan database)",
+              "source_name": "SEMrush gryphline.com overview",
+              "source_url": "https://www.semrush.com/website/gryphline.com/overview/",
+              "date": "November 2026, verified live 2027-01-01",
+              "rows": [
+                [
+                  "エンドフィールド",
+                  "110,000",
+                  "Japanese; CPC $2.92; position 2; 41.62% of traffic"
+                ],
+                [
+                  "アークナイツ エンドフィールド",
+                  "74,000",
+                  "Japanese; CPC $2.78; position 3; 28.0% of traffic"
+                ],
+                [
+                  "arknights endfield",
+                  "9,900",
+                  "English spelling searched in Japan; CPC $2.00; position 1; 2.91% of traffic. This is NOT a US or global volume"
+                ],
+                [
+                  "エンドフィールド 事前登録",
+                  "4,400",
+                  "Japanese pre-registration term; position 1"
+                ]
+              ]
+            },
+            {
+              "title": "Google Trends regional interest (cached secondary source)",
+              "metric": "Trends index 0-100 (relative, not volume)",
+              "source_name": "ActivePlayer Arknights: Endfield",
+              "source_url": "https://activeplayer.io/arknights-endfield/",
+              "date": "Cached update shown 2026-10-20, read 2027-01-01; direct Trends required sign-in",
+              "rows": [
+                [
+                  "South Korea",
+                  "100",
+                  "Highest relative intensity, not the most searches"
+                ],
+                [
+                  "Japan",
+                  "42",
+                  ""
+                ],
+                [
+                  "Taiwan",
+                  "39",
+                  ""
+                ],
+                [
+                  "Singapore",
+                  "31",
+                  ""
+                ],
+                [
+                  "China",
+                  "27",
+                  ""
+                ],
+                [
+                  "Hong Kong",
+                  "27",
+                  ""
+                ],
+                [
+                  "Malaysia",
+                  "23",
+                  ""
+                ],
+                [
+                  "Thailand",
+                  "22",
+                  "8th in the cached list"
+                ],
+                [
+                  "Philippines",
+                  "20",
+                  ""
+                ],
+                [
+                  "Russia",
+                  "17",
+                  ""
+                ]
+              ]
+            },
+            {
+              "title": "Mobile spend by country (proxy)",
+              "metric": "Spend share (proxy, not search)",
+              "source_name": "AppMagic via PocketGamer.biz",
+              "source_url": "https://www.pocketgamer.biz/asia-dominates-as-trkiye-breaks-into-mobiles-most-lucrative-new-games-in-2026/",
+              "date": "2026-01-01 to 2026-12-15, published 2026-12-21",
+              "rows": [
+                [
+                  "China",
+                  "33%",
+                  "Net player spending $78.3M total, Google Play + App Store only"
+                ],
+                [
+                  "Japan",
+                  "32%",
+                  ""
+                ],
+                [
+                  "United States",
+                  "11%",
+                  "Third; earlier gross basis (first 6 months, $126.7M) was Japan 41%, China 28%, US 9% — different period and basis, do not merge"
+                ]
+              ]
+            },
+            {
+              "title": "App and Steam signals (proxy)",
+              "metric": "Chart rank / language share (proxy, not search)",
+              "source_name": "AppRankTrends / Steamalytics",
+              "source_url": "https://appranktrends.com/app/android/com.gryphline.endfield.gp?country=ca",
+              "date": "Crawled about December 2026, read 2027-01-01",
+              "rows": [
+                [
+                  "UAE Google Play Top Free Games",
+                  "#36",
+                  "Only UAE signal found; no traffic share, no search volume, no Arabic localisation"
+                ],
+                [
+                  "Steam review language: English",
+                  "45%",
+                  "Russian 28%, Brazilian Portuguese 7%, Spanish 5%, French 3%, Traditional Chinese 3% (Steamalytics index)"
+                ],
+                [
+                  "Supported languages",
+                  "14",
+                  "Includes Thai and Indonesian; no Arabic (Steam data 2026-12-31)"
+                ]
+              ]
+            }
+          ],
+          "unavailable": [
+            "Google search volume by country for the main keyword (US, Japan, Thailand, UAE, global) from a current tool month: publicly unavailable without sign-in, checked 2027-01-01.",
+            "Thailand and UAE traffic share %: outside the public top-5, publicly unavailable.",
+            "Chinese, Thai and Arabic keyword volumes: publicly unavailable in sources checked; no Arabic localisation.",
+            "December 2026 SEMrush/SimilarWeb month: not yet published on 2027-01-01; November 2026 is the latest public month.",
+            "Direct Google Trends by country: sign-in wall on 2027-01-01; only the cached secondary index above."
+          ],
+          "sources": [
+            {
+              "name": "SimilarWeb endfield.gryphline.com (Nov 2026)",
+              "url": "https://www.similarweb.com/website/endfield.gryphline.com/"
+            },
+            {
+              "name": "SEMrush gryphline.com overview (Nov 2026)",
+              "url": "https://www.semrush.com/website/gryphline.com/overview/"
+            },
+            {
+              "name": "ActivePlayer Arknights: Endfield (cached Trends)",
+              "url": "https://activeplayer.io/arknights-endfield/"
+            },
+            {
+              "name": "PocketGamer.biz / AppMagic mobile spend (2026-12-21)",
+              "url": "https://www.pocketgamer.biz/asia-dominates-as-trkiye-breaks-into-mobiles-most-lucrative-new-games-in-2026/"
+            },
+            {
+              "name": "AppRankTrends Endfield (about Dec 2026)",
+              "url": "https://appranktrends.com/app/android/com.gryphline.endfield.gp?country=ca"
+            },
+            {
+              "name": "Steamalytics Endfield (index)",
+              "url": "https://steamalytics.com/app/4732690"
+            }
+          ]
         }
       }
     },

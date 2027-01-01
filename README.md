@@ -6,7 +6,12 @@ English + Arabic** at Khalil's request: EN / عربي toggle on every page, full
 Arabic translation (not a summary), RTL layout, choice remembered. SEO
 keywords/title tags/meta descriptions stay in English (that is how people
 search them) with Arabic explanations; numbers, dates, links, sources and
-verification statuses unchanged. Dictionary source: `data/i18n-ar.json`
+verification statuses unchanged. Stage 1 country-demand SEO (2027-01-01):
+Arknights: Endfield and Aniimo Section 6 carry country tables in
+`seo.country_demand` (traffic share vs Trends index vs keyword volume vs
+spend/app proxies kept separate, source + date per number, USA/Japan/
+Thailand/UAE verdict, unavailable explicit). SEMrush 9,900 is Japan-database
+scope (English spelling searched in Japan), not US/global. Dictionary source: `data/i18n-ar.json`
 (generated to `assets/i18n-ar.js` by the builder; coverage enforced by tests).
 Published for Khalil's live preview via GitHub Pages
 (https://khalil-ouassoul.github.io/pixeymode-docs/) — no Cloudflare. No affiliate/tracking links, no payout data on any
