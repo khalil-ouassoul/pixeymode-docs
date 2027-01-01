@@ -611,6 +611,8 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Country demand SEO: stage 5 (5 games)",
+         "Stage 5 country demand added to Section 6 of Raid: Shadow Legends, Rise of Kingdoms, Soul Land: Awakening World, STALZONE and Star Stable Online with open worldwide ranking, metric types kept separate, every number sourced and dated, unavailable stated. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: stage 4 (5 games)",
          "Stage 4 country demand added to Section 6 of Invokers: Titan Legacy, Merge Gardens, MU: Dark Epoch, NARAKA: BLADEPOINT and Neverness To Everness with open worldwide ranking, metric types kept separate, every number sourced and dated, unavailable stated. English with full Arabic via the EN/Arabic toggle."),
         ("2027-01-01", "Country demand SEO: stage 3 (5 games)",
