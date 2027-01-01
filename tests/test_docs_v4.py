@@ -437,8 +437,22 @@ class TestDocsV4(unittest.TestCase):
             self.assertEqual(tables, wrapped, (str(f), tables, wrapped))
         css = read("assets/style.css")
         for rule in [".table-wrap{overflow-x:auto;max-width:100%;min-width:0",
-                     "overflow-wrap:anywhere", "td.url{word-break:break-all;overflow-wrap:anywhere",
+                     "td.url{word-break:break-all;overflow-wrap:anywhere",
                      "min-width:0;max-width:100%"]:
+            self.assertIn(rule, css)
+        # Audit 2027-01-01 (2): tables were readable-width squeezed on
+        # mobile. Wide tables keep a readable minimum width and scroll
+        # inside their own .table-wrap; normal text wraps normally,
+        # anywhere-breaking only for URLs/hashes/code. Homepage table
+        # (#games-table) is exempt/unchanged.
+        for rule in [".table-wrap table{min-width:640px;font-size:15px",
+                     ".table-wrap table.kv{min-width:600px}",
+                     "#games-table{min-width:0}",
+                     "th,td{min-width:120px;padding:10px 12px;overflow-wrap:break-word;word-break:normal}",
+                     "table.kv th{width:190px;min-width:170px}",
+                     "table.kv td{min-width:330px}",
+                     "td.url{min-width:240px;overflow-wrap:anywhere;word-break:break-all}",
+                     "code,.hash,td a{overflow-wrap:anywhere}"]:
             self.assertIn(rule, css)
 
 if __name__ == "__main__":

@@ -702,7 +702,7 @@ h3{font-size:19px;margin:26px 0 8px}h4{margin:20px 0 6px}h5{margin:14px 0 4px}
 .filters input,.filters select{font:inherit;padding:8px 11px;border:1px solid #d9d9d2;border-radius:9px;margin-left:7px;background:#fff}
 .table-wrap{overflow-x:auto;max-width:100%;min-width:0;-webkit-overflow-scrolling:touch;border:1px solid #e6e6e1;border-radius:13px;margin:12px 0}
 table{border-collapse:collapse;width:100%;max-width:100%;font-size:14.5px}
-th,td{text-align:left;padding:10px 13px;border-bottom:1px solid #efefeb;vertical-align:top;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid #efefeb;vertical-align:top;overflow-wrap:break-word;word-break:normal}
 thead th{background:#f7f7f4;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#6b7078}
 tbody tr:hover{background:#fcfcfa}td.url{word-break:break-all;overflow-wrap:anywhere;min-width:180px}
 td a,th a,code,.hash{overflow-wrap:anywhere;word-break:break-word}
@@ -729,8 +729,15 @@ summary{cursor:pointer;font-weight:700;color:#8f0f1a}
 .sidebar.open{transform:none}.main{padding:64px 19px 60px}
 .menu-btn{display:block;position:fixed;top:12px;left:12px;z-index:50;font:inherit;font-weight:700;
 border:1px solid #d9d9d2;background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
-h1{font-size:31px}.cover>img{height:360px}table.kv th{width:128px}td.url{min-width:0}
-th,td{padding:9px 10px}.filters input,.filters select{max-width:100%;margin-left:0}
+h1{font-size:31px}.cover>img{height:360px}
+.table-wrap table{min-width:640px;font-size:15px;line-height:1.5}
+.table-wrap table.kv{min-width:600px}
+#games-table{min-width:0}
+th,td{min-width:120px;padding:10px 12px;overflow-wrap:break-word;word-break:normal}
+table.kv th{width:190px;min-width:170px}table.kv td{min-width:330px}
+td.url{min-width:240px;overflow-wrap:anywhere;word-break:break-all}
+code,.hash,td a{overflow-wrap:anywhere}
+.filters input,.filters select{max-width:100%;margin-left:0}
 .cover-text{padding:18px}.logo-slot{max-width:100%}.stat{flex-basis:130px}}
 
 .seo-research{margin-top:30px;border-top:2px solid #f3d7da;padding-top:8px}
