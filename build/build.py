@@ -143,11 +143,14 @@ def page(title, prefix, body, active=None, toc=""):
 <title>{esc(title)} · Pixeymode Local Documentation</title>
 <meta name="description" content="Pixeymode local documentation: verified identity, official links, news, guides, image formats and SEO for each game on one page.">
 <link rel="icon" href="{prefix}assets/images/favicon.webp">
-<link rel="stylesheet" href="{prefix}assets/style.css"></head>
+<link rel="stylesheet" href="{prefix}assets/style.css">
+<script>try{{var _l=localStorage.getItem('pixeymode-docs-lang');if(_l==='ar'){{document.documentElement.lang='ar';document.documentElement.dir='rtl';}}}}catch(e){{}}</script></head>
 <body>
 <button class="menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">☰ Menu</button>
 <div class="layout">{sidebar(prefix, active)}
 <main class="main">{body}</main>{toc}</div>
+<script src="{prefix}assets/i18n-ar.js"></script>
+<script src="{prefix}assets/i18n.js"></script>
 <script src="{prefix}assets/app.js"></script>
 </body></html>"""
 
@@ -545,6 +548,8 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Full bilingual English + Arabic documentation",
+         "At Khalil's request the whole documentation is now bilingual: an EN / Arabic toggle on every page, full Arabic translation (not a summary) with right-to-left layout, choice remembered between visits. SEO keywords, title tags and meta descriptions stay in English because that is how people search them; their explanations are translated. Numbers, dates, links, sources and verification statuses are unchanged."),
         ("2027-01-01", "Endfield deep SEO research integrated + Arabic translation", "At Khalil's request, the full SEMrush/Ahrefs/SimilarWeb-style SEO research for Arknights: Endfield now lives in Section 6 of its documentation page: verdict, public metrics with sources/dates (SEMrush volume 9,900 and Japanese volumes, SimilarWeb 11.1M visits Nov 2026, parent-domain scope kept separate), all 16 keyword clusters with 77 long-tail keywords, intent and labelled difficulty inference, competitors, official-site can/cannot, audience, opportunities, hub structure, the 22-article 30-day plan, honest affiliate intent and unverified/conflicts. No volumes invented. A Moroccan Darija translation in Arabic script (RTL block, keywords kept in English) is on the same page. Other 31 games unchanged; completeness stays 12/13."),
         ("2027-01-01", "Endfield logo + cover in page header", "At Khalil's request, the Arknights: Endfield page now shows the game logo in the header slot and the game key visual as its cover strip, with the same logo+cover slots ready in the template for every game. Both files are local documentation identification assets only (logo: IGDB press-kit image; cover: PlayStation official image CDN, cropped to 1920x720 WebP), sources/dates recorded on the page. Neither is an authorized press-kit asset, so the authorized-logo check stays pending (12/13) and both must be replaced/authorized before any public/commercial launch."),
         ("2027-01-01", "Endfield audit checklist applied", "Date/version conflicts resolved from official sources (global debut 22 Jan 2026; Steam 14 Oct 2026 Steam-only; Version 2.0 [The Pallid's End] 7 Jan 2027, approaching 1st anniversary, exact date not asserted; current/upcoming banner windows verified). Discord closed: official invite verified, 7/7 links, 12/13 checks. Logo still pending authorized asset (no press/media kit found). Drafts now separate verified claims (exact source + date) from still-unverified claims; rewards/redeem code/pity/lore remain flagged. Record hash and Last checked regenerated; spevil-v3 preview editorial note synced."),
@@ -651,6 +656,26 @@ padding:22px 26px;margin:28px 0;font-size:17px;line-height:1.9}
 .arabic-block h3{color:#8f0f1a}.arabic-block table{font-size:15px}
 .arabic-block th,.arabic-block td{text-align:right}
 .arabic-block code{direction:ltr;unicode-bidi:embed}
+
+.lang-toggle{position:fixed;top:12px;inset-inline-end:14px;z-index:60;display:flex;background:#fff;
+border:1px solid #d9d9d2;border-radius:999px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.10)}
+.lang-toggle button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;padding:8px 16px;cursor:pointer;color:#5b6068}
+.lang-toggle button.active{background:#b3121f;color:#fff}
+.main{padding-top:66px}.toc{padding-top:72px}
+[dir=rtl] body{font-family:'Segoe UI',Tahoma,-apple-system,Roboto,Arial,sans-serif}
+[dir=rtl] .sidebar{border-right:0;border-left:1px solid #e6e6e1}
+[dir=rtl] th,[dir=rtl] td{text-align:right}
+[dir=rtl] .toc a{border-left:0;border-right:2px solid #e6e6e1}
+[dir=rtl] .toc a:hover{border-color:#d21f2c}
+[dir=rtl] h2 .num{margin-right:0;margin-left:8px}
+[dir=rtl] .filters input,[dir=rtl] .filters select{margin-left:0;margin-right:7px}
+[dir=rtl] code{direction:ltr;unicode-bidi:embed}
+[dir=rtl] td.url{direction:ltr;text-align:left}
+[dir=rtl] .hash{direction:ltr;unicode-bidi:embed}
+@media(max-width:820px){[dir=rtl] .menu-btn{left:auto;right:12px}
+[dir=rtl] .sidebar{inset:0 0 0 auto;transform:translateX(105%)}
+[dir=rtl] .sidebar.open{transform:none}}
+@media print{.lang-toggle{display:none!important}}
 @media print{.sidebar,.toc,.menu-btn,.filters,.copy{display:none!important}
 .layout{grid-template-columns:1fr}.main{padding:0}details{border:0}details>*{display:block}
 a{color:#24272b}section{break-inside:avoid}}
@@ -662,7 +687,7 @@ var search=document.getElementById('game-search');
 var links=[].slice.call(document.querySelectorAll('.game-link'));
 var none=document.getElementById('no-results');
 function filterGames(q){q=(q||'').trim().toLowerCase();var shown=0;
- links.forEach(function(a){var hit=!q||a.dataset.search.indexOf(q)>-1;
+ links.forEach(function(a){var hit=!q||(a.dataset.search+' '+a.textContent.toLowerCase()).indexOf(q)>-1;
   a.style.display=hit?'':'none';if(hit)shown++;});
  if(none)none.hidden=shown>0;}
 if(search)search.addEventListener('input',function(){filterGames(search.value);});
@@ -675,7 +700,7 @@ if(btn&&sb)btn.addEventListener('click',function(){
  var open=sb.classList.toggle('open');btn.setAttribute('aria-expanded',open);});
 document.querySelectorAll('[data-copy]').forEach(function(b){
  b.addEventListener('click',function(){
-  var done=function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy';},1600);};
+  var done=function(){b.textContent=window.pixeyT?pixeyT('Copied ✓'):'Copied ✓';setTimeout(function(){b.textContent=window.pixeyT?pixeyT('Copy'):'Copy';},1600);};
   if(navigator.clipboard&&navigator.clipboard.writeText)
     navigator.clipboard.writeText(b.dataset.copy).then(done,done);else done();});});
 var ts=document.getElementById('table-search'),sf=document.getElementById('status-filter');
@@ -684,10 +709,78 @@ var count=document.getElementById('row-count');
 function filterTable(){var q=ts?ts.value.trim().toLowerCase():'',s=sf?sf.value:'',shown=0;
  rows.forEach(function(r){var hit=(!q||r.textContent.toLowerCase().indexOf(q)>-1)&&(!s||r.dataset.status===s);
   r.style.display=hit?'':'none';if(hit)shown++;});
- if(count)count.textContent=shown+' of '+rows.length+' games shown';}
+ if(count)count.textContent=window.pixeyT?pixeyT(shown+' of '+rows.length+' games shown'):(shown+' of '+rows.length+' games shown');}
 if(ts)ts.addEventListener('input',filterTable);
 if(sf)sf.addEventListener('change',filterTable);
 filterTable();
+document.addEventListener('pixey-lang',filterTable);
+})();
+"""
+
+
+I18N_JS = r"""
+(function(){
+var RAW=window.PIXEY_I18N_AR||{}, TITLES=window.PIXEY_TITLES||[], DICT={};
+Object.keys(RAW).forEach(function(k){DICT[k.replace(/\s+/g,' ')]=RAW[k];});
+var lang='en';
+try{lang=localStorage.getItem('pixeymode-docs-lang')==='ar'?'ar':'en';}catch(e){}
+function normalize(s){for(var i=0;i<TITLES.length;i++){if(s.indexOf(TITLES[i])>-1)s=s.split(TITLES[i]).join('{TITLE}');}return s;}
+function denormalize(s,orig){for(var i=0;i<TITLES.length;i++){if(orig.indexOf(TITLES[i])>-1)s=s.split('{TITLE}').join(TITLES[i]);}return s;}
+function translate(s){
+ if(lang!=='ar')return s;
+ var t=s.trim().replace(/\s+/g,' '); if(!t)return s;
+ var hit=DICT[t];
+ if(hit===undefined){var n=normalize(t); if(DICT[n]!==undefined)hit=denormalize(DICT[n],t);}
+ if(hit===undefined){
+   var m=t.match(/^(\d+) of (\d+) games shown$/);
+   if(m&&DICT['{n} of {total} games shown'])hit=DICT['{n} of {total} games shown'].replace('{n}',m[1]).replace('{total}',m[2]);
+ }
+ if(hit===undefined)return s;
+ var lead=s.match(/^\s*/)[0], tail=s.match(/\s*$/)[0];
+ return lead+hit+tail;
+}
+window.pixeyT=function(s){return translate(s);};
+var origText=new Map(), origAttr=new Map();
+function collect(){
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+   var p=n.parentNode; if(!p)return NodeFilter.FILTER_REJECT;
+   var tag=p.nodeName; if(tag==='SCRIPT'||tag==='STYLE'||tag==='CODE')return NodeFilter.FILTER_REJECT;
+   return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+ var nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){if(!origText.has(n))origText.set(n,n.nodeValue);});
+ document.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(function(el){
+   ['placeholder','title','aria-label','alt'].forEach(function(a){
+     if(el.hasAttribute(a)&&!origAttr.has(el+'|'+a))origAttr.set(el+'|'+a,el.getAttribute(a));});});
+}
+function apply(){
+ document.documentElement.lang=lang==='ar'?'ar':'en';
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ origText.forEach(function(orig,node){node.nodeValue=translate(orig);});
+ document.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(function(el){
+   ['placeholder','title','aria-label','alt'].forEach(function(a){
+     var k=el.dataset['orig_'+a.replace('-','_')];
+     if(k!==undefined)el.setAttribute(a,translate(k));});});
+ document.querySelectorAll('.lang-toggle button').forEach(function(b){
+   b.classList.toggle('active',b.dataset.lang===lang);
+   b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
+ document.dispatchEvent(new Event('pixey-lang'));
+}
+function storeAttrs(){
+ document.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(function(el){
+   ['placeholder','title','aria-label','alt'].forEach(function(a){
+     if(el.hasAttribute(a))el.dataset['orig_'+a.replace('-','_')]=el.getAttribute(a);});});
+}
+var bar=document.createElement('div');bar.className='lang-toggle';bar.setAttribute('role','group');
+bar.setAttribute('aria-label','Language / اللغة');
+bar.innerHTML='<button type="button" data-lang="en">EN</button><button type="button" data-lang="ar" lang="ar">عربي</button>';
+document.body.appendChild(bar);
+bar.addEventListener('click',function(e){
+ var b=e.target.closest('button'); if(!b)return;
+ lang=b.dataset.lang;
+ try{localStorage.setItem('pixeymode-docs-lang',lang);}catch(err){}
+ apply();
+});
+collect();storeAttrs();apply();
 })();
 """
 
@@ -706,6 +799,16 @@ def main():
     shutil.copyfile(V3 / "docs/image-format-spec.md", ROOT / "docs/image-format-spec.md")
     (ROOT / "assets/style.css").write_text(" ".join(CSS.split()) + "\n", encoding="utf-8")  # one line
     (ROOT / "assets/app.js").write_text(JS, encoding="utf-8")
+    (ROOT / "assets/i18n.js").write_text(I18N_JS, encoding="utf-8")
+    i18n_ar = {}
+    i18n_path = ROOT / "data/i18n-ar.json"
+    if i18n_path.exists():
+        i18n_ar = load(i18n_path)
+    titles = sorted((g["title"] for g in GAMES), key=len, reverse=True)
+    (ROOT / "assets/i18n-ar.js").write_text(
+        "window.PIXEY_TITLES=" + json.dumps(titles, ensure_ascii=False) + ";\n"
+        "window.PIXEY_I18N_AR=" + json.dumps(i18n_ar, ensure_ascii=False, sort_keys=True) + ";\n",
+        encoding="utf-8")
     (ROOT / "index.html").write_text(overview(), encoding="utf-8")
     (ROOT / "verification-log.html").write_text(verification_log(), encoding="utf-8")
     (ROOT / "image-formats.html").write_text(image_formats_page(), encoding="utf-8")

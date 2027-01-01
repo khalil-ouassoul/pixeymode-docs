@@ -157,5 +157,71 @@ class TestDocsV4(unittest.TestCase):
         other = read("games/genshin-impact.html")
         self.assertNotIn("Deep SEO research", other)
 
+    def test_bilingual_toggle_and_dictionary_coverage(self):
+        import collections
+        from html.parser import HTMLParser
+        i18n = json.loads((ROOT / "data/i18n-ar.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(i18n), 900)
+        titles = sorted((g["title"] for g in GAMES), key=len, reverse=True)
+        seo_keep = set()
+        for g in GAMES:
+            seo = g["seo"]
+            for k in ("primary_keyword", "title_tag", "meta_description", "url_slug", "schema_type"):
+                if isinstance(seo.get(k), str): seo_keep.add(seo[k].strip())
+            seo_keep.update(x.strip() for x in seo.get("internal_links", []))
+            seo_keep.update(k["keyword"].strip() for k in seo.get("secondary_keywords", []))
+        class P(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.items = []; self.skip = 0; self.code = 0
+            def handle_starttag(self, t, a):
+                if t in ("script", "style"): self.skip += 1
+                if t == "code": self.code += 1
+                for k, v in a:
+                    if k in ("placeholder", "title", "aria-label", "alt") and v and v.strip():
+                        self.items.append(v.strip())
+            def handle_endtag(self, t):
+                if t in ("script", "style") and self.skip: self.skip -= 1
+                if t == "code" and self.code: self.code -= 1
+            def handle_data(self, d):
+                if not self.skip and not self.code and d.strip():
+                    self.items.append(d.strip())
+        missing = collections.Counter()
+        pages = list(ROOT.glob("*.html")) + list((ROOT / "games").glob("*.html"))
+        self.assertEqual(len(pages), 37)
+        for f in pages:
+            text = f.read_text(encoding="utf-8")
+            self.assertIn("assets/i18n.js", text, str(f))
+            self.assertIn("assets/i18n-ar.js", text, str(f))
+            self.assertIn("pixeymode-docs-lang", text, str(f))
+            parser = P(); parser.feed(text)
+            for item in parser.items:
+                if item in seo_keep or item in titles or item.startswith("http"):
+                    continue
+                if not re.search(r"[A-Za-z]{2,}", item):
+                    continue
+                norm = item
+                for t in titles:
+                    norm = norm.replace(t, "{TITLE}")
+                if not re.search(r"[A-Za-z]{2,}", norm.replace("{TITLE}", "")):
+                    continue
+                if norm not in i18n:
+                    missing[norm] += 1
+        self.assertEqual(dict(missing), {}, f"untranslated strings: {list(missing)[:10]}")
+        # every translation that should be Arabic contains Arabic script
+        # (except strings already Arabic in source, which map to themselves)
+        for en, ar in i18n.items():
+            if re.search(r"[A-Za-z]{4,}", en) and not re.search(r"[\u0600-\u06FF]", en):
+                # proper nouns / brand tokens stay in Latin script
+                words = [w for w in re.split(r"[^A-Za-z]+", en) if w]
+                if ar == en and len(en) <= 45 and en.count(' ') <= 2:  # proper noun / technical token
+                    continue
+                self.assertRegex(ar, r"[\u0600-\u06FF]", en[:80])
+        for js in ("assets/i18n.js", "assets/i18n-ar.js"):
+            r = subprocess.run(["node", "--check", str(ROOT / js)], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, (js, r.stderr))
+        css = read("assets/style.css")
+        self.assertIn("[dir=rtl]", css)
+        self.assertIn(".lang-toggle", css)
+
 if __name__ == "__main__":
     unittest.main()

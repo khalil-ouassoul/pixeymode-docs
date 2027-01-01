@@ -1,8 +1,15 @@
 # Pixeymode Local Documentation V4
 
 Clear, ergonomic, local-first documentation for every game — **always up to date,
-one page per game, everything visible by scrolling**. English, LTR, with one labelled Moroccan Darija (Arabic script, RTL) translation block in the Endfield SEO section at Khalil's request.
-**Local only — not deployed.** No affiliate/tracking links, no payout data on any
+one page per game, everything visible by scrolling**. **Fully bilingual
+English + Arabic** at Khalil's request: EN / عربي toggle on every page, full
+Arabic translation (not a summary), RTL layout, choice remembered. SEO
+keywords/title tags/meta descriptions stay in English (that is how people
+search them) with Arabic explanations; numbers, dates, links, sources and
+verification statuses unchanged. Dictionary source: `data/i18n-ar.json`
+(generated to `assets/i18n-ar.js` by the builder; coverage enforced by tests).
+Published for Khalil's live preview via GitHub Pages
+(https://khalil-ouassoul.github.io/pixeymode-docs/) — no Cloudflare. No affiliate/tracking links, no payout data on any
 page, Pixeymode main site untouched, docs hub v1–v3 preserved beside this version.
 
 ## Why V4 exists
