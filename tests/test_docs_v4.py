@@ -154,13 +154,10 @@ class TestDocsV4(unittest.TestCase):
         page = read("games/arknights-endfield.html")
         for text in ["Deep SEO research", "9,900", "110,000", "11.1M", "93.51%",
                      "not publicly verified", "inference, not a tool score",
-                     "warfarin vs namtch", "aic live-run", "22-article",
-                     'dir="rtl"', 'lang="ar"', "الترجمة بالدارجة المغربية",
-                     "كل المجموعات ديال الكلمات المفتاحية", "12/13 checks"]:
+                     "warfarin vs namtch", "aic live-run", "22-article", "12/13 checks"]:
             self.assertIn(text, page, text)
         for c in r["clusters"]:
             self.assertIn(c["cluster"], page)
-            self.assertIn(c["cluster_ar"], page)
             for kw in c["long_tail_keywords"]:
                 self.assertIn(kw, page, kw)
         # other games do not carry the research block
@@ -179,13 +176,10 @@ class TestDocsV4(unittest.TestCase):
         for text in ["Deep SEO research", "16 Sep 2026", "23 Sep 2026", "Season 2",
                      "20 Jan 2027", "21 Jan 2027", "Pawprint Studio", "free-to-play",
                      "not publicly verified", "inference, not a tool score",
-                     "helion or lunara", "aniimo codes january 2027", "24-article",
-                     'dir="rtl"', 'lang="ar"', "الترجمة بالدارجة المغربية",
-                     "كل المجموعات ديال الكلمات المفتاحية", "To verify"]:
+                     "helion or lunara", "aniimo codes january 2027", "24-article", "To verify"]:
             self.assertIn(text, page, text)
         for c in r["clusters"]:
             self.assertIn(c["cluster"], page)
-            self.assertIn(c["cluster_ar"], page)
             for kw in c["long_tail_keywords"]:
                 self.assertIn(kw, page, kw)
         # Identity/links verified separately from official sources 2027-01-01
@@ -265,8 +259,8 @@ class TestDocsV4(unittest.TestCase):
         # Arabic (exceptions: SEO keywords, game/proper names, URLs, numbers).
         # Arabic-script body text must live inside a data-lang-only="ar"
         # subtree, which i18n.js hides in English mode; English drafts that
-        # have an Arabic counterpart and the English SEO research block must
-        # be data-lang-only="en", hidden in Arabic mode.
+        # have an Arabic counterpart must be data-lang-only="en".
+        # Deep SEO research is shared: EN text, i18n-translated in Arabic mode.
         from html.parser import HTMLParser
         class P(HTMLParser):
             def __init__(self):
@@ -299,9 +293,12 @@ class TestDocsV4(unittest.TestCase):
                 self.assertIn('data-lang-only="en"', attrs, a["slug"])
         for slug in ("aniimo", "arknights-endfield"):
             page = read(f"games/{slug}.html")
-            self.assertIn('<div data-lang-only="en" lang="en">', page, slug)
-            self.assertIn('data-lang-only="ar"', page, slug)
-            self.assertRegex(page, r'class="arabic-block"[^>]*data-lang-only="ar"', slug)
+            # Darija SEO block removed 2027-01-01: deep SEO shows in both
+            # modes, translated by the i18n dictionary in Arabic mode.
+            self.assertNotIn("seo-arabic", page, slug)
+            self.assertNotIn("SEO بالدارجة", page, slug)
+            self.assertIn('id="seo-deep-research"', page, slug)
+            self.assertNotIn('href="#seo-deep-research" data-lang-only', page, slug)
         i18n_js = read("assets/i18n.js")
         self.assertIn("[data-lang-only]", i18n_js)
         self.assertIn("el.hidden=el.dataset.langOnly!==lang", i18n_js)

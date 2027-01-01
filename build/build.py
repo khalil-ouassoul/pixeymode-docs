@@ -260,19 +260,9 @@ def seo_research_html(seo):
     sources = "".join(
         f"<li><a href='{esc(x['url'])}' rel='noopener'>{esc(x['name'])}</a></li>" for x in r["sources"])
     off = r["official_site"]
-    ar = r["arabic_translation"]
-    ar_metrics = "".join(f"<li>{esc(x)}</li>" for x in ar["metrics"])
-    ar_comp = "".join(f"<li>{esc(x)}</li>" for x in ar["competitors"])
-    ar_opp = "".join(f"<li>{esc(x)}</li>" for x in ar["opportunities"])
-    ar_unv = "".join(f"<li>{esc(x)}</li>" for x in ar["unverified"])
-    ar_cluster_rows = "".join(
-        f"<tr><td><strong>{esc(c['cluster_ar'])}</strong><div class='muted small' dir='ltr'>{esc(c['cluster'])}</div></td>"
-        f"<td>{esc(c['intent_ar'])}</td>"
-        f"<td dir='ltr' style='text-align:left'>{'<br>'.join('<code>'+esc(k)+'</code>' for k in c['long_tail_keywords'])}</td></tr>"
-        for c in r["clusters"])
     return f"""
 <div class="seo-research" id="seo-deep-research">
-<div data-lang-only="en" lang="en">
+<div lang="en">
 <h3>Deep SEO research — SEMrush / Ahrefs / SimilarWeb style · {esc(r['researched_on'])}</h3>
 <p class="muted">{esc(r['method'])}</p>
 <div class="verified-claims"><strong>Verdict</strong><p style="margin:6px 0 0">{esc(r['verdict'])}</p></div>
@@ -302,31 +292,7 @@ def seo_research_html(seo):
 <details id="seo-conflicts"><summary>Not verified / conflicts</summary>
 <div class="claims"><strong>Read before publishing</strong><ul>{conflicts}</ul></div></details>
 <h4>Research sources</h4><ul class="plain">{sources}</ul></div>
-<div class="arabic-block" id="seo-arabic" dir="rtl" lang="ar" data-lang-only="ar">
-<h3>{esc(ar['title'])}</h3>
-<p>{esc(ar['intro'])}</p>
-<h4>{esc(ar['verdict_title'])}</h4><p>{esc(ar['verdict'])}</p>
-<h4>{esc(ar['metrics_title'])}</h4><ul>{ar_metrics}</ul>
-<h4>{esc(ar['clusters_title'])}</h4><p>{esc(ar['clusters_note'])}</p>
-<div class="table-wrap"><table><thead><tr><th>المجموعة</th><th>نية البحث</th>
-<th>الكلمات المفتاحية بالإنجليزية</th></tr></thead><tbody>{ar_cluster_rows}</tbody></table></div>
-<h4>{esc(ar['competitors_title'])}</h4><ul>{ar_comp}</ul>
-<h4>{esc(ar['official_title'])}</h4><p>{esc(ar['official'])}</p>
-<h4>{esc(ar['opportunities_title'])}</h4><ul>{ar_opp}</ul>
-<h4>{esc(ar['plan_title'])}</h4><p>{esc(ar['plan_note'])}</p>
-<h4>{esc(ar['affiliate_title'])}</h4><p>{esc(ar['affiliate'])}</p>
-<h4>{esc(ar['unverified_title'])}</h4><ul>{ar_unv}</ul>
-<h4>جدول الأرقام العمومية بالمصادر</h4>
-<div class="table-wrap"><table><thead><tr><th>المقياس</th><th>القيمة</th><th>المصدر</th></tr></thead>
-<tbody>{metrics}</tbody></table></div>
-<h4>جدول خطة المحتوى الكامل</h4>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>تاريخ النشر</th><th>المقال (الكلمة المستهدفة في العنوان)</th>
-<th>نية البحث</th><th>الصيغة</th><th>الروابط الداخلية</th></tr></thead><tbody>{plan_rows}</tbody></table></div>
-<h4>أسئلة القراء</h4><ul>{paa}</ul>
-<h4>الجمهور والقنوات</h4><ul>{audience}</ul>
-<h4>هيكلة الروابط الداخلية</h4><p><code>{esc(r['hub_structure'])}</code></p>
-<h4>مصادر البحث</h4><ul class="plain">{sources}</ul>
-</div></div>"""
+</div>"""
 
 # ---------- game page ----------
 def game_page(g):
@@ -511,8 +477,7 @@ beginner guide, image formats, SEO and verification. Scroll, or jump with “On 
                  ("seo", "6 · SEO"), ("verification", "7 · Verification & sources"),
                  ("editorial-status", "8 · Editorial status")]
     if seo.get("deep_research"):
-        toc_items.insert(6, ("seo-deep-research", "6b · Deep SEO research", "en"))
-        toc_items.insert(7, ("seo-arabic", "6c · SEO بالدارجة", "ar"))
+        toc_items.insert(6, ("seo-deep-research", "6b · Deep SEO research"))
     toc = '<nav class="toc" aria-label="On this page"><h2>On this page</h2>' + "".join(
         f'<a href="#{i}"' + (f' data-lang-only="{it[2]}"' if len(it) > 2 else '') + f'>{esc(it[1])}</a>'
         for it in toc_items for i in [it[0]]) + \
