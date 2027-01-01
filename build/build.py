@@ -38,7 +38,9 @@ def validate():
         assert len(g["official_links"]) == 7
         for l in g["official_links"]:
             if l["status"] == "verified":
-                assert l["url"] and l["http_status"] and l["checked_on"], (g["slug"], l)
+                assert l["url"] and l["http_status"] == 200 and l["checked_on"], (g["slug"], l)
+            elif l["status"] == "url_verified_load_unverified":
+                assert l["url"] and l["checked_on"] and l["http_status"] != 200, (g["slug"], l)
             else:
                 assert not l["url"], (g["slug"], l)  # unverified carries no URL
         assert g["seo"]["primary_keyword"] and len(g["seo"]["secondary_keywords"]) == 8
@@ -267,7 +269,7 @@ def seo_research_html(seo):
 <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th><th>Source</th></tr></thead>
 <tbody>{metrics}</tbody></table></div>
 <details open id="seo-clusters"><summary>All keyword clusters found ({len(r['clusters'])} clusters · {total_kw} long-tail keywords)</summary>
-<p class="muted">Every cluster from the research is listed here, not only the primary keyword. Difficulty is inference from SERP occupants and freshness, never a tool score. Volume for every cluster except the SEMrush primary keyword: not publicly verified.</p>
+<p class="muted">Every cluster from the research is listed here, not only the primary keyword. Difficulty is inference from SERP occupants and freshness, never a tool score. Volume for every cluster: not publicly verified unless a sourced metric is shown in the metrics table above.</p>
 <div class="table-wrap"><table><thead><tr><th>Cluster</th><th>Long-tail keywords</th><th>Intent</th>
 <th>Difficulty (inference)</th><th>Content to create</th></tr></thead><tbody>{cluster_rows}</tbody></table></div>
 <h4>Questions readers ask (PAA-style, observed in ranking FAQs)</h4><ul>{paa}</ul></details>
@@ -321,6 +323,9 @@ def game_page(g):
         if l["status"] == "verified":
             url = f'<a href="{esc(l["url"])}" rel="noopener">{esc(l["url"])}</a>'
             st = pill(f"✓ Verified · HTTP {l['http_status']}", "green")
+        elif l["status"] == "url_verified_load_unverified":
+            url = f'<a href="{esc(l["url"])}" rel="noopener">{esc(l["url"])}</a>'
+            st = pill(f"URL verified · load unverified (HTTP {l['http_status']})", "amber")
         else:
             url = '<span class="muted">URL withheld until verified</span>'
             st = pill("Not verified yet", "amber" if l.get("checked_on") else "grey")
@@ -433,11 +438,11 @@ beginner guide, image formats, SEO and verification. Scroll, or jump with “On 
 <tbody>{''.join(link_rows)}</tbody></table></div></section>
 
 <section id="news"><h2><span class="num">3</span> News</h2>
-{editorial_list('news_updates', 'No news entries recorded yet.')}
+{editorial_list('news_updates', 'No news entries recorded yet.') if g['editorial'].get('news_updates') or not news else ''}
 {news_html}</section>
 
 <section id="beginner-guide"><h2><span class="num">4</span> Beginner guide</h2>
-{editorial_list('beginner_guides', 'No beginner guide recorded yet.')}
+{editorial_list('beginner_guides', 'No beginner guide recorded yet.') if g['editorial'].get('beginner_guides') or not guides else ''}
 {guide_html}</section>
 
 <section id="image-formats"><h2><span class="num">5</span> Image formats</h2>
@@ -566,6 +571,9 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-01", "Aniimo guides restored + verification completed", "Repair: beginner/platform guides (EN + Arabic drafts, de4c33f) restored after covers overwrite (653088e) and merged with original Pixeymode covers. Aniimo verified from official sources: Pawprint Studio developer+publisher, live free-to-play (16 Sep 2026 PC/PS5/Xbox/Steam/Epic, 23 Sep 2026 mobile), 6/7 official links HTTP 200 verified, X URL official-linked but load 403 (not counted verified), Discord preview loaded. Separate Chinese client and press-kit/logo pack not found/unverified; original cover kept, logo slot pending authorized asset."),
+        ("2027-01-01", "Aniimo deep SEO research integrated + Arabic translation",
+         "The full SEMrush/Ahrefs/SimilarWeb-style SEO research for Aniimo now lives in Section 6 of its documentation page, with the status correction that Aniimo is live in Season 2 (launched 16 Sep 2026 PC/PS5/Xbox, 23 Sep 2026 mobile, free-to-play, Pawprint Studio; Season 2 Part I ends 20 Jan 2027, next update 21 Jan 2027): all 17 keyword clusters with 86 long-tail keywords, intent and labelled difficulty inference, public metrics with sources/dates or not-publicly-verified, competitors, official-site can/cannot, audience, opportunities, hub structure, the 24-article 30-day plan, honest affiliate intent and unverified/conflicts. No volumes invented. A complete Moroccan Darija translation in Arabic script (RTL block, keywords kept in English) is on the same page. Identity, platforms and official links remain To verify; this research does not complete those checks."),
         ("2027-01-01", "Aniimo original covers integrated",
          "Aniimo now has its own original Pixeymode image pack: 3 generated masters (hub, beginner guide, news) declined in 17 formats each (51 images), with the hub game-hero as the page cover and selected beginner-guide/news covers under assets/images/aniimo/. These are original Pixeymode editorial illustrations — not official artwork, logos or screenshots — so no authorization is pending for the cover; the official Aniimo logo slot stays pending an authorized asset. Alt-text guidance and honest labelling are recorded in the pack README and Section 8 visual briefs."),
         ("2027-01-01", "Full bilingual English + Arabic documentation",

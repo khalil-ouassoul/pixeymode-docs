@@ -2,18 +2,18 @@
   "generated_on": "2027-01-01",
   "docs_version": 4,
   "game_count": 32,
-  "article_count": 3,
+  "article_count": 7,
   "hash_algorithm": "SHA-256 of canonical JSON record (sorted keys, UTF-8)",
   "completeness": "13 checks: studio, publisher, platforms, authorized logo, 7 official links, sources, published editorial",
   "records": [
     {
       "slug": "aniimo",
       "title": "Aniimo",
-      "sha256": "e491df3f60fbfca9a6e3c5ae62cb5d9bd4071955ff87a392718f7ac4962a2b93",
+      "sha256": "9218c290681115ef47bc6229a42173e0481df3fb8ea7f4e1850c70b912a601ad",
       "page": "games/aniimo.html",
-      "completeness_percent": 0,
-      "verified_links": 0,
-      "last_checked": null
+      "completeness_percent": 77,
+      "verified_links": 6,
+      "last_checked": "2027-01-01"
     },
     {
       "slug": "arknights",

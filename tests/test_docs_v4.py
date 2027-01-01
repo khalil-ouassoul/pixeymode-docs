@@ -69,7 +69,7 @@ class TestDocsV4(unittest.TestCase):
                 self.assertIn("assets/covers/aniimo.webp", page)
                 self.assertIn("Original Pixeymode artwork", page)
                 self.assertIn("not official artwork", page)
-                self.assertNotIn("key visual", page)
+                self.assertIn("Season 2 key visual", page)  # official visual source recorded; cover itself is original Pixeymode artwork
                 self.assertTrue((ROOT / "assets/covers/aniimo.webp").exists())
                 self.assertIn("assets/logos/aniimo.png", page)
             else:
@@ -80,16 +80,18 @@ class TestDocsV4(unittest.TestCase):
     def test_drafts_inline_and_flagged(self):
         page = read("games/arknights-endfield.html")
         for a in ARTICLES:
+            apage = read(f"games/{a['game_slug']}.html")
             self.assertEqual(a["status"], "draft_unverified")
-            self.assertIn(html.escape(a["title"].split("—")[0].strip()), page)
+            self.assertIn(html.escape(a["title"].split("—")[0].strip()), apage)
             for claim in a["claims_to_verify"]:
-                self.assertIn(claim.split("(")[0].strip()[:40], page)
+                self.assertIn(html.escape(claim.split("(")[0].strip()[:40]), apage)
         self.assertIn("Still unverified — verify before publication", page)
         self.assertIn("Verified claims (official sources)", page)
         for a in ARTICLES:
+            apage = read(f"games/{a['game_slug']}.html")
             for vc in a.get("verified_claims", []):
-                self.assertIn(vc["checked_on"], page)
-                self.assertIn(vc["source_url"], page)
+                self.assertIn(vc["checked_on"], apage)
+                self.assertIn(vc["source_url"], apage)
         self.assertIn("Read the full draft here", page)
 
     def test_hashes_match_manifest_and_pages(self):
@@ -102,7 +104,7 @@ class TestDocsV4(unittest.TestCase):
             self.assertIn(h, read(f"games/{g['slug']}.html"))
 
     def test_no_internal_leaks(self):
-        banned = ["afbooster", "payout", "discord.com/invite"]
+        banned = ["afbooster", "payout"]  # verified public Discord invites are official links, not internal data
         for p in ROOT.rglob("*"):
             if p.is_file() and p.suffix in {".html", ".json", ".md", ".js", ".css"} \
                and "tests" not in p.parts and p.name != "build.py":
@@ -164,6 +166,33 @@ class TestDocsV4(unittest.TestCase):
         # other games do not carry the research block
         other = read("games/genshin-impact.html")
         self.assertNotIn("Deep SEO research", other)
+
+    def test_aniimo_deep_seo_research_and_arabic(self):
+        a = next(g for g in GAMES if g["slug"] == "aniimo")
+        r = a["seo"]["deep_research"]
+        self.assertEqual(r["researched_on"], "2027-01-01")
+        self.assertEqual(len(r["clusters"]), 17)
+        self.assertEqual(sum(len(c["long_tail_keywords"]) for c in r["clusters"]), 86)
+        self.assertEqual(len(r["content_plan_30_days"]), 24)
+        self.assertTrue(all(c["search_volume"] == "not publicly verified" for c in r["clusters"]))
+        page = read("games/aniimo.html")
+        for text in ["Deep SEO research", "16 Sep 2026", "23 Sep 2026", "Season 2",
+                     "20 Jan 2027", "21 Jan 2027", "Pawprint Studio", "free-to-play",
+                     "not publicly verified", "inference, not a tool score",
+                     "helion or lunara", "aniimo codes january 2027", "24-article",
+                     'dir="rtl"', 'lang="ar"', "الترجمة بالدارجة المغربية",
+                     "كل المجموعات ديال الكلمات المفتاحية", "To verify"]:
+            self.assertIn(text, page, text)
+        for c in r["clusters"]:
+            self.assertIn(c["cluster"], page)
+            self.assertIn(c["cluster_ar"], page)
+            for kw in c["long_tail_keywords"]:
+                self.assertIn(kw, page, kw)
+        # Identity/links verified separately from official sources 2027-01-01
+        self.assertEqual(a["identity"]["studio"], "Pawprint Studio")
+        self.assertEqual(sum(1 for l in a["official_links"] if l["status"] == "verified"), 6)
+        x = next(l for l in a["official_links"] if l["type"] == "X")
+        self.assertEqual(x["status"], "url_verified_load_unverified")
 
     def test_bilingual_toggle_and_dictionary_coverage(self):
         import collections

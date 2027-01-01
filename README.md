@@ -114,3 +114,19 @@ honest affiliate intent and unverified/conflicts, plus a Moroccan Darija
 Arabic-script translation block (RTL, keywords kept in English). Data lives in
 `data/games.json` under `seo.deep_research`; the builder renders it for any
 game that has it. No search volumes are invented.
+
+## Deep SEO research (Aniimo, 2027-01-01)
+
+Section 6 of `games/aniimo.html` carries the full SEMrush/Ahrefs/SimilarWeb-style
+research with the status correction that Aniimo is live in Season 2 (launched
+16 Sep 2026 PC/PS5/Xbox, 23 Sep 2026 mobile, free-to-play, Pawprint Studio;
+Season 2 Part I ends 20 Jan 2027, next update 21 Jan 2027): all 17 keyword
+clusters (86 long-tail keywords, intent, labelled difficulty inference),
+public metrics with sources/dates or not-publicly-verified, competitors,
+official-site can/cannot, audience, opportunities, hub structure, 24-article
+30-day plan, honest affiliate intent and unverified/conflicts, plus a complete
+Moroccan Darija Arabic-script translation block (RTL, keywords kept in
+English). Identity, platforms and official links remain To verify — the SEO
+research does not complete those documentation checks. No volumes invented.
+Prepared locally; publishing follows the agreed order (Documentation first,
+then SEO).

@@ -6,13 +6,13 @@
       "slug": "aniimo",
       "title": "Aniimo",
       "identity": {
-        "studio": "To verify",
-        "publisher": "To verify",
-        "platforms": "To verify",
+        "studio": "Pawprint Studio",
+        "publisher": "Pawprint Studio (rights company: Pawprint Interactive Entertainment Pte. Ltd.)",
+        "platforms": "Official PC Launcher, Steam, Epic Games Store, PlayStation 5, Xbox, iOS, Android — live, free-to-play; Steam release 16 Sep 2026",
         "official_logo": {
           "status": "pending_authorized_asset",
           "asset": null,
-          "note": "No authorized official vector logo on file. Typographic wordmark is used until an authorized asset is supplied; no placeholder or copied logo is published."
+          "note": "No authorized press-kit/logo pack found 2027-01-01 (Media Center offers wallpapers/videos/music only). Typographic wordmark used until an authorized asset is supplied; no copied logo is published."
         },
         "cover_image": {
           "status": "original_pixeymode_artwork",
@@ -28,63 +28,102 @@
         {
           "type": "Official Website",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://www.aniimo.com/en",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Official site loaded 2027-01-01."
         },
         {
           "type": "Facebook",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://www.facebook.com/AniimoGL/",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Official Facebook loaded 2027-01-01."
         },
         {
           "type": "YouTube",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://www.youtube.com/@Aniimo_EN",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Official Global YouTube channel loaded 2027-01-01."
         },
         {
           "type": "X",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://x.com/Aniimo_EN",
+          "http_status": 403,
+          "checked_on": "2027-01-01",
+          "status": "url_verified_load_unverified",
+          "note": "URL official-linked; live load returned 403 on 2027-01-01, so not counted as HTTP 200 verified."
         },
         {
           "type": "Instagram",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://www.instagram.com/aniimo_en",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Official Instagram loaded 2027-01-01."
         },
         {
           "type": "Discord",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://discord.com/invite/aniimo",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Invite preview loaded 2027-01-01; not joined."
         },
         {
           "type": "Steam",
           "region": "Global",
-          "url": null,
-          "http_status": null,
-          "checked_on": null,
-          "status": "not_verified_yet"
+          "url": "https://store.steampowered.com/app/4126040/Aniimo/",
+          "http_status": 200,
+          "checked_on": "2027-01-01",
+          "status": "verified",
+          "note": "Steam app 4126040, Pawprint Studio developer+publisher, released 16 Sep 2026, Free to Play, live."
         }
       ],
       "editorial": {
-        "beginner_guides": [],
-        "news_updates": [],
+        "beginner_guides": [
+          {
+            "title": "Aniimo — Beginner Guide: What We Know Officially (EN draft)",
+            "status": "draft_unverified",
+            "url": null,
+            "note": "Restored from de4c33f after 653088e overwrite; full draft in Section 4 below. Arabic draft also restored."
+          },
+          {
+            "title": "Aniimo — Platforms: Where to Play (EN draft)",
+            "status": "draft_unverified",
+            "url": null,
+            "note": "Restored from de4c33f; full draft in Section 4 below. Arabic draft also restored."
+          }
+        ],
+        "news_updates": [
+          {
+            "title": "Version 2.1 Update Preview & New Year Gift — 2026-12-31",
+            "status": "draft_unverified",
+            "url": "https://www.aniimo.com/en",
+            "note": "Latest official news item recorded 2027-01-01; details to verify on official site before publishing claims."
+          },
+          {
+            "title": "Version 2.0.1 Hotfix — 2026-12-30",
+            "status": "draft_unverified",
+            "url": "https://www.aniimo.com/en",
+            "note": "Official news item recorded 2027-01-01."
+          },
+          {
+            "title": "Season 2 Event Calendar — 2026-12-29; Season 2 Echoes of the Singing Sea released 10 Dec 2026, 69 new Aniimo",
+            "status": "draft_unverified",
+            "url": "https://www.aniimo.com/en",
+            "note": "Official Season 2 key visual recorded in sources; event details to verify before publishing."
+          }
+        ],
         "visual_design_briefs": [
           {
             "title": "Aniimo Guide — original Pixeymode cover pack",
@@ -107,11 +146,37 @@
         ]
       },
       "verification_notes": {
-        "regional_restrictions": "To verify per region before publishing any availability claim.",
-        "separate_chinese_client": "To verify whether a separate Chinese client/operator exists.",
-        "third_party_verification": "To verify against official sources; no third-party claim is published yet."
+        "regional_restrictions": "Global launch verified (PC/console 16 Sep 2026, mobile 23 Sep 2026). Store IDs: Google Play com.pawprint.aniimo, App Store id6752837899, Xbox 9PF0D0Z3X0F5, Epic aniimo-6c31e0. Per-region availability beyond this unverified.",
+        "separate_chinese_client": "Not found / unverified: no separate Chinese client confirmed 2027-01-01; site languages list showed no Simplified Chinese, Steam lists Simplified + Traditional Chinese, Bilibili/RedNote/Douyin linked from Steam.",
+        "third_party_verification": "Verified 2027-01-01 from official sources only: aniimo.com, Steam app 4126040, official social channels. Global Closed Beta began 9 Jul 2026 09:00 UTC+8 with data wipe; Second Closed Beta ended 6 Feb 2026 11:00 UTC+8 (start not stated). Press kit/logo pack not found; Media Center has wallpapers/videos/music only."
       },
-      "sources": [],
+      "sources": [
+        {
+          "name": "Aniimo official website (EN)",
+          "url": "https://www.aniimo.com/en",
+          "note": "Identity, platforms, news; checked 2027-01-01. Rights company Pawprint Interactive Entertainment Pte. Ltd."
+        },
+        {
+          "name": "Aniimo on Steam (app 4126040)",
+          "url": "https://store.steampowered.com/app/4126040/Aniimo/",
+          "note": "Developer+publisher Pawprint Studio; released 16 Sep 2026; Free to Play; live. Checked 2027-01-01."
+        },
+        {
+          "name": "Aniimo Media Center",
+          "url": "https://www.aniimo.com/media-center",
+          "note": "Wallpapers/videos/music only; no press-kit/logo pack found 2027-01-01."
+        },
+        {
+          "name": "Aniimo Season 2 key visual (official CDN)",
+          "url": "https://cdn.aniimo.com/aniimo-website/2026/12/09/1765300000000_season2_kv_pc_en.png",
+          "note": "Official key visual recorded for local documentation identification; page cover remains original Pixeymode artwork."
+        },
+        {
+          "name": "Aniimo official Discord invite",
+          "url": "https://discord.com/invite/aniimo",
+          "note": "Preview loaded 2027-01-01; not joined."
+        }
+      ],
       "seo": {
         "primary_keyword": "Aniimo guide",
         "secondary_keywords": [
@@ -156,7 +221,7 @@
             "content": "Tips section inside the Aniimo beginner guide"
           }
         ],
-        "search_volume": "To check in a keyword tool — no volume or difficulty data recorded yet.",
+        "search_volume": "Not publicly verified for Aniimo: no public SEMrush/Ahrefs keyword volume or difficulty found without sign-in on 2027-01-01. Full clusters, metrics and sources are in the deep SEO research below; no volume is invented.",
         "title_tag": "Aniimo Guide, News & Official Links | Pixeymode",
         "meta_description": "Aniimo on Pixeymode: verified official links, beginner guides, news and updates with honest labels. Studio, platforms and channels checked against official sources.",
         "url_slug": "games/aniimo.html",
@@ -167,7 +232,662 @@
           "index.html#verification (verification center)"
         ],
         "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing."
+        "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+        "deep_research": {
+          "researched_on": "2027-01-01",
+          "method": "Public web only, no sign-in, in the style of SEMrush / Ahrefs / SimilarWeb, researched 2027-01-01. No invented search volumes or keyword difficulty numbers: no public SEMrush/Ahrefs keyword metric for Aniimo was found without sign-in, so every cluster volume is not publicly verified and difficulty is labelled inference from SERP density, freshness and authority. Aniimo is live, not upcoming: launched 16 Sep 2026 on PC/PS5/Xbox Series X|S and 23 Sep 2026 on iOS/Android, free-to-play, Pawprint Studio; Season 2 v1.2 is live, Part I ends 20 Jan 2027, next named update 21 Jan 2027.",
+          "verdict": "Aniimo is live in Season 2, so the opportunity is post-launch live-service SEO, not a pre-release or beta window. Do not target the head term Aniimo alone: the official site and Steam own it. Win dated decision long-tails before the deadlines: Season 2 Part I checklist before 20 Jan 2027, the 21 Jan 2027 update explainer, codes tested in-game, Helion or Lunara, server choice, Tempestra, returning-player catch-up, crossplay mistakes, Mac/Steam Deck/settings. A dense fan wiki/tool network already covers databases, maps and codes, so Pixeymode differentiates on clarity, testing, dates and honest labels.",
+          "metrics": [
+            {
+              "label": "Keyword volume / difficulty (SEMrush, Ahrefs)",
+              "value": "Not publicly verified: no public keyword page with volume or KD for Aniimo was found without sign-in (searched 2027-01-01). No number is recorded until measured in a real keyword tool.",
+              "source_name": "SEMrush / Ahrefs public pages (none found)",
+              "source_url": "https://www.semrush.com/"
+            },
+            {
+              "label": "SimilarWeb aniimo.com (public snippet estimate, Nov 2026)",
+              "value": "Global rank about #16,283 in the snippet, average visit 1:31, 2.63 pages/visit, bounce 56.29%, direct 38.36% with organic search the second channel. Total visits and country split not publicly verified from the snippet; do not quote as exact traffic.",
+              "source_name": "SimilarWeb aniimo.com comparison snippet",
+              "source_url": "https://www.similarweb.com/website/aniimo.com/vs/plaync.com/"
+            },
+            {
+              "label": "Steam players (third-party trackers, 2026-2027)",
+              "value": "Peak 168,260 concurrent on 20 Sep 2026; about 13,905 concurrent in a 1 Jan 2027 reading; reviews about 75% positive overall, recent about 88-89%. Tracker estimates, not official figures.",
+              "source_name": "SteamDB app 4126040 charts",
+              "source_url": "https://steamdb.info/app/4126040/charts/"
+            },
+            {
+              "label": "Community size signals (dated, third-party)",
+              "value": "Discord about 150k members on 19 Sep 2026 (from 50k on 12 Jan 2026); Reddit r/Aniimo about 72k members; Instagram about 110k followers in snippet. Studio-claimed 15M players (30 Oct 2026, secondary sources) is not audited.",
+              "source_name": "Instagram milestone post / subreddit stats",
+              "source_url": "https://www.instagram.com/p/DdeY9GEl5CM/"
+            },
+            {
+              "label": "App store ranks (SimilarWeb estimates, Nov-Dec 2026)",
+              "value": "Google Play US Role Playing about #27 on 29 Nov, #14 on 2 Dec, #44 on 29 Dec 2026; strong Malaysia and Singapore rankings. Estimates only; APAC plus English-speaking West both look material.",
+              "source_name": "SimilarWeb Aniimo app page",
+              "source_url": "https://www.similarweb.com/app/google/com.x.aniimos/"
+            }
+          ],
+          "clusters": [
+            {
+              "cluster": "Release date",
+              "cluster_ar": "تاريخ الإصدار",
+              "intent": "Informational, decaying",
+              "intent_ar": "معلوماتي، كينقص مع الوقت",
+              "long_tail_keywords": [
+                "aniimo release date",
+                "when did aniimo come out",
+                "aniimo mobile release date",
+                "aniimo switch 2"
+              ],
+              "difficulty_inference": "High for the head term (dedicated fan pages updated Dec 2026); Medium for Switch 2 / Mac",
+              "content_to_create": "One evergreen release date and platforms hub, date-stamped, with the 15 vs 16 Sep timezone explainer; update it, do not spawn duplicates",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Beta / sign up",
+              "cluster_ar": "البيتا / التسجيل",
+              "intent": "Informational / navigational",
+              "intent_ar": "معلوماتي / بحث على الموقع الرسمي",
+              "long_tail_keywords": [
+                "aniimo beta",
+                "can i still play aniimo beta",
+                "aniimo beta rewards bond pact"
+              ],
+              "difficulty_inference": "Medium: official notices plus fan pages, but intent is now is it over",
+              "content_to_create": "Single beta history page: closed, what carried over, anti-scam fake-key warning, linking to download and beginner guide",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Platforms / download",
+              "cluster_ar": "المنصات / التحميل",
+              "intent": "Transactional",
+              "intent_ar": "معاملاتي",
+              "long_tail_keywords": [
+                "aniimo download pc",
+                "aniimo steam",
+                "aniimo epic games",
+                "aniimo ps5",
+                "aniimo xbox",
+                "aniimo ios android",
+                "aniimo game pass",
+                "aniimo mac",
+                "aniimo steam deck"
+              ],
+              "difficulty_inference": "High for the head term (Steam and official site own it); Medium for Mac, Deck and Game Pass long-tails",
+              "content_to_create": "Platform matrix plus install and account-link guide per platform family; official stores only",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Gameplay",
+              "cluster_ar": "طريقة اللعب",
+              "intent": "Informational",
+              "intent_ar": "معلوماتي",
+              "long_tail_keywords": [
+                "aniimo gameplay",
+                "how to catch aniimo",
+                "aniipod catch rate",
+                "aniimo egg heist guide",
+                "aniimo homeland rv guide"
+              ],
+              "difficulty_inference": "Medium",
+              "content_to_create": "Systems guides with tables; Egg Heist is a differentiated mode worth its own guide",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Creatures / Twining",
+              "cluster_ar": "المخلوقات / Twining",
+              "intent": "Informational",
+              "intent_ar": "معلوماتي",
+              "long_tail_keywords": [
+                "aniimo twining guide",
+                "best fly aniimo",
+                "best swim aniimo",
+                "best climb aniimo",
+                "how to get tempestra",
+                "how to get irisalis",
+                "aniimo evolution list",
+                "sparkling prismana",
+                "perfect potential aniimo"
+              ],
+              "difficulty_inference": "Medium-High for lists; Medium per creature",
+              "content_to_create": "Twining and mobility table; Tempestra and Irisalis first; per-creature pages only as a templated database",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Characters",
+              "cluster_ar": "الشخصيات",
+              "intent": "Informational",
+              "intent_ar": "معلوماتي",
+              "long_tail_keywords": [
+                "aniimo characters",
+                "helion or lunara",
+                "aniimo starter",
+                "nicole aniimo",
+                "dr lewis aniimo"
+              ],
+              "difficulty_inference": "Low-Medium: few prominent character pages",
+              "content_to_create": "Starter comparison Helion or Lunara (high value) plus character and story hub",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Beginner guide",
+              "cluster_ar": "دليل المبتدئين",
+              "intent": "Informational",
+              "intent_ar": "معلوماتي",
+              "long_tail_keywords": [
+                "aniimo beginner guide",
+                "aniimo tips first hour",
+                "what to do first aniimo",
+                "aniimo server which to choose"
+              ],
+              "difficulty_inference": "Medium-High: several dedicated beginner pages already rank",
+              "content_to_create": "Season 2 current beginner guide built on mistakes that cannot be undone: server, starter, account link",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Tier list",
+              "cluster_ar": "تصنيف المخلوقات",
+              "intent": "Informational, freshness-sensitive",
+              "intent_ar": "معلوماتي، حساس للحداثة",
+              "long_tail_keywords": [
+                "aniimo tier list january 2027",
+                "best aniimo 1.2",
+                "best dps aniimo",
+                "best healer aniimo",
+                "best breaker aniimo",
+                "aniimo team comp"
+              ],
+              "difficulty_inference": "High: MGN, Mobalytics, GameWith and others publish versioned tier lists",
+              "content_to_create": "Role-based tier list plus team comps, version and date in the title, methodology shown; update every patch or do not compete",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Reroll",
+              "cluster_ar": "إعادة البداية Reroll",
+              "intent": "Informational",
+              "intent_ar": "معلوماتي",
+              "long_tail_keywords": [
+                "aniimo reroll",
+                "can you reroll aniimo",
+                "free prismana pick which aniimo"
+              ],
+              "difficulty_inference": "Low-Medium: consensus is no gacha, plus some low-quality fake reroll guides",
+              "content_to_create": "Honest explainer: no banner reroll, starter choice, Prismana Pact and personality reroll; trust-building and linkable",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Codes",
+              "cluster_ar": "الأكواد",
+              "intent": "Transactional / informational, recurring",
+              "intent_ar": "معاملاتي / معلوماتي، متكرر",
+              "long_tail_keywords": [
+                "aniimo codes january 2027",
+                "aniimo gift code redemption",
+                "aniimoseason2 code"
+              ],
+              "difficulty_inference": "High freshness race: code trackers updated 31 Dec to 1 Jan; active lists conflict between trackers",
+              "content_to_create": "One codes page with tested date, expired table and redeem steps; verify every code in-game before listing, never copy unverified codes",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "News / updates",
+              "cluster_ar": "الأخبار / التحديثات",
+              "intent": "Informational, news",
+              "intent_ar": "معلوماتي، أخبار",
+              "long_tail_keywords": [
+                "aniimo news",
+                "aniimo update january 21 2027",
+                "aniimo patch notes 1.2",
+                "aniimo roadmap 1.3"
+              ],
+              "difficulty_inference": "Medium: official News Center owns the primary source, fan hubs summarise fast",
+              "content_to_create": "News explainers within hours: what changed, who it affects, dates in UTC, Europe and Americas; roadmap tracker",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Review / worth it",
+              "cluster_ar": "المراجعة / واش تستاهل",
+              "intent": "Commercial investigation",
+              "intent_ar": "بحث تجاري قبل القرار",
+              "long_tail_keywords": [
+                "is aniimo worth playing 2027",
+                "aniimo review",
+                "aniimo vs pokemon",
+                "aniimo vs palworld",
+                "aniimo vs genshin"
+              ],
+              "difficulty_inference": "Medium: review roundups from Dec 2026 already exist",
+              "content_to_create": "Honest worth-it-in-Season-2 review with monetisation, performance and time cost; comparison pages; hands-on only after playing",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Wiki / database",
+              "cluster_ar": "الويكي / قاعدة البيانات",
+              "intent": "Informational / database",
+              "intent_ar": "معلوماتي / قاعدة بيانات",
+              "long_tail_keywords": [
+                "aniimo wiki",
+                "all aniimo list",
+                "aniilog",
+                "aniidex",
+                "aniimo creature location",
+                "aniimo evolution stats"
+              ],
+              "difficulty_inference": "High: official wiki plus fan databases; creature counts conflict by species, forms and date",
+              "content_to_create": "Do not clone the full dex on day one; curated lists first (legendaries, healers, flyers, Season 2 new) linking to the official index",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Map / collectibles",
+              "cluster_ar": "الخريطة / المقتنيات",
+              "intent": "Tool intent",
+              "intent_ar": "نية أداة",
+              "long_tail_keywords": [
+                "aniimo interactive map",
+                "aniimo map all chests",
+                "aniimo eggs map",
+                "aniimo blooms map",
+                "whisperwake isles map",
+                "aniimo alpha locations"
+              ],
+              "difficulty_inference": "High for the tool itself: several interactive maps already exist",
+              "content_to_create": "Text location guides per region and collectible with coordinates tables; link a tool only if Pixeymode builds one",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Multiplayer / co-op",
+              "cluster_ar": "اللعب الجماعي / التعاوني",
+              "intent": "Informational",
+              "intent_ar": "معلوماتي",
+              "long_tail_keywords": [
+                "aniimo multiplayer",
+                "aniimo crossplay",
+                "aniimo cross progression",
+                "how to play aniimo with friends",
+                "aniimo server transfer"
+              ],
+              "difficulty_inference": "Medium: dedicated explainers exist, server lock is the pain point",
+              "content_to_create": "Definitive crossplay, server and account-link guide: three servers, same-server play only",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "System requirements",
+              "cluster_ar": "متطلبات النظام",
+              "intent": "Informational / transactional",
+              "intent_ar": "معلوماتي / معاملاتي",
+              "long_tail_keywords": [
+                "aniimo system requirements",
+                "can my pc run aniimo",
+                "aniimo download size gb",
+                "aniimo mobile specs"
+              ],
+              "difficulty_inference": "Medium: Steam owns the spec, fan pages copy it",
+              "content_to_create": "Spec table plus Mac, mobile and Steam Deck updates and a settings/FPS guide; re-check Steam live before publishing specs",
+              "search_volume": "not publicly verified"
+            },
+            {
+              "cluster": "Price / free-to-play",
+              "cluster_ar": "الثمن / مجانية",
+              "intent": "Commercial",
+              "intent_ar": "تجاري",
+              "long_tail_keywords": [
+                "is aniimo free",
+                "aniimo price editions",
+                "aniimo battle pass worth it",
+                "aniimo pay to win",
+                "aniimo gacha"
+              ],
+              "difficulty_inference": "Medium",
+              "content_to_create": "Monetisation explainer: what is sold, cosmetics versus pass rewards, free-to-play viability; no fake deals",
+              "search_volume": "not publicly verified"
+            }
+          ],
+          "paa_questions": [
+            "Is Aniimo free to play?",
+            "Is there crossplay and cross-progression in Aniimo?",
+            "Can I still join the Aniimo beta?",
+            "Are there Aniimo codes and how do I redeem them?",
+            "Can you reroll in Aniimo?",
+            "Helion or Lunara: which starter should I pick?",
+            "How many Aniimo are there?",
+            "Which Aniimo server should I choose?",
+            "Is Aniimo on Switch, Game Pass, Steam Deck or Mac?",
+            "How big is the Aniimo download?"
+          ],
+          "competitors": [
+            "Official and stores own brand, download and primary news: aniimo.com, the official wiki, Steam, Epic, PlayStation, Xbox and mobile stores.",
+            "Dedicated fan wiki and tool network is the real long-tail wall: MGN, AniimoTools, AniimoCamp, AniimoGuide, AniimoWiki, AniimoVerse, Aniimo.cc, DailyAniimo, Metabot and similar, many updated 24-31 Dec 2026 with databases, maps, codes and roadmaps.",
+            "Big guides and news: Game8, TheGamer, Destructoid, Gematsu, ScreenRant, MMOculture, Mobalytics, Skycoach and GameWith, strongest on tier lists and locations.",
+            "Video and community: official YouTube and creators, Reddit r/Aniimo, Discord, Steam Community, TikTok, Instagram and X.",
+            "Winning formats: versioned tier tables by role, codes tables with tested dates and expired lists, interactive maps, beginner checklists, season deadline checklists, patch summaries, FAQ blocks, version and date in the title."
+          ],
+          "official_site": {
+            "structure": "aniimo.com home with Season 2 hero, download buttons for PC launcher, PS5, Steam, Xbox, Epic and mobile, recommended specs, rewards, new content, event calendar, co-development section and shop; News Center with Latest, News, Announcements and Event tabs and dated posts; 11 languages in the selector (checked live 2027-01-01).",
+            "cannot_outrank": "Brand term Aniimo, official download, exact patch-note titles, account and shop pages. Do not target those head-on.",
+            "can_outrank": "Player decisions the official site does not explain: beginner mistakes, starter and server choice, tier and team reasoning, codes testing, season checklists, crossplay troubleshooting, settings and setup, honest monetisation and review content."
+          },
+          "audience": [
+            "SimilarWeb public snippet (estimate, Nov 2026): aniimo.com rank about #16,283, 1:31 average visit, 2.63 pages per visit, bounce 56.29%; total visits and country split not publicly verified.",
+            "App ranks suggest APAC plus English-speaking West are both material: strong Malaysia and Singapore Google Play rankings alongside US, UK, Canada, Germany, Indonesia, Thailand and Saudi signals. English blog first; other languages only with native quality.",
+            "Steam language mix in a rough 100-review sample: English about 53%, French 8%, Brazilian Portuguese 7%, German 7%, Russian 7%, Simplified Chinese 5%. Rough sample, not official.",
+            "Community channels: Discord about 150k members (19 Sep 2026), Reddit r/Aniimo about 72k, Instagram about 110k followers in snippet, official handles on X, YouTube, Instagram and TikTok."
+          ],
+          "opportunities": [
+            "Trust and accuracy gap: stale pre-launch pages still rank (no codes, no Mac, old publisher, beta sign-up, old creature counts). A visibly date-stamped, source-linked, last-tested blog can win on corrections.",
+            "Decision guides: Helion vs Lunara, Prismana pick, server choice, pass worth-it, platform choice, returning-player catch-up before 20 and 21 Jan 2027.",
+            "Seasonal urgency: Season 2 Part I ends 20 Jan 2027 checklist, Tempestra availability to 4 Mar 2027, event deadlines; publish now and update for the next part.",
+            "Setup and performance: Mac, Steam Deck, settings, controller and mobile guides look less saturated than tier list and map.",
+            "Opinion and video: honest review, Aniimo vs Pokemon and Palworld, Egg Heist explained; fan wikis are reference-heavy, personality is open.",
+            "One canonical page per intent, updated with date and version in the title, FAQ structure, author and tested-on platform note on every guide."
+          ],
+          "hub_structure": "/aniimo/ hub (status, platforms, download, current season, codes, tier, beginner) then /aniimo/guides/, /aniimo/news/, /aniimo/creatures/ curated lists first, /aniimo/map/ region text guides, /aniimo/setup/ PC, Mac, Deck, mobile and controller, /aniimo/review/. Every article links up to the hub plus two or three siblings: codes with beginner and tier; season with Tempestra and tier; crossplay with server and beginner.",
+          "affiliate_intent": [
+            "Only where genuinely useful for Aniimo play: best controller for PC and mobile, SSD upgrade for the roughly 40GB install, RTX 3060-class GPU or prebuilt for recommended specs, Steam Deck accessories and dock, mobile controller and cooling, headset for co-op and Egg Heist, capture and streaming gear for creators.",
+            "Rules: clear affiliate disclosure at the top, prices checked date, no invented discounts or coupons, never imply the free game is a paid edition, separate editorial ranking from commission, link the official free download first.",
+            "Avoid currency top-up sellers, code generators and account sales: scam and terms-of-service risk. No affiliate link until verified (terms first)."
+          ],
+          "content_plan_30_days": [
+            {
+              "order": 1,
+              "publish": "Week 1 (2-8 Jan)",
+              "article": "Aniimo hub: status, Season 2, download",
+              "intent": "Navigational / informational",
+              "format": "Hub, updated weekly",
+              "internal_links": "All articles below"
+            },
+            {
+              "order": 2,
+              "publish": "Week 1 (2-8 Jan)",
+              "article": "Aniimo codes January 2027, tested in-game",
+              "intent": "Transactional",
+              "format": "Table, redeem steps, expired list",
+              "internal_links": "Hub, beginner, news"
+            },
+            {
+              "order": 3,
+              "publish": "Week 1 (2-8 Jan)",
+              "article": "Season 2 Part I ends 20 Jan: checklist",
+              "intent": "Informational, urgent",
+              "format": "Dated checklist",
+              "internal_links": "Hub, Tempestra, codes"
+            },
+            {
+              "order": 4,
+              "publish": "Week 1 (2-8 Jan)",
+              "article": "Aniimo beginner guide for Season 2",
+              "intent": "Informational",
+              "format": "Step guide: server, starter, account",
+              "internal_links": "Hub, starter, crossplay, codes"
+            },
+            {
+              "order": 5,
+              "publish": "Week 1 (2-8 Jan)",
+              "article": "Helion or Lunara: which starter to pick",
+              "intent": "Decision",
+              "format": "Comparison",
+              "internal_links": "Beginner, tier list"
+            },
+            {
+              "order": 6,
+              "publish": "Week 1 (2-8 Jan)",
+              "article": "Aniimo tier list 1.2 by role, with teams",
+              "intent": "Informational, freshness",
+              "format": "Table plus methodology",
+              "internal_links": "Hub, beginner, Tempestra"
+            },
+            {
+              "order": 7,
+              "publish": "Week 1 (2-8 Jan)",
+              "article": "How to get Tempestra in Aniimo",
+              "intent": "Informational",
+              "format": "Guide with availability dates",
+              "internal_links": "Season checklist, tier list"
+            },
+            {
+              "order": 8,
+              "publish": "Week 1 (2-8 Jan)",
+              "article": "Aniimo crossplay, servers and cross-progression",
+              "intent": "Informational",
+              "format": "Definitive FAQ guide",
+              "internal_links": "Beginner, platforms"
+            },
+            {
+              "order": 9,
+              "publish": "Week 2 (9-15 Jan)",
+              "article": "Aniimo platforms and download: Game Pass, Mac, Steam Deck",
+              "intent": "Transactional",
+              "format": "Platform matrix",
+              "internal_links": "Hub, system requirements, setup"
+            },
+            {
+              "order": 10,
+              "publish": "Week 2 (9-15 Jan)",
+              "article": "Aniimo system requirements and best settings",
+              "intent": "Informational",
+              "format": "Spec table plus settings guide",
+              "internal_links": "Platforms, setup"
+            },
+            {
+              "order": 11,
+              "publish": "Week 2 (9-15 Jan)",
+              "article": "Aniimo reroll explained: no gacha, Prismana pick",
+              "intent": "Informational, trust",
+              "format": "Explainer",
+              "internal_links": "Beginner, tier list"
+            },
+            {
+              "order": 12,
+              "publish": "Week 2 (9-15 Jan)",
+              "article": "Aniimo Twining guide: best fly, swim and climb",
+              "intent": "Informational",
+              "format": "Mobility table",
+              "internal_links": "Creatures, beginner"
+            },
+            {
+              "order": 13,
+              "publish": "Week 3 (16-22 Jan)",
+              "article": "Is Aniimo worth playing in 2027? Honest review",
+              "intent": "Commercial investigation",
+              "format": "Review with monetisation and performance",
+              "internal_links": "Hub, price, tier list"
+            },
+            {
+              "order": 14,
+              "publish": "Week 3 (16-22 Jan)",
+              "article": "Is Aniimo free? Pass, editions and pay-to-win explained",
+              "intent": "Commercial",
+              "format": "Monetisation explainer",
+              "internal_links": "Review, codes"
+            },
+            {
+              "order": 15,
+              "publish": "Prepare before 21 Jan, update same day",
+              "article": "Aniimo 21 January 2027 update: what changed",
+              "intent": "News",
+              "format": "News explainer, updated on the day",
+              "internal_links": "Hub, season checklist, roadmap"
+            },
+            {
+              "order": 16,
+              "publish": "Week 3 (16-22 Jan)",
+              "article": "Aniimo roadmap tracker: next seasons and fire continent",
+              "intent": "News / informational",
+              "format": "Sourced tracker",
+              "internal_links": "News update, hub"
+            },
+            {
+              "order": 17,
+              "publish": "Week 4 (23-31 Jan)",
+              "article": "Aniimo Egg Heist beginner guide",
+              "intent": "Informational",
+              "format": "Mode guide",
+              "internal_links": "Multiplayer, tier list"
+            },
+            {
+              "order": 18,
+              "publish": "Week 4 (23-31 Jan)",
+              "article": "Best Aniimo team comps: free-to-play and endgame",
+              "intent": "Informational",
+              "format": "Team comps table",
+              "internal_links": "Tier list, beginner"
+            },
+            {
+              "order": 19,
+              "publish": "Week 4 (23-31 Jan)",
+              "article": "All Aniimo legendaries and how to get them",
+              "intent": "Informational",
+              "format": "Curated list",
+              "internal_links": "Creatures, Tempestra"
+            },
+            {
+              "order": 20,
+              "publish": "Week 4 (23-31 Jan)",
+              "article": "Whisperwake Isles areas and unlocks",
+              "intent": "Informational / map",
+              "format": "Region guide",
+              "internal_links": "Season checklist, map"
+            },
+            {
+              "order": 21,
+              "publish": "Week 4 (23-31 Jan)",
+              "article": "Aniimo release date, platforms and beta history",
+              "intent": "Informational, evergreen",
+              "format": "History with anti-scam warning",
+              "internal_links": "Hub, platforms"
+            },
+            {
+              "order": 22,
+              "publish": "Week 4 (23-31 Jan)",
+              "article": "Best controller and Steam Deck setup for Aniimo",
+              "intent": "Affiliate, honest disclosure",
+              "format": "Setup guide with disclosure",
+              "internal_links": "Setup, system requirements"
+            },
+            {
+              "order": 23,
+              "publish": "Week 4 (23-31 Jan)",
+              "article": "Aniimo vs Pokemon vs Palworld",
+              "intent": "Commercial investigation",
+              "format": "Comparison",
+              "internal_links": "Review"
+            },
+            {
+              "order": 24,
+              "publish": "Week 4 (23-31 Jan)",
+              "article": "Aniimo characters and story hub",
+              "intent": "Informational",
+              "format": "Character hub",
+              "internal_links": "Beginner, creatures"
+            }
+          ],
+          "unverified_conflicts": [
+            "Search volume, keyword difficulty and CPC: not publicly verified without a paid tool account. Nothing is invented.",
+            "SimilarWeb total visits and country shares for aniimo.com: public snippet incomplete; app ranks are estimates.",
+            "Exact creature count conflicts by species versus forms versus date (sources range widely). Use the official wiki count with its date and definition.",
+            "Active codes list conflicts between trackers, including region and reward disputes. Verify every code in-game before listing it.",
+            "Steam wishlist, total players and revenue estimates conflict wildly between third-party models; studio player claims are not audited. Do not publish as fact.",
+            "Mac and Steam Deck status reportedly changed on 23 Dec 2026; older spec pages are stale. Re-check Steam live before publishing specs.",
+            "Publisher credit conflicts in secondary sources: Kingsglory and FunPlus in reveal-era copy, Pawprint Interactive Entertainment as current operator since 15 Apr 2026. Use Pawprint as current, Kingsglory as historical, pending the documentation verification turn.",
+            "21 Jan 2027 update contents were not fully official at research time, and features announced for other regions may not apply to global servers.",
+            "Identity, platforms and official links on this page are still marked To verify: this SEO research does not complete those documentation checks. Verification is a separate turn."
+          ],
+          "sources": [
+            {
+              "name": "Aniimo official site (checked live 2027-01-01)",
+              "url": "https://www.aniimo.com/"
+            },
+            {
+              "name": "Aniimo News Center (checked live 2027-01-01)",
+              "url": "https://aniimo.com/newslist"
+            },
+            {
+              "name": "Official 100-day letter, 31 Dec 2026",
+              "url": "https://www.aniimo.com/newslist/detail/100430"
+            },
+            {
+              "name": "Official Season 2 notice",
+              "url": "https://www.aniimo.com/newslist/detail/100386"
+            },
+            {
+              "name": "Publisher change notice, Pawprint Studio",
+              "url": "https://pawprintstudio.com/aniimo-publisher-notification"
+            },
+            {
+              "name": "Gematsu launch dates report",
+              "url": "https://www.gematsu.com/2026/08/aniimo-launches-september-16-for-ps5-xbox-series-and-pc-september-23-for-ios-and-android"
+            },
+            {
+              "name": "MGN Season 2 guide",
+              "url": "https://mgn.gg/aniimo/season-2-echoes-of-the-singing-sea"
+            },
+            {
+              "name": "MGN tier list",
+              "url": "https://mgn.gg/aniimo/tier-list"
+            },
+            {
+              "name": "AniimoTools codes tracker",
+              "url": "https://aniimotools.dev/codes/"
+            },
+            {
+              "name": "Game8 Aniimo interactive map",
+              "url": "https://game8.co/games/Aniimo/archives/618730"
+            },
+            {
+              "name": "SimilarWeb aniimo.com snippet",
+              "url": "https://www.similarweb.com/website/aniimo.com/vs/plaync.com/"
+            },
+            {
+              "name": "SteamDB Aniimo charts",
+              "url": "https://steamdb.info/app/4126040/charts/"
+            }
+          ],
+          "arabic_translation": {
+            "title": "الترجمة بالدارجة المغربية — بحث SEO ديال Aniimo",
+            "intro": "هادا بحث SEO كامل على Aniimo، تدار في 2027-01-01 من مصادر عمومية بلا تسجيل دخول، على طراز SEMrush وAhrefs وSimilarWeb. حتى حجم بحث ولا رقم صعوبة ما مخترع: الحجم غير مؤكد عمومياً لكل المجموعات، والصعوبة استنتاج موسوم من نتائج البحث. الكلمات المفتاحية كتبقى بالإنجليزية حيت هي اللي كيقلبو بيها الناس، والشرح بالدارجة.",
+            "verdict_title": "الحكم",
+            "verdict": "Aniimo خدامة دابا في Season 2، ماشي لعبة قادمة ولا في البيتا: خرجات في 16 Sep 2026 على PC وPS5 وXbox، وفي 23 Sep 2026 على الموبايل، وهي مجانية من Pawprint Studio. Season 2 Part I كيسالي في 20 Jan 2027 والتحديث الجاي في 21 Jan 2027. الفرصة هي الكلمات الطويلة ديال القرار المؤرخة قبل هاد المواعيد: قائمة الموسم، شرح التحديث، الأكواد المجربة، Helion or Lunara، اختيار السيرفر، Tempestra، واللحاق باللاعبين العائدين. الكلمة الرئيسية Aniimo بوحدها مسيطر عليها الموقع الرسمي وSteam.",
+            "metrics_title": "الأرقام العمومية بالمصادر والتواريخ",
+            "metrics": [
+              "حجم الكلمات المفتاحية والصعوبة: غير مؤكد عمومياً، ما تلقات حتى صفحة SEMrush ولا Ahrefs عمومية فيها الرقم بلا تسجيل دخول.",
+              "SimilarWeb في Nov 2026، تقدير من مقتطف عمومي: ترتيب aniimo.com حوالي #16,283، زيارة 1:31، 2.63 صفحة، ارتداد 56.29%؛ مجموع الزيارات والدول غير مؤكدة عمومياً.",
+              "Steam حسب متتبعات الطرف الثالث: ذروة 168,260 لاعب متزامن في 20 Sep 2026، وحوالي 13,905 في قراءة 1 Jan 2027، وتقييمات حوالي 75% إيجابية.",
+              "المجتمع: Discord حوالي 150k عضو في 19 Sep 2026، وReddit حوالي 72k، وInstagram حوالي 110k متابع في المقتطف؛ ادعاء 15M لاعب غير مدقق."
+            ],
+            "clusters_title": "كل المجموعات ديال الكلمات المفتاحية اللي تلقات",
+            "clusters_note": "17 مجموعة و86 كلمة مفتاحية طويلة كاملة، ماشي غير الكلمة الرئيسية. الحجم غير مؤكد عمومياً لكل مجموعة، والصعوبة استنتاج من شكون مسيطر على نتائج البحث وشحال صفحاتهم جديدة.",
+            "competitors_title": "المنافسين والصيغ الرابحة",
+            "competitors": [
+              "الموقع الرسمي والمتاجر مسيطرين على العلامة والتحميل والأخبار الأولية.",
+              "شبكة ويكي وأدوات المعجبين هي الجدار الحقيقي: MGN وAniimoTools وAniimoCamp وAniimoGuide وDailyAniimo وغيرهم، محدثين في آخر Dec 2026 بقواعد بيانات وخرائط وأكواد.",
+              "الأدلة الكبار بحال Game8 وTheGamer وMobalytics أقوياء في التصنيفات والمواقع.",
+              "الصيغ الرابحة: جداول تصنيف بالنسخة والدور، أكواد بتاريخ التجربة، قوائم مواعيد الموسم، أسئلة شائعة، والنسخة والتاريخ في العنوان."
+            ],
+            "official_title": "الموقع الرسمي: شنو نقدرو وشنو ما نقدروش نتفوقو عليه",
+            "official": "ما نقدروش نتفوقو على الموقع الرسمي في كلمة العلامة والتحميل الرسمي وعناوين التحديثات الدقيقة. نقدرو نربحو في قرارات اللاعبين اللي ما كيشرحهاش: أخطاء المبتدئين، اختيار البداية والسيرفر، منطق التصنيف والفرق، تجربة الأكواد، قوائم الموسم، مشاكل crossplay، الإعدادات، وشرح الربح بصدق. الموقع الرسمي فيه 11 لغة ومركز أخبار مؤرخ.",
+            "opportunities_title": "الفرص وفجوات المحتوى",
+            "opportunities": [
+              "فجوة الثقة: صفحات قديمة قبل الإطلاق مازال كتصدر بمعلومات غلاطة، والمدونة المؤرخة بالمصادر تقدر تربح بالتصحيحات.",
+              "أدلة القرار قبل 20 و21 Jan 2027: الموسم، التحديث، البداية، السيرفر، Tempestra.",
+              "الإعداد والأداء: Mac وSteam Deck والإعدادات ويد التحكم أقل تشبعاً من التصنيف والخريطة.",
+              "الرأي والفيديو: مراجعة صادقة ومقارنات، حيت ويكي المعجبين مرجعي والشخصية مفتوحة."
+            ],
+            "plan_title": "خطة المحتوى ديال 30 يوم",
+            "plan_note": "24 مقال مرتبين بالأولوية من 2 حتى 31 Jan 2027، والأوائل هما المركز والأكواد المجربة وقائمة نهاية الموسم ودليل المبتدئين وHelion or Lunara والتصنيف وTempestra وcrossplay في الأسبوع الأول، قبل موعد 20 Jan. مقال تحديث 21 Jan يتحضر قبل ويتحدث في نفس النهار. الجدول الكامل بالإنجليزية في قسم الخطة الفوق، وكل مقال عندو كلمة مستهدفة ونية وصيغة وروابط داخلية.",
+            "affiliate_title": "العمولة بصدق",
+            "affiliate": "غير فين مفيد بصح: يد تحكم، SSD، GPU، إكسسوارات Steam Deck، تبريد موبايل، سماعات ومعدات بث، مع إفصاح واضح في الأعلى وتاريخ التحقق من الأسعار وبلا عروض مخترعة. اللعبة مجانية، فما نوحيوش أنها نسخة مدفوعة، ونتجنبو بائعي الشحن ومولدات الأكواد وبيع الحسابات. حتى رابط عمولة ما يكون حتى تتحقق الشروط.",
+            "unverified_title": "غير مؤكد / تعارضات",
+            "unverified": [
+              "حجم البحث والصعوبة وCPC غير مؤكدين عمومياً بلا أداة مدفوعة.",
+              "عدد المخلوقات الدقيق متعارض حسب النوع والأشكال والتاريخ؛ استعمل عدد الويكي الرسمي بتاريخه.",
+              "قوائم الأكواد النشطة متعارضة بين المتتبعات؛ تحقق من كل كود داخل اللعبة قبل النشر.",
+              "تقديرات اللاعبين والإيرادات متعارضة، وادعاءات الاستوديو غير مدققة.",
+              "حالة Mac وSteam Deck تبدلات في 23 Dec 2026 حسب التقارير؛ عاود تحقق من Steam قبل نشر المواصفات.",
+              "الهوية والمنصات والروابط الرسمية في هاد الصفحة مازال للتحقق؛ هاد بحث SEO ما كيكملش فحوصات التوثيق."
+            ]
+          }
+        }
       }
     },
     {
