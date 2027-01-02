@@ -144,11 +144,11 @@
     {
       "slug": "neverness-to-everness",
       "title": "Neverness To Everness",
-      "sha256": "60281efa479673301780e9cf1e32b5312ad62836082262248fa803eaead76080",
+      "sha256": "4ecad266bc8eaca614382e259c010e3152f9cb9c8642fce9c15370e3dac623e0",
       "page": "games/neverness-to-everness.html",
-      "completeness_percent": 0,
-      "verified_links": 0,
-      "last_checked": null
+      "completeness_percent": 77,
+      "verified_links": 6,
+      "last_checked": "2027-01-02"
     },
     {
       "slug": "entropy",

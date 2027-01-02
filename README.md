@@ -135,3 +135,17 @@ English). Identity, platforms and official links remain To verify — the SEO
 research does not complete those documentation checks. No volumes invented.
 Prepared locally; publishing follows the agreed order (Documentation first,
 then SEO).
+
+## Deep SEO research (Neverness To Everness, 2027-01-02)
+
+Section 6 of `games/neverness-to-everness.html` carries the full
+SEMrush/Ahrefs/SimilarWeb-style research, prepared locally for Audit (no final
+publish; GitHub Worker last): live version 1.6 to 3 Feb 2027, phase 2
+13 Jan 2027, all 11 keyword clusters (52 long-tail keywords, intent, labelled
+difficulty inference), competitors, official-site can/cannot, audience, gaps,
+hub structure, 14-article 30-day plan, honest affiliate intent and
+unverified/conflicts. No volumes invented: no public volume database was
+found and the prior US 90,500/month figure was not re-verified. Existing
+country demand is reused with a dated update note (Japan mobile-spend share
+about 33% later estimate supersedes 44% as current share). EN only with full
+Arabic via the EN/Arabic toggle; keywords stay in English.

@@ -87,6 +87,15 @@ class TestDocsV4(unittest.TestCase):
                 self.assertIn("FunPlus International AG", page)
                 self.assertIn("8/13 checks", page)
                 self.assertTrue((ROOT / "assets/logos/entropy.svg").exists())
+            elif g["slug"] == "neverness-to-everness":
+                self.assertIn("assets/logos/neverness-to-everness.svg", page)
+                self.assertIn("assets/covers/neverness-to-everness.webp", page)
+                self.assertIn("logo-slot filled", page)
+                self.assertIn("local documentation identification", page)
+                self.assertIn("Hotta Studio", page)
+                self.assertIn("10/13 checks", page)
+                self.assertTrue((ROOT / "assets/logos/neverness-to-everness.svg").exists())
+                self.assertTrue((ROOT / "assets/covers/neverness-to-everness.webp").exists())
             else:
                 # no local asset yet: marked empty wordmark slot + cover slot ready
                 self.assertIn(f"assets/logos/{g['slug']}.png", page, g["slug"])
@@ -226,6 +235,30 @@ class TestDocsV4(unittest.TestCase):
                 self.assertIn(kw, page, kw)
         self.assertNotIn("seo-arabic", page)
 
+    def test_nte_deep_seo_research_and_arabic(self):
+        # Prepared locally for Audit first, GitHub Worker last: no publish
+        # is asserted here, only local page/data readiness.
+        n = next(g for g in GAMES if g["slug"] == "neverness-to-everness")
+        r = n["seo"]["deep_research"]
+        self.assertEqual(r["researched_on"], "2027-01-02")
+        self.assertEqual(len(r["clusters"]), 11)
+        self.assertEqual(sum(len(c["long_tail_keywords"]) for c in r["clusters"]), 52)
+        self.assertEqual(len(r["content_plan_30_days"]), 14)
+        self.assertTrue(all(c["search_volume"] == "not publicly verified" for c in r["clusters"]))
+        self.assertIn("country_demand", n["seo"])  # existing block reused
+        page = read("games/neverness-to-everness.html")
+        for text in ["Deep SEO research", "Crimson Vows and Final Bows", "3 Feb 2027",
+                     "13 Jan 2027", "not publicly verified",
+                     "inference, not a tool score", "should you pull nitsa or save for ellie",
+                     "14-article", "Country update note", "superseded", "about 33%",
+                     "90,500/month", "not re-verified"]:
+            self.assertIn(text, page, text)
+        for c in r["clusters"]:
+            self.assertIn(c["cluster"], page)
+            for kw in c["long_tail_keywords"]:
+                self.assertIn(kw, page, kw)
+        self.assertNotIn("seo-arabic", page)
+
     def test_country_demand_endfield_aniimo(self):
         for slug, needles in (
             ("arknights-endfield", ["71.95%", "27.82%", "Japan database", "NOT a US or global volume",
@@ -309,7 +342,7 @@ class TestDocsV4(unittest.TestCase):
         ):
             g = next(x for x in GAMES if x["slug"] == slug)
             cd = g["seo"]["country_demand"]
-            self.assertEqual(cd["researched_on"], "2027-01-01")
+            self.assertEqual(cd["researched_on"], "2027-01-02" if slug == "neverness-to-everness" else "2027-01-01")
             self.assertTrue(cd["verdict"] and cd["tables"] and cd["unavailable"])
             for t in cd["tables"]:
                 self.assertTrue(t["source_url"].startswith("https://"))
@@ -568,7 +601,7 @@ class TestDocsV4(unittest.TestCase):
         # Khalil editorial rule 2027-01-02: sourced player/reviewer opinions,
         # never Pixeymode hands-on or a Pixeymode score. Entropy, Aniimo and
         # Endfield filled; every other game honest empty state.
-        filled = {"entropy", "aniimo", "arknights-endfield"}
+        filled = {"entropy", "aniimo", "arknights-endfield", "neverness-to-everness"}
         for g in GAMES:
             page = read(f"games/{g['slug']}.html")
             self.assertIn('id="player-reviewer-opinions"', page, g["slug"])

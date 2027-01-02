@@ -7518,84 +7518,172 @@
    "slug": "neverness-to-everness",
    "title": "Neverness To Everness",
    "identity": {
-    "studio": "To verify",
-    "publisher": "To verify",
-    "platforms": "To verify",
+    "studio": "Hotta Studio",
+    "publisher": "Perfect World Games (mobile store seller: N2E ENTERTAINMENT PTE. LTD.)",
+    "platforms": "Windows PC, macOS, PlayStation 5, iOS, Android — live, free-to-play with in-app purchases; China launch 23 Apr 2026, worldwide launch 29 Apr 2026; Steam (app 4508340) and Epic Games Store followed 7 Jul 2026; current version 1.6 Crimson Vows and Final Bows (22 Dec 2026)",
     "official_logo": {
      "status": "pending_authorized_asset",
      "asset": null,
-     "note": "No authorized official vector logo on file. Typographic wordmark is used until an authorized asset is supplied; no placeholder or copied logo is published."
+     "note": "Local documentation identification logo shown in the page header (official NTE website English logo image, recorded 2027-01-02). This is NOT an authorized press-kit asset: a full press kit including logo was announced 26 Mar 2026 via UberStrategist, but its licence terms were not verified, so the authorized-logo check stays pending — replace with an authorized asset or obtain authorization before any public/commercial launch.",
+     "local_identification_asset": {
+      "path": "assets/logos/neverness-to-everness.svg",
+      "source_url": "https://nte.perfectworld.com/public/images/cover261223/nte-en-logo.png",
+      "source_page": "https://nte.perfectworld.com/en/",
+      "source_name": "NTE official website",
+      "recorded_on": "2027-01-02",
+      "dimensions": "225x201",
+      "usage": "Local documentation identification only. Not an authorized press-kit asset; replace with an authorized file or obtain authorization before any public/commercial launch."
+     }
+    },
+    "cover_image": {
+     "status": "original_pixeymode_artwork",
+     "path": "assets/covers/neverness-to-everness.webp",
+     "source_url": null,
+     "source_name": "Original artwork generated for Pixeymode (image pack: images-neverness-to-everness, hub master)",
+     "recorded_on": "2027-01-02",
+     "dimensions": "1920x720",
+     "note": "Original Pixeymode editorial urban supernatural illustration with original characters, not official artwork, not a game screenshot and not a logo. Licensed real-character use stays pending a verified press-kit/affiliate creative licence; the header logo is a separate local-identification asset and its authorized check stays pending."
     }
    },
    "official_links": [
     {
      "type": "Official Website",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://nte.perfectworld.com/en/",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Official site loaded 2027-01-02; linked from App Store and Google Play listings."
     },
     {
      "type": "Facebook",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://facebook.com/NTE.Official.Game",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Official Facebook profile Neverness to Everness - NTE loaded 2027-01-02; linked from store listings."
     },
     {
      "type": "YouTube",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://www.youtube.com/@NTE_Official",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Official channel NTE Global loaded 2027-01-02; linked from store listings."
     },
     {
      "type": "X",
      "region": "Global",
-     "url": null,
+     "url": "https://x.com/NTE_GL",
      "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "checked_on": "2027-01-02",
+     "status": "url_verified_load_unverified",
+     "note": "URL linked from App Store and Google Play listings. Profile load not verified in this browser 2027-01-02 (x.com fetch blocked), so not counted verified."
     },
     {
      "type": "Instagram",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://www.instagram.com/ntegame.official/",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Official Instagram profile NTE Global loaded 2027-01-02; linked from store listings."
     },
     {
      "type": "Discord",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://discord.gg/nte",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Invite preview loaded 2027-01-02 with server title NTE Global Official; not joined."
     },
     {
      "type": "Steam",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://store.steampowered.com/app/4508340/",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Steam app 4508340, Hotta Studio developer, Perfect World Games publisher, released 7 Jul 2026, free-to-play, live. Checked 2027-01-02."
     }
    ],
    "editorial": {
     "beginner_guides": [],
-    "news_updates": [],
-    "visual_design_briefs": []
+    "news_updates": [
+     {
+      "title": "Version 1.6 Crimson Vows and Final Bows — live 22 Dec 2026",
+      "status": "draft_unverified",
+      "url": "https://apps.apple.com/us/app/nte-neverness-to-everness/id6754593077",
+      "note": "Current version recorded 2027-01-02 from App Store version history and official site; event details to verify from official sources before publishing claims."
+     },
+     {
+      "title": "Worldwide launch 29 Apr 2026; China launch 23 Apr 2026; Steam/Epic 7 Jul 2026",
+      "status": "draft_unverified",
+      "url": "https://nte.perfectworld.com/en/",
+      "note": "Launch dates recorded 2027-01-02; verify wording on official launch FAQ before publishing."
+     }
+    ],
+    "visual_design_briefs": [
+     {
+      "title": "Neverness To Everness Guide — original Pixeymode cover pack",
+      "status": "ready_local",
+      "url": null,
+      "note": "Original Pixeymode urban supernatural artwork generated 2027-01-02, declined in 17 formats (hero-home 1920x1080, featured/article-hero 1600x900, card/article-body 1200x675, game-hub 1200x800, game-hero 1920x720 used as this page cover, article-thumb 800x450, og/fb 1200x630, ig-post 1080x1350, ig-story/tiktok-cover 1080x1920, x 1600x900, yt-thumb 1280x720, yt-community 1080x1080, discord-banner 960x540). Editorial illustration only — not official artwork or a screenshot, characters are original Pixeymode characters."
+     },
+     {
+      "title": "Neverness To Everness Beginner Guide — original Pixeymode cover pack",
+      "status": "ready_local",
+      "url": null,
+      "note": "Original Pixeymode character-forward urban supernatural artwork generated 2027-01-02, 17 formats as above. Selected files in assets/images/neverness-to-everness/ (article-hero 1600x900, card 1200x675, og 1200x630). Original character only; licensed real-character use pending. Editorial illustration only — not official artwork or a screenshot."
+     },
+     {
+      "title": "Neverness To Everness News & Updates — original Pixeymode cover pack",
+      "status": "ready_local",
+      "url": null,
+      "note": "Original Pixeymode character-forward urban supernatural artwork generated 2027-01-02, 17 formats as above. Selected files in assets/images/neverness-to-everness/ (article-hero 1600x900, card 1200x675, og 1200x630). Original character only; licensed real-character use pending. Editorial illustration only — not official artwork or a screenshot."
+     }
+    ]
    },
    "verification_notes": {
-    "regional_restrictions": "To verify per region before publishing any availability claim.",
-    "separate_chinese_client": "To verify whether a separate Chinese client/operator exists.",
-    "third_party_verification": "To verify against official sources; no third-party claim is published yet."
+    "regional_restrictions": "China launched first on 23 Apr 2026 and worldwide on 29 Apr 2026, with separate Asia, America, Europe and SEA servers reported in the official launch FAQ. Store IDs: Google Play com.hottagames.nte, App Store id6754593077. Per-region availability beyond this unverified.",
+    "separate_chinese_client": "Separate China launch verified (23 Apr 2026, before worldwide 29 Apr 2026); whether accounts/progress are fully separate from the global client is unverified — do not claim account separation without an official statement.",
+    "third_party_verification": "Verified 2027-01-02 from official sources only: nte.perfectworld.com, Steam app 4508340 (Hotta Studio developer, Perfect World Games publisher, 7 Jul 2026), Google Play com.hottagames.nte and App Store id6754593077 (seller N2E ENTERTAINMENT PTE. LTD., version 1.6, 22 Dec 2026, official channel links), official YouTube/Facebook/Instagram/Discord. X URL official-linked but profile load unverified. Press kit announced 26 Mar 2026 via UberStrategist including logo/screenshots/key art; licence terms unverified, logo shown for local documentation identification only."
    },
-   "sources": [],
+   "sources": [
+    {
+     "name": "NTE official website (EN)",
+     "url": "https://nte.perfectworld.com/en/",
+     "note": "Identity, version 1.6 events, logo image; checked 2027-01-02."
+    },
+    {
+     "name": "NTE on Steam (app 4508340)",
+     "url": "https://store.steampowered.com/app/4508340/",
+     "note": "Developer Hotta Studio, publisher Perfect World Games; released 7 Jul 2026; free-to-play. Checked 2027-01-02."
+    },
+    {
+     "name": "NTE on Google Play",
+     "url": "https://play.google.com/store/apps/details?id=com.hottagames.nte",
+     "note": "Official channel links; rating recorded 2027-01-02."
+    },
+    {
+     "name": "NTE on the App Store",
+     "url": "https://apps.apple.com/us/app/nte-neverness-to-everness/id6754593077",
+     "note": "Seller N2E ENTERTAINMENT PTE. LTD.; version 1.6.0, 22 Dec 2026; official channel links. Checked 2027-01-02."
+    },
+    {
+     "name": "NTE official Discord invite",
+     "url": "https://discord.gg/nte",
+     "note": "Preview loaded 2027-01-02; not joined."
+    },
+    {
+     "name": "Perfect World Games launch press release via UberStrategist",
+     "url": "https://www.uberstrategist.com/press-releases/nte-neverness-to-everness-confirms-multiplatform-launch-for-april-29",
+     "note": "26 Mar 2026: publisher Perfect World Games, developer Hotta Studio, launch 29 Apr 2026 PC/Mac/PS5/iOS/Android; full press kit including logo announced, licence terms unverified."
+    }
+   ],
    "seo": {
     "primary_keyword": "Neverness To Everness guide",
     "secondary_keywords": [
@@ -7640,7 +7728,7 @@
       "content": "Tips section inside the Neverness To Everness beginner guide"
      }
     ],
-    "search_volume": "To check in a keyword tool — no volume or difficulty data recorded yet.",
+    "search_volume": "Not publicly verified for NTE keyword clusters on 2027-01-02 (no public SEMrush/Ahrefs volume page found). Prior US figure 90,500/month (Pushup, Google US English, read 2027-01-01) was not re-verified; keep labelled prior, not current.",
     "title_tag": "Neverness To Everness Guide, News & Official Links | Pixeymode",
     "meta_description": "Neverness To Everness on Pixeymode: verified official links, beginner guides, news and updates with honest labels. Studio, platforms and channels checked against official sources.",
     "url_slug": "games/neverness-to-everness.html",
@@ -7653,7 +7741,7 @@
     "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
     "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
     "country_demand": {
-     "researched_on": "2027-01-01",
+     "researched_on": "2027-01-02",
      "how_to_read": [
       "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
       "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
@@ -7662,9 +7750,10 @@
       "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
      ],
      "verdict": [
-      "Open worldwide ranking: Japan leads mobile spend ($18.3M, 44% of $42.1M, AppMagic first ~2 months, published 23 Jun 2026), China leads installs ($11.5M, 27%), and the United States leads English search (keyword 90,500/month in Google US English, read 2027-01-01).",
-      "English-blog targeting: United States primary (search volume and named leading overseas market); Indonesia and Malaysia usage ranks (#19 and #30, 10 Dec 2026) make Southeast-Asia English secondary. Do not target Japan or China with English on spend alone.",
-      "US search volume likely reflects launch-year curiosity (Apr 2026) and will decay; treat as current, not evergreen.",
+      "Country update note (2027-01-02): Japan mobile-spend share 44% (AppMagic first ~2 months, Jun 2026) is superseded as a current share by a later AppMagic estimate of about 33% Japan / 26% China (about $46.4M mobile, 12.2M downloads, ~Dec 2026). Japan stays #1 mobile-spend market, share normalising.",
+      "Open worldwide ranking: Japan leads mobile spend (about 33% later estimate, superseding 44%), China leads installs and is #2 spend (26%), and the United States leads English search on the prior figure (90,500/month Google US English, read 2027-01-01, not re-verified 2027-01-02).",
+      "Publisher view (secondary summaries): cumulative all-platform billings over 2.7B CNY by late Oct 2026, overseas over China, Japan and US leading overseas; PC and PlayStation about 75% of overseas revenue early. Cite as secondary, not primary filings.",
+      "English-blog targeting: United States primary; Southeast-Asia English secondary (Indonesia and Malaysia usage ranks #19 and #30, 10 Dec 2026). Add UTC+8 plus US/EU date conversions on banner and event pages. Do not target Japan or China with English on spend alone.",
       "Secondary example check: Thailand and UAE data are publicly unavailable for this game."
      ],
      "tables": [
@@ -7739,11 +7828,65 @@
          "Largest of stage 4 by over 10x"
         ]
        ]
+      },
+      {
+       "title": "Later mobile spend estimate (supersedes 44% as current share)",
+       "metric": "Modelled mobile revenue share, AppMagic estimate (not search, not all-channel billings)",
+       "source_name": "AppMagic via MobileGamer.biz",
+       "source_url": "https://mobilegamer.biz/rockstars-mobile-gta-games-pass-95m-as-free-to-play-contenders-emerge/",
+       "date": "About Dec 2026, read 2027-01-02",
+       "rows": [
+        [
+         "Japan",
+         "about 33%",
+         "Of about $46.4M mobile revenue since launch; 12.2M downloads total"
+        ],
+        [
+         "China",
+         "26%",
+         "#2 mobile spend; installs leader in early data"
+        ],
+        [
+         "Note",
+         "44% superseded",
+         "Jun 2026 first-~2-months share is historical, not current"
+        ]
+       ]
+      },
+      {
+       "title": "Early installs by country (7 weeks)",
+       "metric": "Download share estimate (proxy, not search)",
+       "source_name": "AppMagic via MobileGamer.biz",
+       "source_url": "https://mobilegamer.biz/data-digest-pixel-flow-hits-100m-mays-top-games-neverness-to-everness-pokemon-go-more/",
+       "date": "May 2026 data, read 2027-01-02",
+       "rows": [
+        [
+         "China",
+         "28% downloads",
+         "Spend 28% in same window"
+        ],
+        [
+         "United States",
+         "12% downloads",
+         "Spend 10%"
+        ],
+        [
+         "Japan",
+         "10% downloads",
+         "Spend 43% in same early window"
+        ],
+        [
+         "Indonesia",
+         "4% downloads",
+         "SEA English secondary signal"
+        ]
+       ]
       }
      ],
      "unavailable": [
-      "Website traffic share by country and Google Trends index: publicly unavailable (publisher subdomain; Trends sign-in wall), checked 2027-01-01.",
-      "Keyword volume outside US-English and later country-split spend: publicly unavailable, checked 2027-01-01."
+      "Website traffic share by country and Google Trends index: publicly unavailable (publisher subdomain; Trends sign-in wall), checked 2027-01-02.",
+      "Keyword volume outside the prior US-English figure, and any current US volume: publicly unavailable / not re-verified, checked 2027-01-02.",
+      "Thailand and UAE search, traffic and spend splits: publicly unavailable, checked 2027-01-02."
      ],
      "sources": [
       {
@@ -7757,18 +7900,529 @@
       {
        "name": "Pushup keyword volume checker",
        "url": "https://www.pushup.io/tools/keyword-volume-checker"
+      },
+      {
+       "name": "AppMagic later estimate via MobileGamer.biz",
+       "url": "https://mobilegamer.biz/rockstars-mobile-gta-games-pass-95m-as-free-to-play-contenders-emerge/"
+      },
+      {
+       "name": "Sensor Tower April 2026 downloads",
+       "url": "https://sensortower.com/blog/top-10-worldwide-mobile-games-by-revenue-and-downloads-in-april-2026"
       }
      ]
+    },
+    "deep_research": {
+     "researched_on": "2027-01-02",
+     "method": "Public web only, no sign-in, SEMrush / Ahrefs / SimilarWeb style, researched 2027-01-02. Official status verified live on the official 1.6 notice; most other facts are dated index sources. No public keyword-volume database for NTE terms was found, so no volumes are quoted and difficulty is labelled SERP inference. The prior US 90,500/month figure was not re-verified and stays labelled prior, not current.",
+     "verdict": "NTE is live, not upcoming: version 1.6 Crimson Vows and Final Bows runs 23 Dec 2026 to 3 Feb 2027, phase 2 (Ellie + Zankou rerun) starts 13 Jan 2027. Do not target head terms owned by the official site, Game8, Mobalytics and Prydwen. Win dated decision and life-sim long-tails: pull-or-save, no-50/50 F2P math, selector choice, City Tycoon and Fons economy, 110 GB storage pain, and the ANANTA comparison wave around 15 Jan 2027. Release-date, pre-register and beta framing is stale.",
+     "metrics": [
+      {
+       "label": "Keyword volume / difficulty (SEMrush, Ahrefs)",
+       "value": "Not publicly verified: no public SEMrush, Ahrefs or SimilarWeb keyword-volume page for NTE terms was found without sign-in on 2027-01-02. No number is recorded until measured in a real tool with country and date.",
+       "source_name": "SEMrush / Ahrefs public pages",
+       "source_url": "https://ahrefs.com/keywords-explorer"
+      },
+      {
+       "label": "Current version (official, verified live)",
+       "value": "Version 1.6 Crimson Vows and Final Bows, 23 Dec 2026 to 3 Feb 2027; phase 1 Nitsa + Iroi rerun to 13 Jan 2027, phase 2 Ellie + Zankou rerun 13 Jan to 3 Feb 2027 (UTC+8).",
+       "source_name": "NTE official 1.6 notice",
+       "source_url": "https://nte.perfectworld.com/en/article/news/gamenews/20261221/265734.html"
+      },
+      {
+       "label": "Release and platforms",
+       "value": "China 23 Apr 2026, worldwide 29 Apr 2026, Steam and Epic added July 2026. Windows, Mac, PS5, iOS, Android; no Xbox or Switch announced. Free-to-play.",
+       "source_name": "Wikipedia / GachaLab index",
+       "source_url": "https://en.wikipedia.org/wiki/Neverness_to_Everness"
+      },
+      {
+       "label": "Gacha guarantee (index, verify in game)",
+       "value": "No 50/50 on limited boards, hard guarantee 90 rolls, soft pity about 70, shared pity; standard S-Class selector after 50 rolls; 160 Annulith = 1 roll. Base rates conflict between sources, do not publish a rate unchecked.",
+       "source_name": "GachaFans reroll guide",
+       "source_url": "https://gachafans.com/nte/guides/reroll-guide"
+      },
+      {
+       "label": "Codes at 1 Jan 2027 (tracker consensus)",
+       "value": "MIRTH and WINTERGIFTNTE are the consensus active pair to about 31 Jan 2027; trackers disagree wildly on older codes, so test in game before listing.",
+       "source_name": "allthings.how codes",
+       "source_url": "https://allthings.how/neverness-to-everness-codes/"
+      },
+      {
+       "label": "PC storage and specs (index)",
+       "value": "Steam PC about 110 GB; minimum i7-10700, GTX 1660 or RX 5600, 16 GB RAM; recommended i7-12700, RTX 3060, 32 GB RAM. Mobile needs about 20-25 GB free.",
+       "source_name": "GachaFans system requirements",
+       "source_url": "https://gachafans.com/nte/guides/system-requirements-and-size"
+      }
+     ],
+     "clusters": [
+      {
+       "cluster": "Worth playing / free-to-play",
+       "cluster_ar": "هل تستحق اللعب / مجانية",
+       "intent": "Decision",
+       "long_tail_keywords": [
+        "is neverness to everness worth playing in 2027",
+        "nte f2p friendly no 50/50 explained",
+        "how many pulls can f2p save per version nte",
+        "nte vs genshin gacha",
+        "nte vs zenless zone zero gacha"
+       ],
+       "difficulty_inference": "Medium (many opinion pages, few dated Jan 2027)",
+       "content_to_create": "Honest dated verdict, F2P math table, who should skip",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Banner decision 1.6",
+       "cluster_ar": "قرار البانر 1.6",
+       "intent": "Decision",
+       "long_tail_keywords": [
+        "should you pull nitsa or save for ellie",
+        "nte 1.6 banner schedule phase 2 january 13",
+        "ellie nte worth pulling healer",
+        "save for nte 2.0 or pull now",
+        "zankou rerun worth pulling nte"
+       ],
+       "difficulty_inference": "Low-Medium now, spikes 13 Jan and early Feb",
+       "content_to_create": "Pull or save guide with shared-pity rules and roster flowchart",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Beginner / selector / reroll",
+       "cluster_ar": "البداية والاختيار وإعادة البدء",
+       "intent": "Informational",
+       "long_tail_keywords": [
+        "nte beginner guide first week 2027",
+        "which standard s class selector to pick nte",
+        "is rerolling worth it in nte 2027",
+        "nte beginner mistakes city tycoon",
+        "how to get chiz free nte"
+       ],
+       "difficulty_inference": "Medium (GachaFans and GameWith are strong)",
+       "content_to_create": "First-7-days checklist and selector decision tree",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Codes / free currency",
+       "cluster_ar": "الأكواد والعملة المجانية",
+       "intent": "Transactional",
+       "long_tail_keywords": [
+        "nte codes january 2027",
+        "nte code mirth",
+        "nte code wintergiftnte",
+        "how to redeem codes nte",
+        "free annulith sources nte 1.6"
+       ],
+       "difficulty_inference": "Hard head term, Medium expiry-dated long-tail",
+       "content_to_create": "Dated codes page, tested codes only, expired list separated",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Tier list / teams / builds",
+       "cluster_ar": "الترتيب والفرق والبناءات",
+       "intent": "Informational",
+       "long_tail_keywords": [
+        "nte tier list 1.6 nitsa",
+        "best f2p teams nte",
+        "nte esper cycle explained",
+        "nitsa build nte",
+        "ellie build nte"
+       ],
+       "difficulty_inference": "Hard (Mobalytics, Prydwen and Game8 databases)",
+       "content_to_create": "Budget F2P angle and per-character long-tails only",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "City life / Tycoon",
+       "cluster_ar": "حياة المدينة والتايكون",
+       "intent": "Informational",
+       "long_tail_keywords": [
+        "how to make fons fast nte",
+        "nte cafe tycoon guide",
+        "best apartment furniture buffs nte",
+        "best car to buy first nte",
+        "nte housing guide"
+       ],
+       "difficulty_inference": "Low-Medium (thin, scattered coverage)",
+       "content_to_create": "Life-sim economy guides: cafe, apartment, vehicles, Fons",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Platforms / tech",
+       "cluster_ar": "المنصات والتقنية",
+       "intent": "Decision",
+       "long_tail_keywords": [
+        "nte system requirements pc 110gb",
+        "can my pc run neverness to everness",
+        "nte on xbox switch mac steam deck",
+        "nte cross progression server transfer",
+        "nte download size ps5 mobile"
+       ],
+       "difficulty_inference": "Medium (spec pages exist, decision help is thin)",
+       "content_to_create": "Spec and size table by platform, server-choice warning",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "ANANTA comparison",
+       "cluster_ar": "المقارنة مع ANANTA",
+       "intent": "Decision",
+       "long_tail_keywords": [
+        "ananta vs neverness to everness",
+        "which to play ananta or nte january 2027",
+        "anime gta nte vs ananta gacha",
+        "nte vs tower of fantasy"
+       ],
+       "difficulty_inference": "Medium, rising to the 15 Jan 2027 ANANTA launch",
+       "content_to_create": "Side-by-side table, monetisation first, update after launch",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Endgame / events",
+       "cluster_ar": "نهاية اللعبة والفعاليات",
+       "intent": "Informational",
+       "long_tail_keywords": [
+        "beyond the rails guide two teams nte",
+        "nte 1.6 events rewards annulith",
+        "anomaly pilgrimage inquisitor guide nte",
+        "nte event deadlines february 3 2027"
+       ],
+       "difficulty_inference": "Medium (event pages are fast but shallow)",
+       "content_to_create": "Event deadline tracker and two-team endgame explainer",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Spending value",
+       "cluster_ar": "قيمة الإنفاق",
+       "intent": "Transactional",
+       "long_tail_keywords": [
+        "nte mining permit worth it",
+        "nte top up official web shop",
+        "cost to guarantee limited character nte 90 pulls",
+        "nte starter pack worth it steam"
+       ],
+       "difficulty_inference": "Medium, high trust risk",
+       "content_to_create": "Value math, official channel only, anti-scam warning",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Lore / characters",
+       "cluster_ar": "القصة والشخصيات",
+       "intent": "Informational",
+       "long_tail_keywords": [
+        "who is nitsa nte",
+        "who is ellie nte",
+        "nte upcoming characters 2.0",
+        "hethereau districts map nte",
+        "who is sinclair nte"
+       ],
+       "difficulty_inference": "Low-Medium (known versus rumour is poorly labelled)",
+       "content_to_create": "Character hub pages with known-versus-rumour labelling",
+       "search_volume": "not publicly verified"
+      }
+     ],
+     "paa_questions": [
+      "Is Neverness To Everness free to play?",
+      "Is NTE on Xbox or Switch?",
+      "How big is NTE in GB?",
+      "Does NTE have a 50/50?",
+      "How many pulls guarantee a limited character in NTE?",
+      "Is rerolling worth it in NTE?",
+      "Who should I pick from the NTE selector?",
+      "How do I get Chiz free in NTE?",
+      "Can I change server or play cross-platform in NTE?",
+      "When do Ellie and version 2.0 release in NTE?",
+      "Is NTE worth playing in 2027?",
+      "ANANTA or NTE: which should I play?"
+     ],
+     "competitors": [
+      "Official site owns navigational, patch-note, download and top-up intent: nte.perfectworld.com.",
+      "Databases own tier, teams and builds: Game8, Mobalytics, Prydwen and GameWith.",
+      "Fast niche hubs are the real long-tail competition: GachaFans, allthings.how, ntebuild, KodeGG, gamermir and gachalab, with dated tables and FAQ blocks.",
+      "Codes farms publish long conflicting lists; tested, expiry-dated codes are the trust gap.",
+      "Winning format: answer first, dated table, pull-if / save-if rules, FAQ, sources and changelog. Stale launch-era pages without a version stamp are beatable."
+     ],
+     "official_site": {
+      "structure": "Official English site with dated patch notices (exact UTC+8 dates), maintenance and compensation, banner and event windows, download and top-up centre. Verified live on the 1.6 notice, 2027-01-02.",
+      "cannot_outrank": "Brand term, official download, exact patch-note titles, account and top-up pages.",
+      "can_outrank": "Pull advice, F2P math, selector guidance, builds, codes roundup, comparisons and worth-playing verdicts: the official site does none of these. Pixeymode is the translation, decision and honesty layer, citing official dates."
+     },
+     "audience": [
+      "Steam is a PC slice only: Very Positive about 85% of about 11,376 reviews, concurrents about 2.5-2.7k around 27 Dec 2026 to 1 Jan 2027 (index). Most players are off-Steam, so do not read Steam as total population.",
+      "Critics versus players gap: launch-era OpenCritic about 71 and Metacritic PS5 73 against Steam Very Positive; worth-playing content must cover story pacing, grind gates, performance and heat honestly.",
+      "Mobile: Google Play about 4.6 stars; US Role Playing usage rank about #117-123 in Nov-Dec 2026 SimilarWeb app pages (index, gated detail).",
+      "Discovery is video and social first: YouTube, X, Discord, TikTok, Reddit and Twitch are the official channels; answer what clips raise."
+     ],
+     "opportunities": [
+      "Dated F2P pull-economy math per version: pulls saved, guarantee cost, selector value.",
+      "City Tycoon, cafe, apartment and vehicle Fons economy as one system: the clearest differentiation gap.",
+      "Trustworthy codes: tested in game, expiry shown, expired separated.",
+      "Selector and shared-pity decision tools for beginners and returners.",
+      "Storage and spec help by device, including the 110 GB PC install.",
+      "ANANTA switcher guide after the 15 Jan 2027 launch, with F2P time-budget angle.",
+      "Version 2.0 known-versus-rumour tracker; no official 2.0 date was found."
+     ],
+     "hub_structure": "/neverness-to-everness/ hub (version, phase dates, codes, next banner) -> /beginner-guide/, /codes/, /banner-schedule/, /should-you-pull/, /tier-list-f2p/, /city-tycoon-fons/, /system-requirements/, /ananta-vs-nte/, character pages for current and upcoming S-Class only. Every page: version, last-checked date, official source, FAQ, hub and sibling links.",
+     "affiliate_intent": [
+      "No official NTE affiliate programme was found publicly; unverified, check Perfect World partnership pages before claiming one.",
+      "Never promote third-party top-up sites asking for account login: ToS and account risk. Official top-up explainer only, no commercial link needed.",
+      "Safe value content: Mining Permit math, Steam starter packs with honest low-value verdict, SSD, controller and phone-cooling hardware with disclosure.",
+      "Label every commercial link, date every price, never sell cheap Annulith."
+     ],
+     "content_plan_30_days": [
+      {
+       "order": 1,
+       "publish": "Days 1-10",
+       "article": "Neverness To Everness hub: version 1.6 status and codes",
+       "intent": "Navigational",
+       "format": "Hub pillar",
+       "internal_links": "All spokes"
+      },
+      {
+       "order": 2,
+       "publish": "Days 1-10",
+       "article": "NTE codes January 2027, tested and expiry-dated",
+       "intent": "Transactional",
+       "format": "Table",
+       "internal_links": "Hub, codes"
+      },
+      {
+       "order": 3,
+       "publish": "Days 1-10",
+       "article": "NTE beginner guide: first week in 2027",
+       "intent": "Informational",
+       "format": "Checklist",
+       "internal_links": "Beginner guide, hub"
+      },
+      {
+       "order": 4,
+       "publish": "Days 1-10",
+       "article": "Which standard S-Class selector should you pick in NTE?",
+       "intent": "Decision",
+       "format": "Decision guide",
+       "internal_links": "Beginner guide, hub"
+      },
+      {
+       "order": 5,
+       "publish": "Days 1-10",
+       "article": "Should you pull Nitsa or save for Ellie?",
+       "intent": "Decision",
+       "format": "Decision guide",
+       "internal_links": "Hub, codes"
+      },
+      {
+       "order": 6,
+       "publish": "Days 1-10",
+       "article": "NTE free-to-play pull math for version 1.6",
+       "intent": "Decision",
+       "format": "Table",
+       "internal_links": "Hub, codes"
+      },
+      {
+       "order": 7,
+       "publish": "Days 1-10",
+       "article": "NTE system requirements and 110 GB storage guide",
+       "intent": "Informational",
+       "format": "Table",
+       "internal_links": "Beginner guide, hub"
+      },
+      {
+       "order": 8,
+       "publish": "Days 11-20",
+       "article": "City Tycoon and Fons economy guide",
+       "intent": "Informational",
+       "format": "Guide",
+       "internal_links": "Beginner guide, hub"
+      },
+      {
+       "order": 9,
+       "publish": "Days 11-20",
+       "article": "Ellie preview: known versus unknown before 13 Jan",
+       "intent": "Informational",
+       "format": "Explainer",
+       "internal_links": "Hub, codes"
+      },
+      {
+       "order": 10,
+       "publish": "Days 11-20",
+       "article": "NTE 1.6 phase 2 update: Ellie and Zankou rerun",
+       "intent": "Informational",
+       "format": "Explainer",
+       "internal_links": "Hub, codes"
+      },
+      {
+       "order": 11,
+       "publish": "Days 11-20",
+       "article": "ANANTA vs Neverness To Everness: which to play?",
+       "intent": "Decision",
+       "format": "Comparison table",
+       "internal_links": "Hub, codes"
+      },
+      {
+       "order": 12,
+       "publish": "Days 21-30",
+       "article": "Best free-to-play teams and Esper Cycle explained",
+       "intent": "Informational",
+       "format": "Guide",
+       "internal_links": "Beginner guide, hub"
+      },
+      {
+       "order": 13,
+       "publish": "Days 21-30",
+       "article": "Apartment, furniture buffs and first car guide",
+       "intent": "Informational",
+       "format": "Guide",
+       "internal_links": "Beginner guide, hub"
+      },
+      {
+       "order": 14,
+       "publish": "Days 21-30",
+       "article": "NTE 2.0 tracker: known versus rumour, save-or-pull math",
+       "intent": "Decision",
+       "format": "Decision guide",
+       "internal_links": "Hub, codes"
+      }
+     ],
+     "unverified_conflicts": [
+      "Keyword volume, difficulty and CPC: not publicly verified without a paid tool; difficulty here is inference only.",
+      "Prior US search 90,500/month: not re-verified on 2027-01-02; keep labelled prior with its original scope and date.",
+      "Official version 2.0 date and banner order: not found; hub dates for 2.0 characters are speculative and conflict.",
+      "Gacha base rates conflict (0.99% versus about 1.88%); PS5 install size and Mac spec table unverified.",
+      "Codes beyond MIRTH and WINTERGIFTNTE: tracker disagreement, needs in-game test.",
+      "PAA questions are inferred from ranking FAQs, not observed live; verify in a live SERP before FAQ schema.",
+      "Official affiliate or creator programme terms: unverified."
+     ],
+     "sources": [
+      {
+       "name": "NTE official 1.6 notice (verified live 2027-01-02)",
+       "url": "https://nte.perfectworld.com/en/article/news/gamenews/20261221/265734.html"
+      },
+      {
+       "name": "Gematsu version 1.6 (index)",
+       "url": "https://www.gematsu.com/2026/12/neverness-to-everness-version-1-6-update-crimson-vows-and-final-bows-launches-december-23"
+      },
+      {
+       "name": "GachaFans reroll and system guides (index)",
+       "url": "https://gachafans.com/nte/guides/reroll-guide"
+      },
+      {
+       "name": "allthings.how codes (index)",
+       "url": "https://allthings.how/neverness-to-everness-codes/"
+      },
+      {
+       "name": "Game8 NTE hub (index)",
+       "url": "https://game8.co/articles/games/neverness-to-everness"
+      },
+      {
+       "name": "Mobalytics teams (index)",
+       "url": "https://mobalytics.gg/neverness-to-everness/teams"
+      },
+      {
+       "name": "Prydwen team building (index)",
+       "url": "https://www.prydwen.gg/neverness-to-everness/guides/team-building"
+      },
+      {
+       "name": "PocketGamer AppMagic spend Jun 2026 (index)",
+       "url": "http://www.pocketgamer.biz/neverness-to-everness-steers-towards-50m-in-two-months-on-mobile/"
+      },
+      {
+       "name": "MobileGamer AppMagic later estimate (index)",
+       "url": "https://mobilegamer.biz/rockstars-mobile-gta-games-pass-95m-as-free-to-play-contenders-emerge/"
+      },
+      {
+       "name": "Sensor Tower April 2026 (index)",
+       "url": "https://sensortower.com/blog/top-10-worldwide-mobile-games-by-revenue-and-downloads-in-april-2026"
+      },
+      {
+       "name": "Top-up risk guide (index)",
+       "url": "https://ntegame.net/en/guides/topup-guide/"
+      },
+      {
+       "name": "ANANTA vs NTE comparison (index)",
+       "url": "https://anantapedia.com/en/community/ananta-vs-neverness-to-everness/"
+      }
+     ],
+     "arabic_translation": {
+      "title": "الترجمة بالدارجة المغربية — بحث SEO ديال Neverness To Everness",
+      "intro": "بحث SEO كامل على NTE تدار في 2027-01-02 من مصادر عمومية بلا دخول. حتى حجم بحث ما مخترع: ما تلقى حتى قاعدة عمومية لأحجام كلمات NTE، والصعوبة استنتاج موسوم. الكلمات كتبقى بالإنجليزية والشرح بالدارجة.",
+      "verdict": "اللعبة خدامة دابا في النسخة 1.6 حتى 3 فبراير 2027، والمرحلة الثانية Ellie في 13 يناير. ما نحاربوش على الكلمات الكبيرة ديال الموقع الرسمي وقواعد البيانات، نربحو قرارات مؤرخة: نسحب ولا نخزن، حساب F2P بلا 50/50، اختيار selector، اقتصاد City Tycoon وFons، مشكل 110 GB، ومقارنة ANANTA.",
+      "country_update": "تحديث الدول: حصة اليابان من إنفاق الموبايل نزلات من 44% في أول شهرين إلى حوالي 33% في تقدير AppMagic لاحق، والصين 26%. الرقم القديم 44% ولى superseded كحصة حالية، ورقم بحث أمريكا 90,500 ما تعاودش تأكد.",
+      "clusters_note": "11 مجموعة كاملة بالكلمات الطويلة بالإنجليزية، النية والصعوبة الاستنتاجية والمحتوى اللي خاصو يتكتب.",
+      "plan_note": "خطة 30 يوم مربوطة بتواريخ حقيقية: مرحلة Ellie في 13 يناير، إطلاق ANANTA في 15 يناير، ونهاية 1.6 في 3 فبراير 2027.",
+      "affiliate_note": "حتى برنامج affiliate رسمي ما تلقى عموميا. ما نروجو حتى موقع top-up كيطلب الدخول للحساب، غير شرح القناة الرسمية وعتاد ب disclosure.",
+      "unverified_note": "الأحجام والصعوبة وتاريخ 2.0 ونسب gacha والأكواد من غير MIRTH وWINTERGIFTNTE غير مؤكدة وخاصها تحقق قبل النشر."
+     }
     }
    },
    "player_reviewer_opinions": {
-    "status": "not_collected_yet",
-    "checked_on": null,
-    "summary": "",
-    "sources": [],
-    "positives": [],
-    "negatives": [],
-    "disagreements": []
+    "status": "collected_for_audit",
+    "checked_on": "2027-01-02",
+    "summary": "Players rate NTE warmly on Steam and mobile stores, praising the city of Hethereau, side activities and a comparatively friendly gacha, while launch critics on PS5 were more measured about combat depth, bugs and stamina caps; recent player sentiment is warmer than launch critic scores.",
+    "sources": [
+     {
+      "name": "Steam players",
+      "type": "Player reviews (Steam)",
+      "url": "https://store.steampowered.com/app/4508340/",
+      "date": "2026-12-15",
+      "checked_on": "2027-01-02",
+      "platform_version": "Windows PC (Steam), version 1.5 period",
+      "rating": "Very Positive — 84% positive of 4,550 English reviews; 92% positive in the last 30 days (read Dec 2026)",
+      "summary": "Steam players praise exploring Hethereau, driving, property and side businesses, and say the gacha treats free players kindly. Complaints centre on weekly City Stamina caps, weak combat feel for some long-term players, bugs and boring event minigames."
+     },
+     {
+      "name": "Google Play players",
+      "type": "Player reviews (Google Play)",
+      "url": "https://play.google.com/store/apps/details?id=com.hottagames.nte",
+      "date": "2027-01-02",
+      "checked_on": "2027-01-02",
+      "platform_version": "Android, version 1.6 period",
+      "rating": "4.6 out of 5 from 160,367 ratings (checked 2 Jan 2027)",
+      "summary": "Android players are warm overall, bringing up city exploration, story and characters and free-play value most; recurring concerns are mobile performance, storage size and driving controls."
+     },
+     {
+      "name": "App Store players (US)",
+      "type": "Player reviews (App Store)",
+      "url": "https://apps.apple.com/us/app/nte-neverness-to-everness/id6754593077",
+      "date": "2027-01-02",
+      "checked_on": "2027-01-02",
+      "platform_version": "iOS, version 1.6.0 (22 Dec 2026)",
+      "rating": "4.7 out of 5 from 20K ratings (US store, checked 2 Jan 2027)",
+      "summary": "iOS players rate it warmest, in line with the other mobile store; the listing shows strong satisfaction alongside the usual live-service complaints recorded on other platforms."
+     },
+     {
+      "name": "Metacritic critics",
+      "type": "Review aggregator (critics)",
+      "url": "https://www.metacritic.com/game/nte-neverness-to-everness/",
+      "date": "2026-04-29",
+      "checked_on": "2027-01-02",
+      "platform_version": "PlayStation 5 launch version (April-May 2026)",
+      "rating": "Metascore 73 from 12 critic reviews; user score 6.9 from 224 ratings (checked 2 Jan 2027)",
+      "summary": "Launch critics were measured: six positive and six mixed reviews, from Game8 at 86 and Push Square at 80 down to DualShockers at 65, praising the stylish lively city and generous gacha while questioning depth and polish."
+     },
+     {
+      "name": "Push Square review",
+      "type": "Review site",
+      "url": "https://www.pushsquare.com/companies/hotta_studio",
+      "date": "2026-05-04",
+      "checked_on": "2027-01-02",
+      "platform_version": "PlayStation 5 launch version",
+      "rating": "8 out of 10 (the review site's own score, not a Pixeymode score)",
+      "summary": "Push Square recommended it for players who like urban open worlds with life-sim elements, calling Hethereau a beautiful, vibrant sandbox, while noting some irritating characters."
+     }
+    ],
+    "positives": [
+     "Hethereau city exploration, driving, property and side activities",
+     "Comparatively friendly gacha for free players, per players and critics",
+     "Warm mobile store ratings (4.6-4.7) and Very Positive Steam rating",
+     "Recent Steam sentiment warmer than all-time (92% last 30 days)"
+    ],
+    "negatives": [
+     "Weekly City Stamina caps feel artificial to some players",
+     "Combat depth and feel questioned by critics and some long-term players",
+     "Bugs, event minigames and story pacing criticised since launch",
+     "Mobile performance, storage size and driving controls on phones"
+    ],
+    "disagreements": [
+     "Steam players 84% positive and mobile 4.6-4.7 versus Metacritic critics 73 and users 6.9 on PS5",
+     "Critic range Game8 86 and Push Square 80 versus DualShockers 65",
+     "Launch critic scores (Apr-May 2026, version 1.0) versus warmer recent player sentiment in version 1.5-1.6"
+    ]
    }
   },
   {
