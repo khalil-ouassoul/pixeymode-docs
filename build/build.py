@@ -44,6 +44,10 @@ def validate():
             else:
                 assert not l["url"], (g["slug"], l)  # unverified carries no URL
         assert g["seo"]["primary_keyword"] and len(g["seo"]["secondary_keywords"]) == 8
+        op = g.get("player_reviewer_opinions") or {}
+        for src in op.get("sources", []):
+            assert src["name"] and src["url"].startswith("https://") and src["date"] and src["checked_on"], (g["slug"], src)
+            assert src["platform_version"] and src["rating"] and src["summary"], (g["slug"], src)
     for a in ARTICLES:
         assert a["status"] == "draft_unverified" and a["claims_to_verify"]
         for vc in a.get("verified_claims", []):
@@ -369,6 +373,37 @@ def seo_research_html(seo):
 </div>"""
 
 # ---------- game page ----------
+
+def opinions_html(g):
+    """What players and reviewers say (Khalil editorial rule 2027-01-02):
+    sourced opinions from people who actually played, summarised in our
+    words. Never Pixeymode hands-on, never a Pixeymode score."""
+    op = g.get("player_reviewer_opinions") or {}
+    disclaimer = ('<div class="claims"><strong>Source opinions only — not Pixeymode hands-on, no Pixeymode score</strong>'
+        '<p class="muted" style="margin:6px 0 0">Khalil has not necessarily played this game. This section collects '
+        'what players and reviewers who actually played it say, summarised in our own words with source, link, date '
+        'and version/platform. Ratings and scores below belong to their sources; Pixeymode gives no score here and '
+        'does not present these opinions as hands-on experience.</p></div>')
+    if not op.get("sources"):
+        return disclaimer + ('<p class="empty">No sourced player/reviewer summary yet. This section is filled only '
+            'from trusted sources that actually played the game, with source, link, date and version/platform — '
+            'never invented.</p>')
+    rows = "".join(
+        f"<tr><td><a href='{esc(x['url'])}' rel='noopener'><strong>{esc(x['name'])}</strong></a>"
+        f"<div class='muted small'>{esc(x['type'])}</div></td><td>{esc(x['date'])}</td>"
+        f"<td>{esc(x['platform_version'])}</td><td>{esc(x['rating'])}</td><td>{esc(x['summary'])}</td></tr>"
+        for x in op["sources"])
+    def lst(title, items):
+        if not items: return ""
+        return f"<h3>{title}</h3><ul class='plain'>" + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>"
+    return (disclaimer + f"<p>{esc(op.get('summary',''))}</p>"
+        '<div class="table-wrap"><table><thead><tr><th>Source</th><th>Date</th><th>Platform / version</th>'
+        '<th>Source-reported rating</th><th>What they say (our summary)</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>"
+        + lst("Positives", op.get("positives", []))
+        + lst("Negatives", op.get("negatives", []))
+        + lst("Disagreements between sources", op.get("disagreements", [])))
+
 def game_page(g):
     prefix = "../"
     done, pct = completeness(g)
@@ -515,6 +550,9 @@ beginner guide, image formats, SEO and verification. Scroll, or jump with “On 
 {editorial_list('beginner_guides', 'No beginner guide recorded yet.') if g['editorial'].get('beginner_guides') or not guides else ''}
 {guide_html}</section>
 
+<section id="player-reviewer-opinions"><h2><span class="num">4b</span> What players and reviewers say</h2>
+{opinions_html(g)}</section>
+
 <section id="image-formats"><h2><span class="num">5</span> Image formats</h2>
 <p class="muted">The full {len(FORMATS)}-format specification that applies to this game on Pixeymode and social media.</p>
 {formats_table()}</section>
@@ -554,7 +592,9 @@ beginner guide, image formats, SEO and verification. Scroll, or jump with “On 
 </section>"""
 
     toc_items = [("identity", "1 · Identity"), ("official-links", "2 · Official links"), ("news", "3 · News"),
-                 ("beginner-guide", "4 · Beginner guide"), ("image-formats", "5 · Image formats"),
+                 ("beginner-guide", "4 · Beginner guide"),
+                 ("player-reviewer-opinions", "4b · What players and reviewers say"),
+                 ("image-formats", "5 · Image formats"),
                  ("seo", "6 · SEO"), ("verification", "7 · Verification & sources"),
                  ("editorial-status", "8 · Editorial status")]
     if seo.get("deep_research"):
@@ -643,6 +683,10 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-02", "Player/reviewer opinions for Entropy, Aniimo and Endfield prepared for Audit",
+         "New editorial rule applied to Project Entropy, Aniimo and Arknights: Endfield and generalised in the template for every game: a What players and reviewers say section (4b) collecting opinions only from trusted sources that actually played the game, with source, link, date and version/platform, summarised in our own words with positives, negatives and disagreements. Ratings and scores belong to their sources; Pixeymode gives no score and does not present source opinions as hands-on experience, and Khalil has not necessarily played the game. The other 29 games carry the honest empty state until sourced. Local documentation is the source of truth first, Audit checks each game, then articles/site take the approved summary. Prepared locally, not published."),
+        ("2027-01-01", "Project Entropy deep SEO research prepared locally for Audit",
+         "Deep SEO research for Project Entropy (FunPlus, also marketed as Entropy 2099) integrated locally into Section 6 of its page, prepared for Audit checking before any final publishing (GitHub Worker deploys last): 9 keyword clusters with 66 long-tail keywords, intent and labelled SERP-inference difficulty, no invented volumes (none publicly available), competitors and winning formats, official-site can/cannot outrank, audience signals, content gaps, hub structure, the prioritized 20-article 30-day plan, honest affiliate intent (no official programme found; emulator only, top-up not recommended until authorisation is verified) and unverified/conflicts. Existing country demand reused with a dated country update note. English with full Arabic via the EN/Arabic toggle; keywords stay in English."),
         ("2027-01-01", "Project Entropy original covers integrated",
          "Project Entropy now has its own original Pixeymode image pack: 3 generated sci-fi strategy masters (hub, beginner guide, news) declined in 17 formats each (51 images), with the hub game-hero as the page cover and selected beginner-guide/news covers under assets/images/entropy/. These are original Pixeymode editorial illustrations — not official artwork, logos or screenshots — so no authorization is pending for the cover; the header logo is a separate local-identification asset and its authorized check stays pending. Alt-text guidance and honest labelling are recorded in the pack README and Section 8 visual briefs."),
         ("2027-01-01", "Project Entropy documentation prepared for Audit",

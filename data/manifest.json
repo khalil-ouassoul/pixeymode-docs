@@ -9,7 +9,7 @@
     {
       "slug": "aniimo",
       "title": "Aniimo",
-      "sha256": "6809acd5c76157216284b3f673357607cd8eeca645183cb3ad58ca515d59d286",
+      "sha256": "61ad627c36b6c8b494ab5b3e3bf12ded4449716d62af22b83127fb5406d90075",
       "page": "games/aniimo.html",
       "completeness_percent": 77,
       "verified_links": 6,
@@ -18,7 +18,7 @@
     {
       "slug": "arknights",
       "title": "Arknights",
-      "sha256": "f20a98d28ffd70fbff374775b5061226a9fafea91b555dffb87d6f065e1c7928",
+      "sha256": "17ddaa92a2b5b787663eff4550261d9c93a54ec4bdff25cc9045d97e55b4ddbc",
       "page": "games/arknights.html",
       "completeness_percent": 46,
       "verified_links": 2,
@@ -27,7 +27,7 @@
     {
       "slug": "arknights-endfield",
       "title": "Arknights: Endfield",
-      "sha256": "c7d13220fa46ab9e2cc86abd87051206a2acccfdd207036675b421c776552e18",
+      "sha256": "094bd0641d4957c3f4375b2ed0a3c3599b7ef45e62db57455a559a232bbcf456",
       "page": "games/arknights-endfield.html",
       "completeness_percent": 92,
       "verified_links": 7,
@@ -36,7 +36,7 @@
     {
       "slug": "azur-promilia",
       "title": "Azur Promilia",
-      "sha256": "8088e3de824d5a2767b17c5114a2d77b40cba10b540faa20571631b59a48151b",
+      "sha256": "8dce3b6323f7a7730f7389af82aefbd1f5b15cd4e46ef3fa1e48ef80703bdc62",
       "page": "games/azur-promilia.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -45,7 +45,7 @@
     {
       "slug": "darkorbit",
       "title": "DarkOrbit",
-      "sha256": "9838a71b92c0a8da4885aa46ba46f440dc4a01c2c3b9041d864915a25e679bfd",
+      "sha256": "0d5dc9c1ba0439c511d3d09b45b528d11f8960b5521a2c363ee241416ed18209",
       "page": "games/darkorbit.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -54,7 +54,7 @@
     {
       "slug": "drakensang-online-shadow-of-the-immortals",
       "title": "Drakensang Online: Shadow of the Immortals",
-      "sha256": "b5b4fe3b0018d6c0c0327524c1f81bd8ed5a6a9b1ad65cdf14d341b7a4eddd09",
+      "sha256": "8eea20999fb2040cf2fe5adfe0ab8215c450a8d67f6430af1385a80f69003c3f",
       "page": "games/drakensang-online-shadow-of-the-immortals.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -63,7 +63,7 @@
     {
       "slug": "enlisted",
       "title": "Enlisted",
-      "sha256": "4a1714049548d7351eabef022b2005ef26eadee25c5475c186b494c5c91feedc",
+      "sha256": "d45d19d15ec42522f0be8fd5ad72b1088dd524debcf8f6aed493ea5132522e0e",
       "page": "games/enlisted.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -72,7 +72,7 @@
     {
       "slug": "foundation-galactic-frontier",
       "title": "Foundation: Galactic Frontier",
-      "sha256": "5bbd51a5e026ca0f5e85564054afe5c891b0319de8604ddd7c7d1230adc33686",
+      "sha256": "4ffdba2c8d0d7769e6d2585a5787f4037077a45a30567fbb4c4172c512613fc2",
       "page": "games/foundation-galactic-frontier.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -81,7 +81,7 @@
     {
       "slug": "game-of-thrones-winter-is-coming",
       "title": "Game of Thrones: Winter Is Coming",
-      "sha256": "2d528c6df3e0ac6ca013a91b07935da7eb67e8e1dcfb7e20b217022d332f00c6",
+      "sha256": "d83f8aac9964925f9787de1c33ee4535f0eac786ae758067d8624d2d671ebcf3",
       "page": "games/game-of-thrones-winter-is-coming.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -90,7 +90,7 @@
     {
       "slug": "genshin-impact",
       "title": "Genshin Impact",
-      "sha256": "acc94b6dcfdad5a278cdbdeb350f16eb664f90dccc7df2e85be42cd6903dbc4b",
+      "sha256": "fb148cc9a38338a589655d0196944f020dfb6186b8aa269e582e3e258243ac68",
       "page": "games/genshin-impact.html",
       "completeness_percent": 62,
       "verified_links": 4,
@@ -99,7 +99,7 @@
     {
       "slug": "infinity-kingdom",
       "title": "Infinity Kingdom",
-      "sha256": "2c272937b2e9134ce9a184a72aea52478aeefbaa5dab0054ec45eb58e88d2c55",
+      "sha256": "6b31dea5e594fb1da93a725305887d4fc89f04bbd23c3da26bc8eb5a49ef0fd2",
       "page": "games/infinity-kingdom.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -108,7 +108,7 @@
     {
       "slug": "invokers-titan-legacy",
       "title": "Invokers: Titan Legacy",
-      "sha256": "0b32dd51b125070944466aea1a4cfe713ff8dcc126d80c920fa6a49cbf598520",
+      "sha256": "a3d1cc83d36a5a851d55ed9c2a7bafeff38d6f44c61714cb51aa6018e9b509a2",
       "page": "games/invokers-titan-legacy.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -117,7 +117,7 @@
     {
       "slug": "merge-gardens",
       "title": "Merge Gardens",
-      "sha256": "fa5d838f1aa10c40987170d5ead02bca5d4d8c0d5e3f620c08c2cbb8ad73892c",
+      "sha256": "88628c9b4e01104b883eecefc4a8810f62b302a9e48fdbe2d1f322e508f5caa2",
       "page": "games/merge-gardens.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -126,7 +126,7 @@
     {
       "slug": "mu-dark-epoch",
       "title": "MU: Dark Epoch",
-      "sha256": "bf9c8fc438b89c3cccd4a81daa06fbedf208f8aa0e85a2f92b6683bb7879ed1a",
+      "sha256": "639e76e63054fe4411fe0162f5f0c46435e0dcb1210a4a5bbeb4a37ff40fbb92",
       "page": "games/mu-dark-epoch.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -135,7 +135,7 @@
     {
       "slug": "naraka-bladepoint",
       "title": "NARAKA: BLADEPOINT",
-      "sha256": "c515cafdfe5ac00d556755ddf65a4c995d9c032f7e48ee8cf709531dc7af1f34",
+      "sha256": "baa0776f649497146980d141fb4a49459f7019a0e734ddccff1a9a8fed9e2c58",
       "page": "games/naraka-bladepoint.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -144,7 +144,7 @@
     {
       "slug": "neverness-to-everness",
       "title": "Neverness To Everness",
-      "sha256": "f81a2a6d1f3920f25425a192882ab3332ed365d6bc3b745e02069277af25bd05",
+      "sha256": "60281efa479673301780e9cf1e32b5312ad62836082262248fa803eaead76080",
       "page": "games/neverness-to-everness.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -153,7 +153,7 @@
     {
       "slug": "entropy",
       "title": "Project Entropy",
-      "sha256": "f7fcb04ec3cded4be3f7efe5a90a21a39262881313c3f49416cb6c5a2fe0c0f4",
+      "sha256": "575468de1fd4dace02d64748729b4a77e7b65a898b39803af77d694b2723f660",
       "page": "games/entropy.html",
       "completeness_percent": 62,
       "verified_links": 4,
@@ -162,7 +162,7 @@
     {
       "slug": "raid-shadow-legends",
       "title": "Raid: Shadow Legends",
-      "sha256": "6016cb8f62cfd925323118d1cb29de57a916bec7ac6e4f239fc0b033923481c1",
+      "sha256": "3b54b394579442f32e82a6be7514866713adfe3c486e673d78ffd9947b8431ec",
       "page": "games/raid-shadow-legends.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -171,7 +171,7 @@
     {
       "slug": "rise-of-kingdoms",
       "title": "Rise of Kingdoms",
-      "sha256": "8f09df1e50f384f0a4c9b4971039cde47e720548118f3fe471b52cccad0ab56f",
+      "sha256": "bd74f3a555bf1931e1c2c95fb84e8d100663ade6997788685bea114acd79261a",
       "page": "games/rise-of-kingdoms.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -180,7 +180,7 @@
     {
       "slug": "soul-land-awakening-world",
       "title": "Soul Land: Awakening World",
-      "sha256": "a185b652afb05aeee09625046331583b1414ceff7e5ec6dba726f8df00d579cb",
+      "sha256": "ecb74de6d9028375d714f874ff9157758a25be67e77ad135604608ffacccef3f",
       "page": "games/soul-land-awakening-world.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -189,7 +189,7 @@
     {
       "slug": "stalzone",
       "title": "STALZONE",
-      "sha256": "776f21616da85fd1fd93218b0c4c6b008a3f08a2d2064afff6f1947644896b9c",
+      "sha256": "12c7f155320bc954043d789ddab2cb583d6020159e820d6c310e6e143a72e228",
       "page": "games/stalzone.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -198,7 +198,7 @@
     {
       "slug": "star-stable-online",
       "title": "Star Stable Online",
-      "sha256": "40251334ac8318e45da0fcd0b32438d4eaf5180945361e43ddccfdd541f48e8c",
+      "sha256": "132451c4f053a2c3e7d6b025bb2292c3c94b3fb4e91cb521a28de0369a9d7f02",
       "page": "games/star-stable-online.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -207,7 +207,7 @@
     {
       "slug": "star-trek-fleet-command",
       "title": "Star Trek Fleet Command",
-      "sha256": "ff5288f495d012fed851877c4f72a5ce28e58e1c1d59bb54588719229785b29b",
+      "sha256": "72654b7e1870a1a8e2401c5428a0b179d3bb137499366217c8d856b4bbaeb9c7",
       "page": "games/star-trek-fleet-command.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -216,7 +216,7 @@
     {
       "slug": "taonga-farms",
       "title": "Taonga Farms",
-      "sha256": "be93e06a1d4bf5ab57a7a44cbc7b360449f7f24d2cfeadb73a6d1f7ec9864bab",
+      "sha256": "5bf8859b1f2078e319062aacdce77e7f8d1703cae8fd265b6e3a55048e659f03",
       "page": "games/taonga-farms.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -225,7 +225,7 @@
     {
       "slug": "three-kingdoms-strategy-for-the-world",
       "title": "Three Kingdoms: Strategy for the World",
-      "sha256": "84d0423e8ea9b2c521841e06d703096ead638fc4fe05801eb5ec893b8b2af412",
+      "sha256": "782cdcad0a07e90f89c64ae7f53952a8420833e1c8293610237beda5d3d9a7da",
       "page": "games/three-kingdoms-strategy-for-the-world.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -234,7 +234,7 @@
     {
       "slug": "war-thunder",
       "title": "War Thunder",
-      "sha256": "69c05513f5232f436f4460c96c70ba531776c327c6d2129ee7004550676b3edd",
+      "sha256": "c2125479b27210ead2b3b65f0730a19794c729bb50e60ae562f7a0cb90619493",
       "page": "games/war-thunder.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -243,7 +243,7 @@
     {
       "slug": "where-winds-meet",
       "title": "Where Winds Meet",
-      "sha256": "94c28be9478e3c4d5b3b4d42bea6a8aa2878afa8a7799d4efea8998cc5de9924",
+      "sha256": "ac6b2d65445bf84a5ab41fef29cc5d983e96ba8fe599c3389751cc9daaa11e98",
       "page": "games/where-winds-meet.html",
       "completeness_percent": 69,
       "verified_links": 5,
@@ -252,7 +252,7 @@
     {
       "slug": "world-of-sea-battle",
       "title": "World of Sea Battle",
-      "sha256": "1bf59232d37702ff16d799be1a9ae83f206e3fb0b093f0b42bdb8e44d3c5444d",
+      "sha256": "5878a78fdfd3bac772c45125737236bb8fe95a67a607776f56300104705e2b2c",
       "page": "games/world-of-sea-battle.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -261,7 +261,7 @@
     {
       "slug": "world-of-tanks",
       "title": "World of Tanks",
-      "sha256": "b094a4d6c1a880be80a0c9aa7642180c1c5b27f53b7a6aca565d84724fd81363",
+      "sha256": "26f2e7de2963e3136e2c82803c9dee84969901bbb295ba26bb99e3996295df25",
       "page": "games/world-of-tanks.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -270,7 +270,7 @@
     {
       "slug": "world-of-tanks-heat",
       "title": "World of Tanks HEAT",
-      "sha256": "1ba1778a0b924c40a6aee2a69b4fe464792411cec6aab326741e0285e20b3de8",
+      "sha256": "4d2def205cba957e6be6677b311b14c368f3675095674b20ae75f13a8f5b374a",
       "page": "games/world-of-tanks-heat.html",
       "completeness_percent": 0,
       "verified_links": 0,
@@ -279,7 +279,7 @@
     {
       "slug": "wuthering-waves",
       "title": "Wuthering Waves",
-      "sha256": "1e17b114765bb4ae6f1f5b33344591b4ce6e21bba9b90330b6427cc3b9701eb9",
+      "sha256": "9cd8fc286ffaf7df9da5d1491530cd19d2e77285554f12ea1c115cbe27e2f219",
       "page": "games/wuthering-waves.html",
       "completeness_percent": 69,
       "verified_links": 5,
@@ -288,7 +288,7 @@
     {
       "slug": "zenless-zone-zero",
       "title": "Zenless Zone Zero",
-      "sha256": "58fc965f682faaa477eafb73fc075c7881ce3f6d2f3efb13cda60980d95ecc51",
+      "sha256": "b23598165ff1d2bd6a34123dc803fc787b2fcce5e69bd87eae1205c4a6e08e40",
       "page": "games/zenless-zone-zero.html",
       "completeness_percent": 62,
       "verified_links": 4,

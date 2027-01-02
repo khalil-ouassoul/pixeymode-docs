@@ -203,6 +203,29 @@ class TestDocsV4(unittest.TestCase):
         x = next(l for l in a["official_links"] if l["type"] == "X")
         self.assertEqual(x["status"], "url_verified_load_unverified")
 
+    def test_entropy_deep_seo_research_and_arabic(self):
+        # Prepared locally for Audit first, GitHub Worker last: no publish
+        # is asserted here, only local page/data readiness.
+        e = next(g for g in GAMES if g["slug"] == "entropy")
+        r = e["seo"]["deep_research"]
+        self.assertEqual(r["researched_on"], "2027-01-01")
+        self.assertEqual(len(r["clusters"]), 9)
+        self.assertEqual(sum(len(c["long_tail_keywords"]) for c in r["clusters"]), 66)
+        self.assertEqual(len(r["content_plan_30_days"]), 20)
+        self.assertTrue(all(c["search_volume"] == "not publicly verified" for c in r["clusters"]))
+        self.assertIn("country_demand", e["seo"])  # existing block reused
+        page = read("games/entropy.html")
+        for text in ["Deep SEO research", "Entropy 2099", "1.54.0", "16 Dec 2022",
+                     "season reset", "not publicly verified",
+                     "inference, not a tool score", "project entropy codes january 2027",
+                     "20-article", "Country update note", "Kazakhstan"]:
+            self.assertIn(text, page, text)
+        for c in r["clusters"]:
+            self.assertIn(c["cluster"], page)
+            for kw in c["long_tail_keywords"]:
+                self.assertIn(kw, page, kw)
+        self.assertNotIn("seo-arabic", page)
+
     def test_country_demand_endfield_aniimo(self):
         for slug, needles in (
             ("arknights-endfield", ["71.95%", "27.82%", "Japan database", "NOT a US or global volume",
@@ -539,6 +562,39 @@ class TestDocsV4(unittest.TestCase):
         self.assertNotIn(".lang-toggle{position:fixed", css)
         self.assertNotIn(".menu-btn{display:block;position:fixed", css)
         self.assertIn("document.querySelector('.topbar')", read("assets/i18n.js"))
+
+
+    def test_player_reviewer_opinions_template(self):
+        # Khalil editorial rule 2027-01-02: sourced player/reviewer opinions,
+        # never Pixeymode hands-on or a Pixeymode score. Entropy, Aniimo and
+        # Endfield filled; every other game honest empty state.
+        filled = {"entropy", "aniimo", "arknights-endfield"}
+        for g in GAMES:
+            page = read(f"games/{g['slug']}.html")
+            self.assertIn('id="player-reviewer-opinions"', page, g["slug"])
+            self.assertIn("What players and reviewers say", page, g["slug"])
+            self.assertIn("not Pixeymode hands-on, no Pixeymode score", page, g["slug"])
+            self.assertIn("Khalil has not necessarily played this game", page, g["slug"])
+            op = g["player_reviewer_opinions"]
+            if g["slug"] in filled:
+                self.assertGreaterEqual(len(op["sources"]), 4, g["slug"])
+                for src in op["sources"]:
+                    self.assertTrue(src["url"].startswith("https://"), src)
+                    self.assertTrue(src["date"] and src["checked_on"], src)
+                    self.assertTrue(src["platform_version"] and src["rating"], src)
+                    self.assertIn(src["name"], page, (g["slug"], src["name"]))
+                for key in ("positives", "negatives", "disagreements"):
+                    self.assertTrue(op[key], (g["slug"], key))
+                self.assertIn("Disagreements between sources", page, g["slug"])
+            else:
+                self.assertEqual(op["sources"], [], g["slug"])
+                self.assertIn("No sourced player/reviewer summary yet", page, g["slug"])
+        i18n = json.loads((ROOT / "data/i18n-ar.json").read_text(encoding="utf-8"))
+        for key in ("What players and reviewers say",
+                    "Source opinions only — not Pixeymode hands-on, no Pixeymode score",
+                    "No sourced player/reviewer summary yet. This section is filled only from trusted sources that actually played the game, with source, link, date and version/platform — never invented."):
+            self.assertIn(key, i18n)
+            self.assertRegex(i18n[key], r"[\u0600-\u06FF]", key)
 
 if __name__ == "__main__":
     unittest.main()
