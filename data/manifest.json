@@ -81,11 +81,11 @@
     {
       "slug": "game-of-thrones-winter-is-coming",
       "title": "Game of Thrones: Winter Is Coming",
-      "sha256": "d83f8aac9964925f9787de1c33ee4535f0eac786ae758067d8624d2d671ebcf3",
+      "sha256": "52b6edf79586cd1cfebaaefa07623480ecd176780f35d6cda008626654c8afe0",
       "page": "games/game-of-thrones-winter-is-coming.html",
-      "completeness_percent": 0,
-      "verified_links": 0,
-      "last_checked": null
+      "completeness_percent": 69,
+      "verified_links": 5,
+      "last_checked": "2027-01-02"
     },
     {
       "slug": "genshin-impact",

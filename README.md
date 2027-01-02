@@ -149,3 +149,18 @@ found and the prior US 90,500/month figure was not re-verified. Existing
 country demand is reused with a dated update note (Japan mobile-spend share
 about 33% later estimate supersedes 44% as current share). EN only with full
 Arabic via the EN/Arabic toggle; keywords stay in English.
+
+## Deep SEO research (Game of Thrones: Winter Is Coming, 2027-01-02)
+
+Section 6 of `games/game-of-thrones-winter-is-coming.html` carries the full
+SEMrush/Ahrefs/SimilarWeb-style research, prepared locally for Audit (no final
+publish; GitHub Worker last): live game (official update notice 23 Dec 2026,
+Facebook web play ended 30 Sep 2026, Great Reunion Server opened 19 Nov 2026),
+all 9 keyword clusters (33 long-tail keywords, intent, labelled difficulty
+inference), competitors, official-site can/cannot, audience, gaps including
+HBO/Warner Bros. IP caution, hub structure, 15-article 30-day plan, honest
+affiliate intent (no public GTArcade terms found) and unverified/conflicts.
+No volumes invented: Ahrefs presented a human-check, SimilarWeb rendered
+blank and SEMrush requires sign-in. Existing country demand is reused with a
+dated update note and remains the weakest public country evidence. EN only
+with full Arabic via the EN/Arabic toggle; keywords stay in English.

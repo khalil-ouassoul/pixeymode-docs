@@ -5422,131 +5422,192 @@
    "slug": "game-of-thrones-winter-is-coming",
    "title": "Game of Thrones: Winter Is Coming",
    "identity": {
-    "studio": "To verify",
-    "publisher": "To verify",
-    "platforms": "To verify",
+    "studio": "YOOZOO Games (Steam listing: YOUZU (SINGAPORE) PTE. LTD.)",
+    "publisher": "YOOZOO Games via GTArcade (Steam listing: YOUZU (SINGAPORE) PTE. LTD.); officially licensed by Warner Bros. Interactive Entertainment under HBO",
+    "platforms": "PC browser (official GTArcade site), Windows desktop client, Steam (app 1105420, Windows) — live, free-to-play with in-app purchases; global browser launch 15 Mar 2019, Steam release 14 Nov 2019; Facebook version closed 30 Sep 2026 with characters moved to GTArcade logins; latest official update notice 24 Dec 2026",
     "official_logo": {
      "status": "pending_authorized_asset",
      "asset": null,
-     "note": "No authorized official vector logo on file. Typographic wordmark is used until an authorized asset is supplied; no placeholder or copied logo is published."
+     "note": "Local documentation identification logo shown in the page header (Steam store page logo image, recorded 2027-01-02). This is NOT an authorized press-kit asset: no press-kit/logo pack was found 2027-01-02, so the authorized-logo check stays pending — replace with an authorized asset or obtain authorization before any public/commercial launch.",
+     "local_identification_asset": {
+      "path": "assets/logos/game-of-thrones-winter-is-coming.svg",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1105420/logo.png",
+      "source_page": "https://store.steampowered.com/app/1105420/",
+      "source_name": "Steam store page (app 1105420) logo asset",
+      "recorded_on": "2027-01-02",
+      "dimensions": "640x360",
+      "usage": "Local documentation identification only. Not an authorized press-kit asset; replace with an authorized file or obtain authorization before any public/commercial launch."
+     }
     }
    },
    "official_links": [
     {
      "type": "Official Website",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://got.gtarcade.com/",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Official GTArcade game website loaded 2027-01-02; latest notices Dec 24 and Dec 10 2026 and Facebook character continuation notice Sep 28 2026."
     },
     {
      "type": "Facebook",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://www.facebook.com/GOTWinterIsComingBrowser/",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Official Facebook profile Game of Thrones Winter is Coming loaded 2027-01-02; linked from the official website. Note: the Facebook game version itself closed 30 Sep 2026."
     },
     {
      "type": "YouTube",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://www.youtube.com/channel/UCU9sm-DK8Ub1xmmCXVEJ6vw",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Official YouTube channel Game of Thrones Winter is Coming loaded 2027-01-02; linked from the official website."
     },
     {
      "type": "X",
      "region": "Global",
-     "url": null,
+     "url": "https://x.com/got_coming",
      "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "checked_on": "2027-01-02",
+     "status": "url_verified_load_unverified",
+     "note": "URL linked from the official website (twitter.com/got_coming). Profile load not verified in this browser 2027-01-02, so not counted verified."
     },
     {
      "type": "Instagram",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://www.instagram.com/got_wic_browser/",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Official verified Instagram profile GoT Winter is Coming loaded 2027-01-02; linked from the official website and linking back to got.gtarcade.com."
     },
     {
      "type": "Discord",
      "region": "Global",
      "url": null,
      "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "checked_on": "2027-01-02",
+     "status": "not_verified_yet",
+     "note": "No official Discord found 2027-01-02: the official website links Facebook, X, Instagram and YouTube only; the Discord server found in search describes itself as fan-based, so no URL is recorded as official."
     },
     {
      "type": "Steam",
      "region": "Global",
-     "url": null,
-     "http_status": null,
-     "checked_on": null,
-     "status": "not_verified_yet"
+     "url": "https://store.steampowered.com/app/1105420/",
+     "http_status": 200,
+     "checked_on": "2027-01-02",
+     "status": "verified",
+     "note": "Steam app 1105420, YOUZU (SINGAPORE) PTE. LTD. developer+publisher, released 14 Nov 2019, free-to-play, live with update notices through Dec 2026. Checked 2027-01-02."
     }
    ],
    "editorial": {
     "beginner_guides": [],
-    "news_updates": [],
+    "news_updates": [
+     {
+      "title": "Update Notice Dec 24 2026 — latest official update",
+      "status": "draft_unverified",
+      "url": "https://got.gtarcade.com/",
+      "note": "Latest official notice recorded 2027-01-02 from the official website and Steam news; event details to verify from official sources before publishing claims."
+     },
+     {
+      "title": "Facebook version closed 30 Sep 2026 — continue your Facebook character on GTArcade",
+      "status": "draft_unverified",
+      "url": "https://got.gtarcade.com/",
+      "note": "Official continuation notice dated Sep 28 2026 recorded 2027-01-02; migration steps and deadlines to verify on official support before publishing."
+     },
+     {
+      "title": "Great Reunion Server opened 19 Nov 2026 at 03:00 GMT",
+      "status": "draft_unverified",
+      "url": "https://steamcommunity.com/app/1105420",
+      "note": "Official Steam update notice dated 11 Nov 2026 (Nov 13 update) states the classic-gameplay Great Reunion Server would open at 03:00 GMT on 19 Nov 2026; date re-verified 2027-01-02. One character per account per server; no cross-server relocation."
+     }
+    ],
     "visual_design_briefs": []
    },
    "verification_notes": {
-    "regional_restrictions": "To verify per region before publishing any availability claim.",
-    "separate_chinese_client": "To verify whether a separate Chinese client/operator exists.",
-    "third_party_verification": "To verify against official sources; no third-party claim is published yet."
+    "regional_restrictions": "Global browser launch 15 Mar 2019 and Steam release 14 Nov 2019 verified. A separate mobile version (Game of Thrones: Winter is Coming M) and a 2026 mobile relaunch are distinct products recorded in the SEO section; this record is the 2019 PC/browser game. Per-region availability beyond this unverified.",
+    "separate_chinese_client": "Not found / unverified: no separate Chinese client confirmed 2027-01-02 for the global GTArcade/Steam version; do not claim account or server separation without an official statement. Browser/GTArcade and Steam account portability is also unverified — check official support before advising players.",
+    "third_party_verification": "Verified 2027-01-02 from official sources only: got.gtarcade.com (identity, notices, social links, logo image), Steam app 1105420 (YOUZU (SINGAPORE) PTE. LTD. developer+publisher, 14 Nov 2019, free-to-play, developed and published by YOOZOO Games, officially licensed by Warner Bros. Interactive Entertainment under HBO), YOOZOO global launch announcement 25 Mar 2019, official Facebook/YouTube/Instagram. Exact title verdict: the Pixeymode list entry is Game of Thrones: Winter Is Coming (Yoozoo browser/PC strategy), not Game of Thrones: Kingsroad and not Game of Thrones: Conquest, which are separate games by other studios. X URL official-linked but profile load unverified; no official Discord found (fan-based server only). Press kit/logo pack not found; logo shown for local documentation identification only."
    },
-   "sources": [],
+   "sources": [
+    {
+     "name": "Game of Thrones Winter is Coming official website (GTArcade)",
+     "url": "https://got.gtarcade.com/",
+     "note": "Identity, latest notices (Dec 24 and Dec 10 2026), Facebook character continuation, official social links, logo image; checked 2027-01-02."
+    },
+    {
+     "name": "Game of Thrones Winter is Coming on Steam (app 1105420)",
+     "url": "https://store.steampowered.com/app/1105420/",
+     "note": "Developer+publisher YOUZU (SINGAPORE) PTE. LTD.; developed and published by YOOZOO Games; officially licensed by Warner Bros. Interactive Entertainment under HBO; released 14 Nov 2019; free-to-play. Checked 2027-01-02."
+    },
+    {
+     "name": "YOOZOO Games global launch announcement (Business Wire, 25 Mar 2019)",
+     "url": "https://www.businesswire.com/news/home/20190325005827/en/",
+     "note": "Global launch of the real-time strategy PC browser game, officially licensed; official Facebook, X and YouTube channels named. Title evidence distinguishing it from Kingsroad and Conquest."
+    },
+    {
+     "name": "Steam update notice Dec 24 2026",
+     "url": "https://store.steampowered.com/news/app/1105420/view/202262643144132647",
+     "note": "Latest official update recorded 2027-01-02; game live and still updated."
+    },
+    {
+     "name": "Steam update notice Nov 13 2026 — Great Reunion Server opening",
+     "url": "https://steamcommunity.com/app/1105420",
+     "note": "Official announcement dated 11 Nov 2026: Great Reunion Server opens 03:00 GMT on 19 Nov 2026; classic gameplay only, one character per account per server, no cross-server relocation. Re-verified 2027-01-02."
+    }
+   ],
    "seo": {
-    "primary_keyword": "Game of Thrones: Winter Is Coming guide",
+    "primary_keyword": "game of thrones winter is coming",
     "secondary_keywords": [
      {
-      "keyword": "Game of Thrones: Winter Is Coming beginner guide",
-      "intent": "guide",
-      "content": "Beginner guide article for Game of Thrones: Winter Is Coming (label method: official-source or hands-on)"
+      "keyword": "is game of thrones winter is coming still active 2027",
+      "intent": "Informational",
+      "content": "Dated status pillar: live PC/browser game, Facebook closure and Great Reunion Server, official links only"
      },
      {
-      "keyword": "Game of Thrones: Winter Is Coming news and updates",
-      "intent": "news",
-      "content": "News/update entries for Game of Thrones: Winter Is Coming with dated official sources"
+      "keyword": "game of thrones winter is coming beginner guide",
+      "intent": "Guide",
+      "content": "First-week checklist: castle level, truce, talents, research and when to join an alliance; label method honestly"
      },
      {
-      "keyword": "Game of Thrones: Winter Is Coming release date",
-      "intent": "informational",
-      "content": "Verified identity section on the Game of Thrones: Winter Is Coming hub page (only publish a date from an official source)"
+      "keyword": "best commanders game of thrones winter is coming free to play",
+      "intent": "Guide / comparison",
+      "content": "Date-stamped commander explainer by role and troop type; stale tier lists flagged, meta changes caveated"
      },
      {
-      "keyword": "Game of Thrones: Winter Is Coming official site",
-      "intent": "navigational",
-      "content": "Verified official-links table on the Game of Thrones: Winter Is Coming hub page"
+      "keyword": "game of thrones winter is coming codes january 2027",
+      "intent": "Transactional",
+      "content": "Verified-only codes page with expiry discipline; never list expired codes as active"
      },
      {
-      "keyword": "Game of Thrones: Winter Is Coming download",
-      "intent": "transactional",
-      "content": "Platforms + official download links on the Game of Thrones: Winter Is Coming hub page (official stores only, no affiliate link until verified)"
+      "keyword": "is game of thrones winter is coming pay to win",
+      "intent": "Commercial investigation",
+      "content": "Honest pay-to-win and VIP cost explainer with dated monetisation evidence and disclosure"
      },
      {
-      "keyword": "Game of Thrones: Winter Is Coming preview",
-      "intent": "review",
-      "content": "Official-source preview labelled as preview, never as hands-on review"
+      "keyword": "got winter is coming m removed what happened",
+      "intent": "Informational",
+      "content": "Three-product disambiguation: 2019 PC/browser game, removed M app and 2026 mobile relaunch"
      },
      {
-      "keyword": "Game of Thrones: Winter Is Coming review",
-      "intent": "review",
-      "content": "Hands-on review only after actually playing; until then keep preview labelling"
+      "keyword": "facebook character lost gtarcade link winter is coming",
+      "intent": "Support",
+      "content": "Facebook-to-GTArcade character migration steps with deadline risk, linking to official support"
      },
      {
-      "keyword": "best Game of Thrones: Winter Is Coming beginner tips",
-      "intent": "guide",
-      "content": "Tips section inside the Game of Thrones: Winter Is Coming beginner guide"
+      "keyword": "great reunion server winter is coming worth it",
+      "intent": "Decision",
+      "content": "Great Reunion Server rules and economics explainer without hype; no cross-server relocation"
      }
     ],
-    "search_volume": "To check in a keyword tool — no volume or difficulty data recorded yet.",
-    "title_tag": "Game of Thrones: Winter Is Coming Guide, News & Official Links | Pixeymode",
-    "meta_description": "Game of Thrones: Winter Is Coming on Pixeymode: verified official links, beginner guides, news and updates with honest labels. Studio, platforms and channels checked against official sources.",
+    "search_volume": "Not publicly verified for Game of Thrones: Winter Is Coming keyword clusters on 2027-01-02: Ahrefs free generator presented a human-check, SimilarWeb gtarcade.com rendered blank and SEMrush requires sign-in. No volume, difficulty or CPC is recorded until measured in a real tool with country and date.",
+    "title_tag": "Game of Thrones: Winter Is Coming Guide, Codes & Servers | Pixeymode",
+    "meta_description": "Game of Thrones: Winter Is Coming on Pixeymode: is it still active, beginner guide, commanders, verified codes, pay-to-win verdict and official links.",
     "url_slug": "games/game-of-thrones-winter-is-coming.html",
     "internal_links": [
      "games/game-of-thrones-winter-is-coming.html (hub)",
@@ -5555,9 +5616,9 @@
      "index.html#verification (verification center)"
     ],
     "schema_type": "VideoGame + WebPage (add Article schema per guide/news page; FAQPage only for real Q&A content)",
-    "keyword_content_map": "Primary keyword -> hub page; beginner/tips keywords -> beginner guide; news/update keywords -> dated news entries; release date/official site/download -> verified identity + official-links sections; preview/review -> labelled preview first, hands-on review only after playing.",
+    "keyword_content_map": "Primary keyword game of thrones winter is coming -> hub pillar with three-product disambiguation; still active / where to play -> dated status page; beginner -> first-week guide; commanders -> date-stamped role explainer; codes -> verified-only page; pay to win / VIP -> honest cost explainer; mobile M removed -> disambiguation page; Facebook migration and Great Reunion -> support and decision pages. Head terms game of thrones game and winter is coming alone are avoided: franchise and TV-episode ambiguity.",
     "country_demand": {
-     "researched_on": "2027-01-01",
+     "researched_on": "2027-01-02",
      "how_to_read": [
       "Website traffic share % is the share of visits to the official site from a country. It is not search volume.",
       "Keyword volume is the estimated average monthly Google searches in the stated country database. Scope matters.",
@@ -5566,6 +5627,7 @@
       "Every number below carries its source and date. Unavailable metrics are stated, never estimated."
      ],
      "verdict": [
+      "Country update note 2027-01-02: still the weakest public country evidence. New signals only — mobile relaunch early access in select Asian regions including Japan, Thailand and South Korea, Thailand #177 Strategy Free on 20 Nov 2026 not charting since, and a tiny worldwide download estimate of 2-4 per day. None of these measures search demand, so do not rank countries for targeting from them; open worldwide ranking remains unproven.",
       "Open worldwide ranking: no current public country ranking was found for this game; it has the weakest public country evidence of this stage. Nothing below is a search-volume ranking.",
       "Mobile history is Asia-first: launch in Southeast Asia, Taiwan, Hong Kong, Macau, Japan and South Korea with 3.3M+ pre-registrations across those regions (July 2020 reporting).",
       "English-blog targeting: United States, United Kingdom and EU-English first, with Southeast-Asia English as a test; do not claim Thai search volume from a single #177 chart appearance.",
@@ -5643,11 +5705,41 @@
          "Share of Yoozoo global income, 2019"
         ]
        ]
+      },
+      {
+       "title": "2027-01-02 country update signals",
+       "metric": "App availability and chart proxies (not search demand)",
+       "source_name": "GamingOnPhone / AppWinners / AppWolf (index)",
+       "source_url": "https://gamingonphone.com/news/got-winter-is-coming-enters-early-access-on-android-letting-players-fight-for-the-iron-throne/",
+       "date": "Sep-Nov 2026 signals, read 2027-01-02",
+       "rows": [
+        [
+         "Japan",
+         "Early-access region",
+         "Mobile relaunch, Sep-Oct 2026 reporting"
+        ],
+        [
+         "Thailand",
+         "#177",
+         "Strategy Free chart, 20 Nov 2026, not charting since"
+        ],
+        [
+         "South Korea",
+         "Early-access region",
+         "Mobile relaunch, Sep-Oct 2026 reporting"
+        ],
+        [
+         "Worldwide (estimate)",
+         "2-4 downloads/day",
+         "AppWolf estimate, first recorded 24 Oct 2026, tiny sample"
+        ]
+       ]
       }
      ],
      "unavailable": [
       "Official-site traffic share, Google Trends index, keyword volume by country and spend by country: publicly unavailable; no indexed SEMrush or SimilarWeb country table for got.gtarcade.com was found and Trends is sign-in-walled, checked 2027-01-01.",
-      "Steam players by country: publicly unavailable; Steam does not publish it (58% positive of 1,136 English reviews, 11 Dec 2026)."
+      "Steam players by country: publicly unavailable; Steam does not publish it (58% positive of 1,136 English reviews, 11 Dec 2026).",
+      "Country search demand on 2027-01-02: still publicly unavailable. No SimilarWeb country split was retrieved (blank page) and no Ahrefs country volumes (human-check); next step is a real keyword tool by country plus public Google Trends by region before any country targeting."
      ],
      "sources": [
       {
@@ -5661,18 +5753,496 @@
       {
        "name": "Yoozoo H1 2026 reporting",
        "url": "https://www.itiger.com/news/1124834196"
+      },
+      {
+       "name": "GamingOnPhone mobile early access",
+       "url": "https://gamingonphone.com/news/got-winter-is-coming-enters-early-access-on-android-letting-players-fight-for-the-iron-throne/"
+      },
+      {
+       "name": "AppWinners Thailand chart",
+       "url": "https://appwinners.eu/app/android/com.gotmcw.sea/got-winter-is-coming?day=2026-10-26"
+      },
+      {
+       "name": "AppWolf download estimate",
+       "url": "https://appwolf.io/apps/got-winter-is-coming"
       }
      ]
+    },
+    "deep_research": {
+     "researched_on": "2027-01-02",
+     "method": "Public sources only, no sign-in, read 2027-01-02. Official GTArcade news and Steam verified live; the rest is index evidence and labelled as such. No keyword volume, difficulty or CPC is quoted: Ahrefs presented a human-check, SimilarWeb rendered blank and SEMrush requires sign-in. Difficulty is SERP inference, PAA questions are inferred not observed.",
+     "verdict": "Live, not dead: official update notice 23 Dec 2026, Facebook web play ended 30 Sep 2026 and Great Reunion Server opened 19 Nov 2026. The SEO win is disambiguation plus honesty, not the head term: separate the 2019 browser/PC game, the removed GOT: Winter is Coming M and the September-October 2026 mobile relaunch in select Asian markets, then win migration, Reunion, verified-codes and pay-to-win long-tails against stale guides and code farms.",
+     "metrics": [
+      {
+       "label": "Keyword volume / difficulty (SEMrush, Ahrefs, SimilarWeb)",
+       "value": "Not publicly verified: Ahrefs free Keyword Generator presented a Cloudflare human-check on 2027-01-02 (not solved), SimilarWeb gtarcade.com rendered blank and SEMrush full data requires sign-in. No number is recorded until measured in a real tool with country and date.",
+       "source_name": "Ahrefs / SimilarWeb / SEMrush public pages",
+       "source_url": "https://ahrefs.com/keyword-generator/?country=us&input=game%20of%20thrones%20winter%20is%20coming"
+      },
+      {
+       "label": "Live status (official, verified live)",
+       "value": "Live, not dead: official GTArcade news verified live 2027-01-02 shows a 23 Dec 2026 update notice and a 28 Sep 2026 Facebook-character migration post. Facebook web play ended 30 Sep 2026; Great Reunion Server opened 19 Nov 2026.",
+       "source_name": "GTArcade official news",
+       "source_url": "https://got.gtarcade.com/en/news.html?cate_id=70&page=1"
+      },
+      {
+       "label": "Steam release and reception",
+       "value": "Free-to-play on Steam since 14 Nov 2019, developer/publisher YOUZU (SINGAPORE) PTE. LTD., Mixed English reviews (1,141 read live 2027-01-02; percentage not shown live), 14 interface languages.",
+       "source_name": "Steam store page",
+       "source_url": "https://store.steampowered.com/app/1105420/Game_of_Thrones_Winter_is_Coming/"
+      },
+      {
+       "label": "Browser launch date (conflict kept)",
+       "value": "March 2019 browser launch; exact day disagrees between sources (15 Mar 2019 vs the 26 Mar 2019 global-launch announcement). Copy should say March 2019 and footnote both dates.",
+       "source_name": "Wikipedia (index)",
+       "source_url": "https://en.wikipedia.org/wiki/Game_of_Thrones:_Winter_is_Coming"
+      },
+      {
+       "label": "Mobile app removed",
+       "value": "GOT: Winter is Coming M was removed/unpublished from Google Play on 18 Jul 2026 after about 650K installs (AppBrain estimate, index). Account or progress carry-over to the relaunch or PC is unverified.",
+       "source_name": "AppBrain (index)",
+       "source_url": "https://www.appbrain.com/app/got-winter-is-coming-m/com.gotgl.sea"
+      },
+      {
+       "label": "Mobile relaunch (select Asia)",
+       "value": "Successor GOT: Winter is Coming entered Android early access in select Asian regions including Japan, Thailand and South Korea around 30 Sep to 1 Oct 2026; iOS followed in Nov 2026. Distinct from Kingsroad, Legends and Dragonfire.",
+       "source_name": "GamingOnPhone (index)",
+       "source_url": "https://gamingonphone.com/news/got-winter-is-coming-enters-early-access-on-android-letting-players-fight-for-the-iron-throne/"
+      }
+     ],
+     "clusters": [
+      {
+       "cluster": "Is it alive / where to play",
+       "cluster_ar": "واش مازال خدامة / فين تلعب",
+       "intent": "Navigational + informational",
+       "long_tail_keywords": [
+        "is game of thrones winter is coming still active 2027",
+        "how to play game of thrones winter is coming on pc",
+        "facebook character lost how to link gtarcade",
+        "great reunion server worth it rules"
+       ],
+       "difficulty_inference": "Medium (official and Steam own the head term; migration and Reunion are underserved)",
+       "content_to_create": "Hub pillar plus dated status page, updated each patch",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Beginner first week",
+       "cluster_ar": "الأسبوع الأول للمبتدئ",
+       "intent": "Informational",
+       "long_tail_keywords": [
+        "game of thrones winter is coming beginner guide first week",
+        "best talents production construction research speed winter is coming",
+        "when to join alliance castle level 4 winter is coming",
+        "new kingdom vs old kingdom start winter is coming"
+       ],
+       "difficulty_inference": "Medium (many December 2026 affiliate clones)",
+       "content_to_create": "Step guide with checklists; own or licensed screenshots only",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Commanders",
+       "cluster_ar": "القادة",
+       "intent": "Informational / comparison",
+       "long_tail_keywords": [
+        "best commanders winter is coming free to play 2027",
+        "jon snow vs daenerys commander medals weirwood",
+        "best bowmen commander missandei greensight",
+        "commander awakening promotion medals guide winter is coming"
+       ],
+       "difficulty_inference": "Medium-High (Fandom data depth; old tier lists are stale)",
+       "content_to_create": "Tier explainer by role and troop type, date-stamped with meta-changes caveat",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Systems",
+       "cluster_ar": "الأنظمة",
+       "intent": "Informational",
+       "long_tail_keywords": [
+        "weirwood tree trials idle rewards guide",
+        "dragon darkfyre shadowmoon dragon skills winter is coming",
+        "alliance conquest siege of winterfell guide",
+        "troop counters infantry cavalry spearmen bowmen winter is coming"
+       ],
+       "difficulty_inference": "Low-Medium",
+       "content_to_create": "System guides with tables",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Codes / freebies",
+       "cluster_ar": "الأكواد / الهدايا",
+       "intent": "Transactional",
+       "long_tail_keywords": [
+        "winter is coming codes january 2027 working",
+        "how to redeem gift code benefits winter is coming",
+        "expired codes list winter is coming"
+       ],
+       "difficulty_inference": "Low quality competition, high churn — trust risk",
+       "content_to_create": "Verified-only code page; remove on expiry; never list expired codes as active",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Money / honesty",
+       "cluster_ar": "الفلوس / الصدق",
+       "intent": "Commercial investigation",
+       "long_tail_keywords": [
+        "is winter is coming pay to win",
+        "vip levels worth it diamonds cost winter is coming",
+        "free to play vs spender power gap winter is coming",
+        "should you top up great reunion server"
+       ],
+       "difficulty_inference": "Medium (review clones)",
+       "content_to_create": "Honest review and cost explainer; affiliate-adjacent, disclose",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Mobile confusion",
+       "cluster_ar": "خلط الموبايل",
+       "intent": "Informational",
+       "long_tail_keywords": [
+        "got winter is coming m removed what happened",
+        "got winter is coming mobile early access countries ios android",
+        "winter is coming vs winter is coming m vs kingsroad"
+       ],
+       "difficulty_inference": "Low (new, confused SERP) — likely fastest win",
+       "content_to_create": "Disambiguation page separating the three products",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Technical / support",
+       "cluster_ar": "تقني / دعم",
+       "intent": "Informational / support",
+       "long_tail_keywords": [
+        "game of thrones winter is coming system requirements pc mac browser",
+        "download winter is coming desktop client safe official",
+        "account transfer steam gtarcade same account winter is coming",
+        "maintenance compensation truce before update winter is coming"
+       ],
+       "difficulty_inference": "Low-Medium",
+       "content_to_create": "Support FAQ with official routes only",
+       "search_volume": "not publicly verified"
+      },
+      {
+       "cluster": "Events / news",
+       "cluster_ar": "الأحداث / الأخبار",
+       "intent": "Informational, freshness",
+       "long_tail_keywords": [
+        "battle of the narrow sea guide squads warship refit",
+        "arena of honor january 2027 winter is coming",
+        "winter is coming update notice patch notes explained"
+       ],
+       "difficulty_inference": "Medium (ScreenRant and official site)",
+       "content_to_create": "Patch explainer within 48 hours, not copy-paste",
+       "search_volume": "not publicly verified"
+      }
+     ],
+     "paa_questions": [
+      "Is Game of Thrones: Winter Is Coming free to play?",
+      "Is Game of Thrones: Winter Is Coming still active in 2027?",
+      "Is Winter Is Coming pay to win?",
+      "Can I play Winter Is Coming on mobile or Mac?",
+      "What happened to my Facebook character in Winter Is Coming?",
+      "Who is the best commander for beginners in Winter Is Coming?",
+      "Are there working Winter Is Coming codes in January 2027?",
+      "Which server or kingdom should I start on in Winter Is Coming?"
+     ],
+     "competitors": [
+      "Official GTArcade and R2 Games own news, game info, commanders and how-to-play; Steam store and community own download intent; Wikipedia owns the entity summary.",
+      "Fandom wiki has deep commander, castle and research tables but is dated; ScreenRant covers event news; GamingOnPhone covers mobile codes and early access.",
+      "Code farms list January 2027 titles with codes expiring September to December 2026 — a clear quality and trust gap for a verified-only page.",
+      "A December 2026 affiliate blog cluster publishes near-identical beginner, review, PC and system-requirements pages with checked dates and FAQ headings; weaknesses are recycled 2022 official tips, did-not-play disclaimers, expired codes and PC/mobile conflation.",
+      "Winning formats: dated worth-playing verdicts, first-week checklists, where-to-play comparisons, patch explainers, code tables with expiry and pay-to-win verdicts."
+     ],
+     "official_site": {
+      "structure": "Official GTArcade site verified live 2027-01-02: HOME / GAME INFO (Army of the Dead, Alliance Conquest, Commanders, Westeros Map, Equipment) / HOW TO PLAY (Starters, Advanced, Video Strategy) / NEWS (Events, Updates, Strategy, Media) / COMMUNITY / RECHARGE / SUPPORT. Update notices roughly every two weeks through 2026; no public PC version number found.",
+      "cannot_outrank": "Brand and head term, play/login/recharge, patch notices, event rules, commander and game-info pages and support. Do not out-official the official site; link to it for play, recharge and support.",
+      "can_outrank": "Honest pay-to-win critique, competitor comparisons, worth-it versus Rise of Kingdoms or Kingsroad, expired-code verification, account-selling and generator warnings, beginner mistakes that criticise monetisation and the mobile-removal explanation. That honesty and disambiguation layer is the Pixeymode lane."
+     },
+     "audience": [
+      "Game of Thrones fans who want Westeros castles and characters, and 4X alliance players comfortable with timers and daily logins.",
+      "Returning and lapsed players driven by the Facebook migration and Great Reunion nostalgia.",
+      "Free-to-play optimisers versus spenders: power-gap anxiety drives the pay-to-win and VIP searches.",
+      "Southeast Asia mobile early-access players are a new, separate audience; not solo-campaign players, fair-PvP purists or console players."
+     ],
+     "opportunities": [
+      "Three-product disambiguation with removal and relaunch timeline: 2019 browser/PC game, removed M app, September-October 2026 mobile relaunch.",
+      "Facebook to GTArcade migration step-by-step with deadline risk after web play ended 30 Sep 2026.",
+      "Great Reunion Server economics and rules without hype: classic-only activities, one character per account and server, no cross-server relocation.",
+      "Verified-only codes with expiry discipline against code farms listing expired codes as active.",
+      "Free-to-play commander path after Greensight versus stale 2019-2023 tier lists.",
+      "What changed in this patch for a returning player explainers, within 48 hours and not copy-paste.",
+      "IP caution on every hub page: independent Pixeymode branding and disclaimer, nominative editorial use only, no HBO logos or sigils as Pixeymode branding or merchandise, no official guide or codes phrasing, screenshots sparingly with credit and takedown contact. Not legal advice; get qualified advice before merchandise, trademark domains or paid ads on the mark."
+     ],
+     "hub_structure": "/game-of-thrones-winter-is-coming/ pillar (status, where to play, which version) -> beginner, commanders, verified codes, pay-to-win/VIP, servers/Reunion, mobile M/relaunch, Facebook migration, patch-notes archive. Every spoke: date checked, version/platform scope, official links, disclosure if applicable, IP disclaimer.",
+     "affiliate_intent": [
+      "Competitors disclose install or sign-up commissions, but no public GTArcade affiliate programme terms, rates or eligibility were found on 2027-01-02: revenue is unproven and unverified.",
+      "Before building around affiliate revenue, confirm in writing the network, geo eligibility, cookie and attribution, prohibited claims and whether Steam or Epic installs pay at all.",
+      "Never promote free-diamonds generators, account sales or unofficial top-up logins; monetise trust first and only through legitimate networks whose terms allow editorial honesty.",
+      "Affiliate presentation must never imply HBO or Warner Bros. endorsement of Pixeymode."
+     ],
+     "content_plan_30_days": [
+      {
+       "order": 1,
+       "publish": "Days 1-3",
+       "article": "Game of Thrones: Winter Is Coming hub — still active in 2027, where to play",
+       "intent": "Navigational",
+       "format": "Hub pillar",
+       "internal_links": "All spokes"
+      },
+      {
+       "order": 2,
+       "publish": "Days 1-3",
+       "article": "GOT Winter Is Coming M removed: what happened and which version is which",
+       "intent": "Informational",
+       "format": "Disambiguation page",
+       "internal_links": "Hub, mobile"
+      },
+      {
+       "order": 3,
+       "publish": "Days 1-3",
+       "article": "Facebook character lost? Link it to GTArcade step by step",
+       "intent": "Support",
+       "format": "Step guide",
+       "internal_links": "Hub, support"
+      },
+      {
+       "order": 4,
+       "publish": "Days 4-10",
+       "article": "Winter Is Coming beginner guide: your first week checklist",
+       "intent": "Guide",
+       "format": "Checklist guide",
+       "internal_links": "Hub, beginner"
+      },
+      {
+       "order": 5,
+       "publish": "Days 4-10",
+       "article": "Best talents and research order for new Winter Is Coming players",
+       "intent": "Guide",
+       "format": "Tables",
+       "internal_links": "Beginner"
+      },
+      {
+       "order": 6,
+       "publish": "Days 4-10",
+       "article": "When to join an alliance and how truce works in Winter Is Coming",
+       "intent": "Guide",
+       "format": "Explainer",
+       "internal_links": "Beginner, servers"
+      },
+      {
+       "order": 7,
+       "publish": "Days 4-10",
+       "article": "New kingdom vs old kingdom: where should you start?",
+       "intent": "Decision",
+       "format": "Comparison",
+       "internal_links": "Hub, servers"
+      },
+      {
+       "order": 8,
+       "publish": "Days 11-17",
+       "article": "Best commanders for free-to-play Winter Is Coming players in 2027",
+       "intent": "Guide",
+       "format": "Date-stamped tier explainer",
+       "internal_links": "Hub, commanders"
+      },
+      {
+       "order": 9,
+       "publish": "Days 11-17",
+       "article": "Weirwood Tree trials and idle rewards explained",
+       "intent": "Guide",
+       "format": "System guide",
+       "internal_links": "Commanders"
+      },
+      {
+       "order": 10,
+       "publish": "Days 11-17",
+       "article": "Troop counters: infantry, cavalry, spearmen and bowmen",
+       "intent": "Guide",
+       "format": "Counter tables",
+       "internal_links": "Beginner, commanders"
+      },
+      {
+       "order": 11,
+       "publish": "Days 11-17",
+       "article": "Darkfyre and Shadowmoon dragon skills guide",
+       "intent": "Guide",
+       "format": "System guide",
+       "internal_links": "Commanders"
+      },
+      {
+       "order": 12,
+       "publish": "Days 18-24",
+       "article": "Is Winter Is Coming pay to win? VIP and diamonds cost verdict",
+       "intent": "Commercial investigation",
+       "format": "Honest review",
+       "internal_links": "Hub, money"
+      },
+      {
+       "order": 13,
+       "publish": "Days 18-24",
+       "article": "Great Reunion Server: rules, economics and is it worth it?",
+       "intent": "Decision",
+       "format": "Verdict explainer",
+       "internal_links": "Hub, servers"
+      },
+      {
+       "order": 14,
+       "publish": "Days 18-24",
+       "article": "Winter Is Coming codes January 2027: verified only, with expiry",
+       "intent": "Transactional",
+       "format": "Verified table or no-verified-code page",
+       "internal_links": "Hub, codes"
+      },
+      {
+       "order": 15,
+       "publish": "Days 25-30",
+       "article": "January 2027 events and patch notes explained for returning players",
+       "intent": "News",
+       "format": "Patch explainer template",
+       "internal_links": "Hub, news"
+      }
+     ],
+     "unverified_conflicts": [
+      "Search volumes, keyword difficulty, CPC, traffic and country shares are unverified: Ahrefs human-check, SimilarWeb blank, SEMrush sign-in. All numbers omitted rather than invented.",
+      "Epic Games Store and Microsoft Store primary listings and dates are not primary-verified; secondary sources report them.",
+      "Cross-platform account portability between Steam, GTArcade, mobile relaunch and removed M app is unverified: do not promise carry-over.",
+      "Current working gift codes are unverified and sources conflict or list expired codes.",
+      "GTArcade affiliate terms and rates, live player counts and Mac support beyond browser are unverified.",
+      "Exact March 2019 browser launch day disagrees between sources: 15 March versus 26 March 2019.",
+      "Identity, official links and authorized logo checks in this record remain pending; SEO research does not complete them."
+     ],
+     "sources": [
+      {
+       "name": "GTArcade official news (verified live 2027-01-02)",
+       "url": "https://got.gtarcade.com/en/news.html?cate_id=70&page=1"
+      },
+      {
+       "name": "Steam store page (verified live 2027-01-02)",
+       "url": "https://store.steampowered.com/app/1105420/Game_of_Thrones_Winter_is_Coming/"
+      },
+      {
+       "name": "Wikipedia — Game of Thrones: Winter Is Coming (index)",
+       "url": "https://en.wikipedia.org/wiki/Game_of_Thrones:_Winter_is_Coming"
+      },
+      {
+       "name": "AppBrain — GOT: Winter is Coming M (index)",
+       "url": "https://www.appbrain.com/app/got-winter-is-coming-m/com.gotgl.sea"
+      },
+      {
+       "name": "GamingOnPhone — mobile early access (index)",
+       "url": "https://gamingonphone.com/news/got-winter-is-coming-enters-early-access-on-android-letting-players-fight-for-the-iron-throne/"
+      },
+      {
+       "name": "Google Play — GOT: Winter is Coming relaunch (index)",
+       "url": "https://play.google.com/store/apps/details?id=com.gotmcw.sea"
+      },
+      {
+       "name": "App Store PH — GOT: Winter is Coming (index)",
+       "url": "https://apps.apple.com/ph/app/got-winter-is-coming/id6798192096"
+      },
+      {
+       "name": "Steam Community — Great Reunion Server (index)",
+       "url": "https://steamcommunity.com/app/1105420/homecontent/"
+      },
+      {
+       "name": "MaxedRig review (index)",
+       "url": "https://www.maxedrig.com/reviews/game-of-thrones-winter-is-coming/"
+      },
+      {
+       "name": "ArcanePlayer review with affiliate disclosure (index)",
+       "url": "https://arcaneplayer.com/game-of-thrones-winter-is-coming-review/"
+      },
+      {
+       "name": "EaglGame beginner guide (index)",
+       "url": "https://eaglgame.com/news/game-of-thrones-winter-is-coming-beginner-guide/"
+      },
+      {
+       "name": "Fandom — List of Commanders (index)",
+       "url": "https://game-of-thrones-winter-is-coming-game.fandom.com/wiki/List_of_Commanders"
+      },
+      {
+       "name": "AppWinners — Thailand chart sighting (index)",
+       "url": "https://appwinners.eu/app/android/com.gotmcw.sea/got-winter-is-coming?day=2026-10-26"
+      },
+      {
+       "name": "AppWolf — download estimate (index)",
+       "url": "https://appwolf.io/apps/got-winter-is-coming"
+      }
+     ],
+     "arabic_translation": {
+      "title": "الترجمة بالعربية — بحث SEO ديال Game of Thrones: Winter Is Coming",
+      "intro": "بحث SEO كامل تدار في 2027-01-02 من مصادر عمومية بلا دخول. حتى حجم بحث ما مخترع والصعوبة استنتاج موسوم. الكلمات كتبقى بالإنجليزية والشرح بالعربية.",
+      "verdict": "اللعبة خدامة: تحديث رسمي 23 ديسمبر 2026 وFacebook سالى في 30 سبتمبر 2026 وGreat Reunion تحل في 19 نونبر 2026. الربح في توضيح المنتجات الثلاثة والصدق ماشي الكلمة الكبيرة.",
+      "country_update": "طلب الدول مازال أضعف دليل: إشارات آسيوية جديدة فقط وما كتقيسش بحث الدول، فما خاص حتى ترتيب بلدان يتبنى عليها.",
+      "clusters_note": "9 مجموعات و33 كلمة طويلة بالإنجليزية مع النية والصعوبة الاستنتاجية والمحتوى.",
+      "plan_note": "خطة 15 مقال في 30 يوم: المركز والتوضيح والنقل أولا، من بعد المبتدئ والقادة والأنظمة والدفع للفوز والأكواد الموثقة.",
+      "affiliate_note": "حتى شروط affiliate رسمية ما تلقات عموميا. الحذر من ملكية HBO وWarner Bros. حاضر في كل صفحة.",
+      "unverified_note": "الأحجام والصعوبة ونقل الحساب والأكواد الخدامة وشروط affiliate غير موثقة وخاصها تحقق قبل النشر."
+     }
     }
    },
    "player_reviewer_opinions": {
-    "status": "not_collected_yet",
-    "checked_on": null,
-    "summary": "",
-    "sources": [],
-    "positives": [],
-    "negatives": [],
-    "disagreements": []
+    "status": "collected_for_audit",
+    "checked_on": "2027-01-02",
+    "summary": "Players and critics agree the licensed Westeros presentation and alliance warfare are the draw, and agree just as strongly that timers and spending decide competitive play: Steam sits at Mixed, launch critics called it pretty but click-heavy, and recent hands-on reviews still recommend it mainly to fans who join an alliance and play defensively.",
+    "sources": [
+     {
+      "name": "Steam players",
+      "type": "Player reviews (Steam)",
+      "url": "https://store.steampowered.com/app/1105420/",
+      "date": "2026-12-22",
+      "checked_on": "2027-01-02",
+      "platform_version": "Windows PC (Steam), live version Dec 2026",
+      "rating": "Mixed — 58% positive of 1,141 English reviews (read Dec 2026); recent reviews about 64% positive from a small sample",
+      "summary": "Steam players praise the Westeros map, castles, characters and alliance wars that keep a loyal base logging in. The dominant complaint is pay-to-win pressure: timers, speed-ups, VIP and packs let big spenders pull far ahead and wipe out weeks of free progress in PvP."
+     },
+     {
+      "name": "PC Gamer (Christopher Livingston)",
+      "type": "Critic hands-on impressions",
+      "url": "https://www.pcgamer.com/the-official-game-of-thrones-browser-game-wont-fill-that-dragon-shaped-hole-in-your-life/",
+      "date": "2019-05-20",
+      "checked_on": "2027-01-02",
+      "platform_version": "PC browser, launch version 2019",
+      "rating": "No score — negative impressions piece",
+      "summary": "PC Gamer played the launch browser version and found it surprisingly good-looking for a browser game, but built almost entirely on clicking buildings, speed-ups and reward claims, with diamonds sold to skip waits and very little of the show feeling beyond music and familiar faces."
+     },
+     {
+      "name": "ArcanePlayer review",
+      "type": "Review site (2026 re-check)",
+      "url": "https://arcaneplayer.com/game-of-thrones-winter-is-coming-review/",
+      "date": "2026-12-03",
+      "checked_on": "2027-01-02",
+      "platform_version": "PC browser and Steam (Windows), live version late 2026",
+      "rating": "No numeric score recorded here; verdict worth a try for alliance strategy fans",
+      "summary": "The 2026 re-check found a live, still-updated game: alliance events such as Castle Siege and Rebel Camp Attacks are the core, spending speeds progress through diamonds, packs and a 15-level VIP system, and free players progress more slowly on single construction and research queues."
+     },
+     {
+      "name": "PerfCore hands-on review",
+      "type": "Review site (hands-on)",
+      "url": "https://perfcore.com/game-of-thrones-winter-is-coming-browser-review/",
+      "date": "2027-01-01",
+      "checked_on": "2027-01-02",
+      "platform_version": "PC browser (Unity WebGL) and desktop client, live version Jan 2027",
+      "rating": "No numeric score recorded here; positive for browser strategy fans with pay-to-win warning",
+      "summary": "This hands-on review praised full 3D Westerosi castles, the television score, recruitable show heroes and cross-server alliance politics inside a browser tab with no big install. It warned of an aggressive pay-to-win ceiling, weeks-long late-game timers, and fragmented accounts between GTArcade browser logins and Steam."
+     }
+    ],
+    "positives": [
+     "Licensed Westeros presentation: geographically faithful map, major castles, show characters and music",
+     "Alliance warfare and diplomacy, including large cross-server battles, are the long-term draw",
+     "Runs in a PC browser with no large install, and is still updated in Dec 2026",
+     "Free players can access the map, alliances and story trials without paying"
+    ],
+    "negatives": [
+     "Pay-to-win at competitive tiers: speed-ups, VIP, packs and commander progression convert money into power",
+     "Long construction and research timers, single queues, and click-heavy daily routines",
+     "Solo and unshielded players can lose weeks of progress to stronger spenders in PvP",
+     "Account portability between browser/GTArcade, Steam and the closed Facebook version is confusing"
+    ],
+    "disagreements": [
+     "Launch critics in 2019 were negative about clicking and timers, while recent hands-on reviews are warmer about presentation and alliance play but keep the same pay-to-win warning",
+     "Steam players are split at Mixed 58% overall, with recent small-sample reviews warmer at about 64%",
+     "Reviewers disagree on who it suits: fans and alliance players are recommended it, while players wanting fair competitive or single-player play are told to look elsewhere"
+    ]
    }
   },
   {
