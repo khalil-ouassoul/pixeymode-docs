@@ -101,11 +101,12 @@ def logo_slot(g, prefix):
         authorized = g["identity"]["official_logo"]["status"] == "authorized"
         alt = (f"{esc(g['title'])} official logo (authorized asset)" if authorized
                else f"{esc(g['title'])} logo (local documentation identification)")
-        return f'<div class="logo-slot filled"><img src="{prefix}{path}" alt="{alt}"></div>'
-    return (f'<div class="logo-slot empty" title="Drop a logo file at assets/logos/{g["slug"]}.png">'
+        dark = path.endswith(".svg") and "<rect" in (ROOT / path).read_text(encoding="utf-8", errors="ignore")[:400]
+        cls = "logo-slot filled dark" if dark else "logo-slot filled"
+        return f'<div class="{cls}"><img src="{prefix}{path}" alt="{alt}"></div>'
+    return ('<div class="logo-slot empty">'
             f'<span class="logo-word">{esc(g["title"])}</span>'
-            f'<span class="logo-note">Logo slot — pending authorized asset<br>'
-            f'<code>assets/logos/{g["slug"]}.png</code></span></div>')
+            '<span class="logo-note">Logo — identification logo pending authorized asset</span></div>')
 
 def cover_html(g, prefix):
     path = local_asset(g, "covers")
@@ -469,43 +470,46 @@ def game_page(g):
     else:
         header_note = f"Official logo: {idn['official_logo']['status'].replace('_',' ')} — slot ready for an authorized file"
     if cover_path and (cover_local or {}).get("status") == "original_pixeymode_artwork":
-        cover_note = ("Cover: original Pixeymode artwork generated for Pixeymode (2027-01-01) — editorial illustration, "
+        cover_note = (f"Cover — theme cover image: original Pixeymode artwork generated for Pixeymode "
+                      f"({(cover_local or {}).get('recorded_on', '2027-01-01')}) — editorial illustration, "
                       "not official artwork and not a game screenshot.")
     elif cover_path:
-        cover_note = ("Cover: game key visual shown for local documentation identification (source recorded in Identity/Verification); "
-                      "not an authorized press-kit asset.")
+        cover_note = ("Cover — theme cover image: game key visual shown for local documentation identification "
+                      "(source recorded in Identity/Verification); not an authorized press-kit asset.")
     else:
-        cover_note = ("Cover is a generic Pixeymode visual, not a screenshot and not official artwork. "
-                      f"Cover slot ready: assets/covers/{g['slug']}.webp")
+        cover_note = ("Cover — theme cover image: generic Pixeymode visual, not a screenshot "
+                      "and not official artwork.")
     asset_rows = ""
     if logo_local:
-        asset_rows += (f"<tr><th>Logo (local file)</th><td><code>{esc(logo_local['path'])}</code> · {esc(logo_local['dimensions'])} · "
+        asset_rows += (f"<tr><th>Logo — identification only</th><td>{esc(logo_local['dimensions'])} · "
                        f"recorded {esc(logo_local['recorded_on'])}<div class='muted'>Source: "
                        f"<a href='{esc(logo_local['source_page'])}' rel='noopener'>{esc(logo_local.get('source_name','source page'))}</a> · "
                        f"<a href='{esc(logo_local['source_url'])}' rel='noopener'>image file</a>. {esc(logo_local['usage'])}</div></td></tr>")
     if cover_local:
         src_link = (f" · <a href='{esc(cover_local['source_url'])}' rel='noopener'>image file</a>"
                     if cover_local.get("source_url") else "")
-        asset_rows += (f"<tr><th>Cover image (local file)</th><td><code>{esc(cover_local['path'])}</code> · {esc(cover_local['dimensions'])} · "
+        asset_rows += (f"<tr><th>Cover — theme cover image</th><td>{esc(cover_local['dimensions'])} · "
                        f"recorded {esc(cover_local['recorded_on'])}<div class='muted'>Source: {esc(cover_local['source_name'])}"
                        f"{src_link}. {esc(cover_local['note'])}</div></td></tr>")
     asset_box = ""
     if (cover_local or {}).get("status") == "original_pixeymode_artwork" and not logo_path:
-        asset_box = ('<div class="claims"><strong>Original Pixeymode artwork</strong>'
+        asset_box = ('<div class="claims"><strong>Cover — theme cover image: original Pixeymode artwork</strong>'
                      '<p class="muted" style="margin:6px 0 0">The cover at the top of this page is original artwork '
                      'generated for Pixeymode on 2027-01-01. It is an editorial illustration — not official artwork, '
                      'not a game screenshot and not a logo. The official logo slot above stays pending an authorized asset.</p></div>')
     elif logo_path and (cover_local or {}).get("status") == "original_pixeymode_artwork":
-        asset_box = ('<div class="claims"><strong>Local identification logo — authorization still pending</strong>'
+        asset_box = ('<div class="claims"><strong>Logo — identification only; Cover — theme cover image</strong>'
                      '<p class="muted" style="margin:6px 0 0">The logo at the top of this page is for local documentation '
                      'identification only, with source and date recorded in Identity; it is not an authorized press-kit '
-                     'asset. The cover is original Pixeymode artwork, not official artwork. Replace the logo with an '
+                     'asset. Separately, the cover is the theme cover image: original Pixeymode artwork, not official '
+                     'artwork and not a logo. Replace the logo with an '
                      'authorized file or obtain authorization before any public/commercial launch. The authorized-logo '
                      'check below therefore stays pending.</p></div>')
     elif logo_path or cover_path:
-        asset_box = ('<div class="claims"><strong>Local identification assets — authorization still pending</strong>'
+        asset_box = ('<div class="claims"><strong>Logo — identification only; Cover — theme cover image</strong>'
                      '<p class="muted" style="margin:6px 0 0">The logo and cover shown at the top of this page are for '
-                     'local documentation identification only, with sources and dates recorded in Identity. They are not '
+                     'local documentation identification only, with sources and dates recorded in Identity. The cover is '
+                     'the theme cover image, separate from the logo. They are not '
                      'authorized press-kit assets: replace them with authorized files or obtain authorization before any '
                      'public/commercial launch. The authorized-logo check below therefore stays pending.</p></div>')
 
@@ -683,6 +687,8 @@ per game. Search volumes are never invented — they stay “to check in a keywo
 
 def changelog():
     entries = [
+        ("2027-01-02", "Game of Thrones: Winter Is Coming original covers prepared for Audit",
+         "Game of Thrones: Winter Is Coming now has an original Pixeymode cover pack prepared locally for Audit before any publishing (GitHub Worker deploys last): 3 generated character-forward medieval winter masters (hub, beginner guide, news) declined in 17 formats each (51 images), hub game-hero as the page cover, selected beginner-guide/news covers under assets/images/game-of-thrones-winter-is-coming/, and the header logo for local documentation identification with source recorded. Characters shown are original Pixeymode characters, not Game of Thrones/HBO characters: licensed real-character use stays pending a verified press-kit/affiliate creative licence and terms, and changing only the background does not clear copyright. Not official artwork or screenshots."),
         ("2027-01-02", "Game of Thrones: Winter Is Coming documentation prepared for Audit",
          "Khalil confirmed the game is Game of Thrones; exact title verified from official sources as Game of Thrones: Winter Is Coming, the YOOZOO Games browser/PC strategy game officially licensed by Warner Bros. Interactive Entertainment under HBO — not Kingsroad and not Conquest. Prepared locally for Audit checking before any final publishing (GitHub Worker deploys last after Audit OK): YOOZOO Games developer+publisher via GTArcade (Steam: YOUZU (SINGAPORE) PTE. LTD.), live free-to-play in PC browser, Windows desktop client and Steam app 1105420; global browser launch 15 Mar 2019, Steam 14 Nov 2019, Facebook version closed 30 Sep 2026, latest official update 24 Dec 2026. Official links 5/7 verified (website, Facebook, YouTube, Instagram, Steam); X URL official-linked but profile load unverified; no official Discord found (fan-based server only). Logo visible in the page header for local documentation identification from the official website; no press-kit/logo pack found, authorized-logo check stays pending. What players and reviewers say collected from Steam players, PC Gamer, ArcanePlayer and PerfCore with dates and version/platform. Completeness 9/13."),
         ("2027-01-02", "Game of Thrones: Winter Is Coming deep SEO research prepared locally for Audit",
@@ -778,10 +784,10 @@ h3{font-size:19px;margin:26px 0 8px}h4{margin:20px 0 6px}h5{margin:14px 0 4px}
 .cover-text h1{color:#fff;margin:2px 0;font-size:34px;line-height:1.12;text-shadow:0 2px 14px rgba(0,0,0,.55)}.cover-text .kicker{color:#ffb3ba}
 .wordmark{margin:0;color:#e8e2e4}
 .cover-text{display:flex;gap:22px;align-items:center}
-.logo-slot{flex:none;width:230px;min-height:104px;border-radius:13px;display:grid;place-items:center;text-align:center;padding:12px}
+.logo-slot{flex:none;width:fit-content;max-width:230px;min-height:0;border-radius:13px;display:grid;place-items:center;text-align:center;padding:8px}
 .logo-slot.empty{border:2px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.10)}
-.logo-slot.filled{background:rgba(255,255,255,.94);box-shadow:0 8px 28px rgba(0,0,0,.28)}
-.logo-slot img{width:206px;height:auto;max-width:100%;max-height:96px;object-fit:contain;display:block}
+.logo-slot.filled{background:rgba(255,255,255,.92);box-shadow:0 8px 28px rgba(0,0,0,.28)}.logo-slot.filled.dark{background:rgba(10,12,16,.45);box-shadow:none;padding:0}.logo-slot.filled.dark img{border-radius:13px}
+.logo-slot img{width:auto;height:auto;max-width:206px;max-height:96px;object-fit:contain;display:block}
 .logo-word{font-weight:800;font-size:21px;line-height:1.2;color:#fff}
 .logo-note{font-size:11.5px;color:#f0d9dc;margin-top:6px}.logo-note code{background:rgba(0,0,0,.35);color:#fff;border:0}
 @media(max-width:820px){.cover-text{flex-direction:column;align-items:flex-start;gap:12px}.logo-slot{width:200px;min-height:84px}}.cover-note{color:#8a8f97;font-size:13px;margin:7px 2px}

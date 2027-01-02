@@ -664,3 +664,12 @@ class TestDocsV4(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_no_internal_cover_logo_paths_visible(self):
+        for g in GAMES:
+            page=(ROOT/'games'/f"{g['slug']}.html").read_text(encoding='utf-8')
+            self.assertNotIn('Cover slot ready',page,g['slug'])
+            self.assertNotIn('Drop a logo file at',page,g['slug'])
+            self.assertNotIn('<code>assets/covers/',page,g['slug'])
+            self.assertNotIn('<code>assets/logos/',page,g['slug'])
+            self.assertIn('Cover — theme cover image',page,g['slug'])
